@@ -14,13 +14,13 @@ Sidecar evaluates specialized computation against real protocol and verifier beh
 
 | Workstream | Verified result | Still open |
 | --- | --- | --- |
-| **PRL FP8 / RTX 3080** | Internal RC11 exact-package supervised localhost fixture passed **30/30 independent certificate checks** and recorded **27 durable local ACKs** across three arms. It measured **0.04497 verified certificates/s** and **0.04047 local ACKs/s**. CUDA search ran on two RTX 3080s without CPU fallback; the packaged CPU-v3 prover and stock fallback were both exercised. | Private fixture only. Public Testnet2 acceptance remains unverified; RC11 generic start remains disabled. |
-| **Release integrity** | RC11 clean extraction verified **20,566 source entries** and passed **80/80 offline tests**. The sealed RC10 parent and previous releases remain unchanged. | Redistribution rights and complete dependency notices/SBOM are unresolved. No binary is published. |
+| **PRL FP8 / RTX 3080** | Internal RC11 exact-package fixture passed **30/30 independent certificate checks** and recorded **27 durable local ACKs**. Separately, a source-pinned CUDA worker earned **one private local test-pool ACK** on authentic Testnet2 work at height 158844; the share missed the network target, and no block was submitted. | This private harness result is not public pool acceptance and does not qualify the 1.3.6-rc1 package. RC11 and its successor keep generic start disabled. |
+| **Release integrity** | The separate internal Linux 1.3.6-rc1 beta-preparation archive verifies **20,584 source entries**, passed **35 focused package tests**, and passed inherited offline regressions. The sealed RC11 and RC10 parents remain unchanged. | It is not a runnable/public beta: start remains disabled; redistribution rights and complete dependency notices/SBOM remain unresolved. No binary is published. |
 | **Windows / SM120** | A separate Windows worker package passed source transfer checks and PowerShell 5.1 static/containment controls. Linux SM120 code and Windows build scripts have compile/static evidence. | The Windows worker lacks Python, Rust/Cargo, MSVC and PowerShell 7.4 in its account. No native Windows mining worker or physical RTX 5060 SM120 arithmetic run has passed. The observed GPU was busy and left untouched. |
 | **Distributed CPU prover** | The exact upstream R1 lifecycle handoff passed **59/59 offline tests**, including explicit UDS bind and competing-listener refusal coverage. | That patch targets upstream R1; it does not match RC11’s R9 proof-pool factory and was not integrated. Windows/LAN and public operation remain unqualified. |
 | **Quantus QPoW / FK33** | A pinned scalar candidate passed official-oracle regressions and AMD vendor-TAP simulation with eight expected response frames. | Simulation is not silicon mining. ES1 toolchain, compatible bitstream, board timing/CDC, and canary/rollback gates remain open. |
 
-The RC11 rates are measurements from a bounded private fixture, not a head-to-head release comparison or network hashrate. Production miner restoration and an accepted share after testing are restoration evidence only; they do not mean RC11 found a public share. The SM120 worker package and upstream R1 lifecycle patch are separate components, not integrated RC11 features. See the [dated milestone report](docs/milestones/2026-11-28-release-and-quantus.md).
+The RC11 rates are measurements from a bounded private fixture, not a head-to-head release comparison or network hashrate. A separate private test-pool ACK was independently verified against authentic Testnet2 work, but it was not a public share or canonical block; a separate 600-attempt network-target search produced no winner and no submission. Neither result qualifies the 1.3.6-rc1 archive. The SM120 worker and upstream R1 lifecycle package remain separate components. See the [dated milestone report](docs/milestones/2026-11-28-release-and-quantus.md).
 
 ## Hardware and compatibility
 
@@ -35,7 +35,7 @@ Compilation, simulation, a local peer ACK, and a routed timing report are differ
 
 ## Installation readiness
 
-There is **no supported public installation procedure**. RC11’s generic start path is disabled. Ubuntu development checks do not qualify a live installation; HiveOS and RabidOS installation and recovery are unverified. The separate Windows worker cannot yet build or run its native suite under the current worker account.
+There is **no supported public installation procedure**. The internal Ubuntu candidate has a source-locked setup preview, Python 3.12 environment, external-cache bootstrap, and dry-run user installer, but its mining start path is deliberately disabled. HiveOS, RabidOS, and Windows require separate native installation, management, and recovery qualification. Linux work continues without waiting for those platform gates.
 
 Do not install an internal build over another miner, enable a service, change pool or payout settings, or copy CUDA libraries from another system. Use placeholder credentials in examples; never place a real wallet or password in a URL, shell history, log or issue.
 
@@ -49,7 +49,8 @@ Do not install an internal build over another miner, enable a service, change po
 6. Complete dependency notices, SBOM and written native-binary redistribution rights before publishing binaries.
 7. Qualify GPU models individually and document supported drivers and toolchains.
 8. Close FK33 board clock, CDC, silicon-revision, image-compatibility and rollback requirements before any canary.
-9. Publish concise, source-pinned milestone updates when evidence changes; keep detailed tests in dated reports.
+9. Defer the proposed 3% developer fee until functional mining is established; if added later, disclose the rate and accounting plainly and do not redirect rewards without explicit user configuration.
+10. Publish concise, source-pinned milestone updates when evidence changes; keep detailed tests in dated reports.
 
 ## Development and evidence
 
