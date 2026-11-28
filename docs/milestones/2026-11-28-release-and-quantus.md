@@ -78,10 +78,11 @@ The fixture exercised the packaged eight-thread x86-64-v3 prover and the stock f
 
 ## Windows SM120 and distributed prover — current gates
 
-The separate Windows SM120 component is not an RC11 backend. The pinned Windows arithmetic worker and CPU model have source/test evidence, but the Windows host's current worker account lacks Python, Rust/Cargo, MSVC `cl.exe`, and PowerShell 7.4. Its native Windows Python suite and SM120 CUDA compile are blocked. A read-only inventory saw the RTX 5060 busy; no GPU workload was started. Windows commissioning remains on owner-directed RAM maintenance hold until the host owner clears it.
+GPU-A's separate SM120 arithmetic work includes a Windows-native build and CPU-model parity evidence. Physical RTX 5060 execution and its arithmetic parity remain unverified; the kernel is not integrated into RC11.
+
+In the separately inventoried `sidecarworker` account, Python, Rust/Cargo, MSVC `cl.exe`, and PowerShell 7.4 were unavailable. The miner worker's native Windows tests and compile were therefore blocked there. A read-only inventory observed the RTX 5060 busy; no GPU workload was started. Windows commissioning remains on the owner-directed RAM maintenance hold until the host owner clears it.
 
 The upstream R1 distributed lifecycle handoff has a separate direct-bind successor: its source-pinned 59/59 offline suite includes a competing-listener EADDRINUSE/inode-preservation case. This change is not applicable to RC11's R9 proof-pool factory and was not imported. A source-matched RC11 lifecycle adapter and exact Windows package qualification remain future work.
-
 ## Quantus state
 
 The dated QPoW simulation and routing statements above remain scoped to their pinned candidates. No FPGA image was programmed, and no physical FK33 mining or public QTC/PRL acceptance is claimed.
