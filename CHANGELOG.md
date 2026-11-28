@@ -3,6 +3,9 @@
 Project changes are recorded here when prepared for public release. This file does not itself announce a published release.
 
 ## Unreleased — 2026-11-28 (cross-platform qualification update)
+- Add a separate internal Linux 1.3.6-rc1 beta-preparation successor with a source-matched lifecycle fix; RC11 remains sealed and the new candidate's start path stays disabled.
+- Record a private local Testnet2 test-pool ACK on authentic work while keeping public pool and network-target block acceptance unverified; no block was submitted.
+- Keep Ubuntu as development/setup-only; track HiveOS/RabidOS and native Windows management as separate unqualified platform gates. No fee or binary publication.
 
 - Record the internal RC11 exact-package supervised localhost fixture: 30 independent certificate checks, 27 durable local ACKs, and explicit no-public-acceptance boundaries. RC11 remains inactive with generic start disabled.
 - Preserve the separate upstream R1 direct-bind qualification and document that it does not match RC11's R9 ProofPool factory.
