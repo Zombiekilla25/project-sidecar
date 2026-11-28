@@ -1,43 +1,57 @@
+<p align="center">
+  <img src="assets/project-sidecar-logo.png" alt="Project Sidecar" width="512">
+</p>
+
 # Project Sidecar
 
-Project Sidecar explores Pearl (PRL) mining software for NVIDIA RTX GPUs and possible FPGA co-processing with SQRL FK33 cards.
+**GPU and FPGA compute research for Pearl (PRL) and Quantus (QTC).**
 
-## Current status: FP8 miner is experimental
+Sidecar tests whether specialized GPU or FPGA computation can help with real workloads. We publish results with their source, test and hardware limits so that simulation, local verification and public mining are not confused.
 
-There is no supported public FP8 miner release or downloadable binary. The current internal candidate is inactive; its start gate remains closed. Do not install it over another miner, enable services, change pool/payout settings, or treat local tests as network mining.
+> **Experimental project:** There is no supported public FP8 miner release or downloadable binary. Internal packages are inactive, redistribution of native binaries is not cleared, and local tests are not public network shares.
 
-The internal work now has source-pinned local RTX 3080 computation and receipt evidence. A separate GPU-B dual-RTX-3080 candidate passed ABI-v2 CUDA parity on both cards and a local fixture verified 24 certificates (20 local ACKs, four intentional rejects). Its 8x1 local proof fixture measured 0.03772 certificates/s versus 0.03590 for 4x2. A 20-pair sustained legacy-search test measured 816.60 attempts/s at 2,400-attempt shards versus 790.33 at 1,200 (+3.32%; paired 95% interval +24.75 to +27.82; 1.44M attempts per layout). That shard result applies only to the legacy fixture CLI, not the authenticated ABI-v2 worker. These are local results, not public pool acceptance, block acceptance, or profitability.
+## Latest verified status — November 28, 2026
 
-Four proof threads remain the RC6 internal default and rollback control. Two threads is comparative; eight threads is explicit and unqualified in that package. Proof threads are separate from search settings: ABI-v2 remains at four search threads per GPU and 32-attempt authenticated leases. The 2,400-attempt result is only for the legacy fixture CLI. A separate GPU-B runtime recorded 8x1 local proof fixtures, but it is not the RC6/MIDDLE R1 packaged runtime. The newest MIDDLE R1 admission manifest (`c8e832db…`) passes source and dual-device admission preflight, but integrated CUDA-to-peer testing remains pending. Its nested runtime still differs from the GPU-B runtime in the supervisor and scheduler (48 common files, two differing files, plus a MIDDLE-only CPU policy file). The common ABI-v2 worker hash does not qualify the surrounding runtime. Keep the existing rollback until an exact combined source pin and Gateway/R1 receipt-recovery regression pass.
+| Workstream | Verified result | Still open |
+| --- | --- | --- |
+| **PRL FP8 / RTX 3080** | An exact dual-RTX 3080 R1 fixture measured the x86-64-v3 prover at **0.04149 certificates/s** versus **0.03717** for stock (**+11.60%**, six matched pairs; 144 verified certificates and 132 durable local acknowledgments). | Local fixture only; this is not public pool acceptance or a general hashrate claim. |
+| **Search performance** | A separate 20-pair legacy search benchmark measured **816.60 attempts/s** at 2,400-attempt shards versus **790.33** at 1,200 (**+3.32%**). | Legacy fixture CLI only. The shard size is not qualified for the authenticated ABI-v2 worker. |
+| **Internal RC9 package** | Clean extraction passed **67/67 offline tests** and verified **20,516 source files**. RGB CPU capability detection selected the pinned x86-64-v3 proof child; a negative fixture selected stock fallback. | Startup stays disabled: the generated stock bootstrap symlink is rejected by the source verifier. RC9 has not been GPU-tested. |
+| **Quantus QPoW / FK33** | The pinned scalar candidate passed official-oracle comparisons and an AMD vendor-TAP simulation: all **8 expected response frames** matched across eight commands. | No FK33 silicon mining or physical hashrate. ES1 toolchain, bitstream compatibility, board timing/CDC and canary/rollback gates remain open. |
+| **FK33 co-processing** | Pearl and Quantus RTL, transport and implementation experiments are preserved with source-specific reports. | No currently published complete board image is qualified for mining; physical bridge, board timing and silicon compatibility remain separate gates. |
 
-## Supported hardware and operating systems
+The RTX 3080 numbers come from different bounded workloads and source revisions. They do not establish profitability, public Testnet2 acceptance, or qualification of the RC9 distribution. Quantus vendor-TAP results are simulation evidence, not physical FPGA results. See the [dated milestone report](docs/milestones/2026-11-28-release-and-quantus.md) for methods and boundaries.
 
-“Compile-compatible” and “hardware-qualified” are different claims.
+## Hardware and compatibility
 
-| Target | Current status |
-|---|---|
-| RTX 3080 | Exact internal local-test configuration evidence; public mining is not qualified. |
-| RTX 3060 / 3060 Ti / 3070 / 3090 | Not runtime-qualified. |
-| Ubuntu | Offline development checks only; no supported live installation. |
-| HiveOS / RabidOS | Unverified. |
+| Hardware | Current status |
+| --- | --- |
+| RTX 3080 | Real CUDA work has passed on specific earlier source-pinned builds. RC9 itself has CPU-only package/runtime evidence and remains GPU-unqualified. |
+| RTX 3060 / 3060 Ti / 3070 / 3090 | Not runtime-qualified for this miner. |
+| SQRL FK33 / VU33P | RTL and routed-design results exist for specific candidates; no fleet-ready PRL or Quantus mining image is qualified. FK0957 ES1 compatibility is unresolved. |
 
-The minimum NVIDIA driver and full deployment matrix are still being established. The internal worker requires a host-provided CUDA runtime; no driver or CUDA library is bundled.
+Compile compatibility does not equal hardware qualification. A tested GPU or FPGA result applies only to its exact source, executable, configuration and workload.
 
-## Installation
+## Installation readiness
 
-There is no supported installation command yet. Internal RC6 adds a read-only OS/GPU doctor and clearer setup/profile previews, but these tools and service templates are not a public installer. Device detection reads `nvidia-smi` metadata only and does not qualify a GPU. Do not run a miner from a development branch or copy internal executables to another system. A release will be announced here only after public acceptance, rollback, dependency, licensing, and device qualification gates are satisfied.
+There is **no supported public installation procedure** today. Ubuntu checks are development/preflight checks only; HiveOS and RabidOS installation and recovery are unverified. Do not install an internal build over another miner, enable a service, change pool or payout settings, or copy CUDA libraries from another system.
 
-The project uses placeholder values in examples. Never put real wallets or passwords in URLs, command lines, logs, or GitHub issues.
+Use placeholder credentials in examples. Never put a real wallet or password in a URL, shell history, log or GitHub issue.
 
-## FPGA work
+## Roadmap
 
-FK33 work includes PearlHash arithmetic, candidate computation, and transport prototypes. Routed or simulated results are not a deployable bitstream unless the same complete design has passed timing, CDC, board-interface, silicon-compatibility, and rollback checks. No current report claims fleet deployment.
+1. Repair RC9's generated-runtime inventory rule without weakening source integrity, then qualify the exact packaged runtime.
+2. Verify public Testnet2 job, submission and accepted-share behavior before making network mining claims.
+3. Complete dependency notices, SBOM and written native-binary redistribution rights before publishing binaries.
+4. Qualify RTX models individually and document supported driver/runtime combinations.
+5. Close FK33 board clock, CDC, silicon-revision, compatible-image and rollback requirements before any canary.
+6. Publish short, source-pinned milestone updates when evidence changes; retain detailed experiments in dated reports.
 
-## More information
+## Development and evidence
 
-- [Current FP8 miner readiness and prerequisites](docs/fp8-miner-readiness-2026-11-27.md)
-- [Hardware and OS compatibility](docs/fp8-miner-compatibility-2026-11-27.md)
-- [Project progress and blockers](https://github.com/Zombiekilla25/project-sidecar/issues/3)
-- [Draft user-documentation PR](https://github.com/Zombiekilla25/project-sidecar/pull/5)
+- [Latest PRL FP8 and Quantus milestone](docs/milestones/2026-11-28-release-and-quantus.md)
+- [Project progress and open gates](https://github.com/Zombiekilla25/project-sidecar/issues/3)
+- [Quantus QPoW / FK33 workstream](https://github.com/Zombiekilla25/project-sidecar/issues/4)
+- [Documentation-only draft PR](https://github.com/Zombiekilla25/project-sidecar/pull/5)
 
-Performance numbers are scoped to their exact benchmark and source revision; they are not a hashrate or profitability promise.
+Performance figures are reported with their benchmark scope. Local certificates, acknowledgments, simulated frames and routed timing are not public shares, silicon hashrate or revenue.
