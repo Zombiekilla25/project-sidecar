@@ -2,6 +2,13 @@
 
 Project changes are recorded here when prepared for public release. This file does not itself announce a published release.
 
+## Unreleased — 2026-11-28 (cross-platform qualification update)
+
+- Record the internal RC11 exact-package supervised localhost fixture: 30 independent certificate checks, 27 durable local ACKs, and explicit no-public-acceptance boundaries. RC11 remains inactive with generic start disabled.
+- Preserve the separate upstream R1 direct-bind qualification and document that it does not match RC11's R9 ProofPool factory.
+- Add Windows SM120 readiness status: separate arithmetic/build evidence is not physical RTX 5060 qualification; the worker account's Python/Rust/MSVC/PowerShell prerequisites remain blocked and the observed GPU was left untouched.
+- Keep native-binary redistribution blocked pending written rights and complete dependency notices/SBOM. No binaries, pool configuration, or installation payload are published.
+
 ## Unreleased — 2026-11-28
 
 - Replace the historical homepage snapshot with a concise public status, compatibility and installation-readiness summary while preserving the project logo.
