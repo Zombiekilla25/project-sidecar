@@ -2,6 +2,28 @@
 
 Project changes are recorded here when prepared for public release. This file does not itself announce a published release.
 
+## Unreleased — 2026-11-28 (cross-platform qualification update)
+
+- Record the internal RC11 exact-package supervised localhost fixture: 30 independent certificate checks, 27 durable local ACKs, and explicit no-public-acceptance boundaries. RC11 remains inactive with generic start disabled.
+- Preserve the separate upstream R1 direct-bind qualification and document that it does not match RC11's R9 ProofPool factory.
+- Add Windows SM120 readiness status: separate arithmetic/build evidence is not physical RTX 5060 qualification; the worker account's Python/Rust/MSVC/PowerShell prerequisites remain blocked and the observed GPU was left untouched.
+- Keep native-binary redistribution blocked pending written rights and complete dependency notices/SBOM. No binaries, pool configuration, or installation payload are published.
+
+- Clarify the Linux-first qualification route: issue #7 closes only the local fixture scope; public operator authorization and shipped Linux lifecycle/redistribution gates remain open. Keep the bounded operator request unsent until separately authorized.
+## Unreleased — 2026-11-28
+
+- Replace the historical homepage snapshot with a concise public status, compatibility and installation-readiness summary while preserving the project logo.
+- Add a dated PRL FP8 and Quantus milestone report that separates measured local work, simulation, routed design evidence and unresolved public/hardware gates.
+- Record RC9's 67/67 offline package result and CPU child-selection follow-up, including the generated stock bootstrap symlink startup blocker. No RC9 GPU run or public pool acceptance is claimed.
+- Record Quantus's source-pinned official-oracle and vendor-TAP simulation result while keeping ES1 bitstream and physical mining requirements open.
+- Keep native-binary redistribution blocked pending rights, notices and SBOM closure. No executable or release archive is published by this documentation update.
+
+## Unreleased — 2026-11-26
+
+- Add a sanitized deploy7/FP8 release-readiness update and draft setup, compatibility, troubleshooting, licensing, and release-note documentation.
+- Document the separate inactive 1.3.2-rc1 setup-tools candidate; its local profile is not consumed by the deploy7 worker. No deploy7 GPU execution or public Testnet2 acceptance is claimed.
+- Preserve the external redistribution block pending target-specific license closure and binary rights. No binary is published.
+
 ## Unreleased — 2026-11-14
 
 - Publish a [dated FK0957 offline integration milestone](docs/run-logs/2026-11-14-fk0957-integration.md), summarizing operations acceptance, independent audits, installer hardening, and the remaining production-authorization gates.
