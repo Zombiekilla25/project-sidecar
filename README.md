@@ -6,46 +6,49 @@
 
 **GPU and FPGA compute research for Pearl (PRL) and Quantus (QTC).**
 
-Sidecar tests whether specialized GPU or FPGA computation can help with real workloads. We publish results with their source, test and hardware limits so that simulation, local verification and public mining are not confused.
+Sidecar evaluates specialized computation against real protocol and verifier behavior. Every published result should state its exact source, workload, acceptance boundary, and hardware limits.
 
-> **Experimental project:** There is no supported public FP8 miner release or downloadable binary. Internal packages are inactive, redistribution of native binaries is not cleared, and local tests are not public network shares.
+> **Experimental project:** There is no supported public miner or downloadable native binary. Internal release candidates are inactive. Local tests are not public mining shares, and native-binary redistribution is not cleared.
 
 ## Latest verified status — November 28, 2026
 
 | Workstream | Verified result | Still open |
 | --- | --- | --- |
-| **PRL FP8 / RTX 3080** | An exact dual-RTX 3080 R1 fixture measured the x86-64-v3 prover at **0.04149 certificates/s** versus **0.03717** for stock (**+11.60%**, six matched pairs; 144 verified certificates and 132 durable local acknowledgments). | Local fixture only; this is not public pool acceptance or a general hashrate claim. |
-| **Search performance** | A separate 20-pair legacy search benchmark measured **816.60 attempts/s** at 2,400-attempt shards versus **790.33** at 1,200 (**+3.32%**). | Legacy fixture CLI only. The shard size is not qualified for the authenticated ABI-v2 worker. |
-| **Internal RC9 package** | Clean extraction passed **67/67 offline tests** and verified **20,516 source files**. RGB CPU capability detection selected the pinned x86-64-v3 proof child; a negative fixture selected stock fallback. | Startup stays disabled: the generated stock bootstrap symlink is rejected by the source verifier. RC9 has not been GPU-tested. |
-| **Quantus QPoW / FK33** | The pinned scalar candidate passed official-oracle comparisons and an AMD vendor-TAP simulation: all **8 expected response frames** matched across eight commands. | No FK33 silicon mining or physical hashrate. ES1 toolchain, bitstream compatibility, board timing/CDC and canary/rollback gates remain open. |
-| **FK33 co-processing** | Pearl and Quantus RTL, transport and implementation experiments are preserved with source-specific reports. | No currently published complete board image is qualified for mining; physical bridge, board timing and silicon compatibility remain separate gates. |
+| **PRL FP8 / RTX 3080** | Internal RC11 exact-package supervised localhost fixture passed **30/30 independent certificate checks** and recorded **27 durable local ACKs** across three arms. It measured **0.04497 verified certificates/s** and **0.04047 local ACKs/s**. CUDA search ran on two RTX 3080s without CPU fallback; the packaged CPU-v3 prover and stock fallback were both exercised. | Private fixture only. Public Testnet2 acceptance remains unverified; RC11 generic start remains disabled. |
+| **Release integrity** | RC11 clean extraction verified **20,566 source entries** and passed **80/80 offline tests**. The sealed RC10 parent and previous releases remain unchanged. | Redistribution rights and complete dependency notices/SBOM are unresolved. No binary is published. |
+| **Windows / SM120** | A separate Windows worker package passed source transfer checks and PowerShell 5.1 static/containment controls. Linux SM120 code and Windows build scripts have compile/static evidence. | The Windows worker lacks Python, Rust/Cargo, MSVC and PowerShell 7.4 in its account. No native Windows mining worker or physical RTX 5060 SM120 arithmetic run has passed. The observed GPU was busy and left untouched. |
+| **Distributed CPU prover** | The exact upstream R1 lifecycle handoff passed **59/59 offline tests**, including explicit UDS bind and competing-listener refusal coverage. | That patch targets upstream R1; it does not match RC11’s R9 proof-pool factory and was not integrated. Windows/LAN and public operation remain unqualified. |
+| **Quantus QPoW / FK33** | A pinned scalar candidate passed official-oracle regressions and AMD vendor-TAP simulation with eight expected response frames. | Simulation is not silicon mining. ES1 toolchain, compatible bitstream, board timing/CDC, and canary/rollback gates remain open. |
 
-The RTX 3080 numbers come from different bounded workloads and source revisions. They do not establish profitability, public Testnet2 acceptance, or qualification of the RC9 distribution. Quantus vendor-TAP results are simulation evidence, not physical FPGA results. See the [dated milestone report](docs/milestones/2026-11-28-release-and-quantus.md) for methods and boundaries.
+The RC11 rates are measurements from a bounded private fixture, not a head-to-head release comparison or network hashrate. Production miner restoration and an accepted share after testing are restoration evidence only; they do not mean RC11 found a public share. The SM120 worker package and upstream R1 lifecycle patch are separate components, not integrated RC11 features. See the [dated milestone report](docs/milestones/2026-11-28-release-and-quantus.md).
 
 ## Hardware and compatibility
 
 | Hardware | Current status |
 | --- | --- |
-| RTX 3080 | Real CUDA work has passed on specific earlier source-pinned builds. RC9 itself has CPU-only package/runtime evidence and remains GPU-unqualified. |
-| RTX 3060 / 3060 Ti / 3070 / 3090 | Not runtime-qualified for this miner. |
-| SQRL FK33 / VU33P | RTL and routed-design results exist for specific candidates; no fleet-ready PRL or Quantus mining image is qualified. FK0957 ES1 compatibility is unresolved. |
+| RTX 3080 | Earlier exact-source CUDA and prover evidence exists. RC11 passed its supervised local fixture on two RTX 3080s; public mining is unverified. |
+| RTX 3060 / 3060 Ti / 3070 / 3090 | Not mining-qualified by this release work. |
+| RTX 5060 (SM120) | CPU reference and build preparation exist. Native Windows toolchain and physical GPU qualification remain pending. |
+| SQRL FK33 / VU33P | Source-specific RTL and routed-design evidence exists; no fleet-ready mining image is qualified. FK0957 ES1 compatibility remains unresolved. |
 
-Compile compatibility does not equal hardware qualification. A tested GPU or FPGA result applies only to its exact source, executable, configuration and workload.
+Compilation, simulation, a local peer ACK, and a routed timing report are different evidence types. Results apply only to the exact tested source, executable, configuration, workload and device.
 
 ## Installation readiness
 
-There is **no supported public installation procedure** today. Ubuntu checks are development/preflight checks only; HiveOS and RabidOS installation and recovery are unverified. Do not install an internal build over another miner, enable a service, change pool or payout settings, or copy CUDA libraries from another system.
+There is **no supported public installation procedure**. RC11’s generic start path is disabled. Ubuntu development checks do not qualify a live installation; HiveOS and RabidOS installation and recovery are unverified. The separate Windows worker cannot yet build or run its native suite under the current worker account.
 
-Use placeholder credentials in examples. Never put a real wallet or password in a URL, shell history, log or GitHub issue.
+Do not install an internal build over another miner, enable a service, change pool or payout settings, or copy CUDA libraries from another system. Use placeholder credentials in examples; never place a real wallet or password in a URL, shell history, log or issue.
 
 ## Roadmap
 
-1. Repair RC9's generated-runtime inventory rule without weakening source integrity, then qualify the exact packaged runtime.
-2. Verify public Testnet2 job, submission and accepted-share behavior before making network mining claims.
-3. Complete dependency notices, SBOM and written native-binary redistribution rights before publishing binaries.
-4. Qualify RTX models individually and document supported driver/runtime combinations.
-5. Close FK33 board clock, CDC, silicon-revision, compatible-image and rollback requirements before any canary.
-6. Publish short, source-pinned milestone updates when evidence changes; retain detailed experiments in dated reports.
+1. Keep Linux and Windows release candidates separate and require exact source/runtime pins for each.
+2. Provision the Windows build dependencies, then run CPU-only package tests before any separately approved SM120 GPU work.
+3. Adapt distributed lifecycle handling to RC11’s actual proof-pool factory and submission boundary; do not apply upstream R1 patches across mismatched source.
+4. Verify public Testnet2 job, submission and accepted-share behavior before making network mining claims.
+5. Complete dependency notices, SBOM and written native-binary redistribution rights before publishing binaries.
+6. Qualify GPU models individually and document supported drivers and toolchains.
+7. Close FK33 board clock, CDC, silicon-revision, image-compatibility and rollback requirements before any canary.
+8. Publish concise, source-pinned milestone updates when evidence changes; keep detailed tests in dated reports.
 
 ## Development and evidence
 
@@ -55,4 +58,4 @@ Use placeholder credentials in examples. Never put a real wallet or password in 
 - [Quantus QPoW / FK33 workstream](https://github.com/Zombiekilla25/project-sidecar/issues/4)
 - [Documentation-only draft PR](https://github.com/Zombiekilla25/project-sidecar/pull/5)
 
-Performance figures are reported with their benchmark scope. Local certificates, acknowledgments, simulated frames and routed timing are not public shares, silicon hashrate or revenue.
+Local certificates, acknowledgments, simulated frames and routed timing are not public shares, silicon hashrate or revenue.
