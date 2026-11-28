@@ -95,3 +95,14 @@ Windows SM120, distributed-runtime adaptation, and FPGA work remain independent 
 ## Quantus state
 
 The dated QPoW simulation and routing statements above remain scoped to their pinned candidates. No FPGA image was programmed, and no physical FK33 mining or public QTC/PRL acceptance is claimed.
+
+
+## Linux beta-preparation update — 2026-11-28
+
+A separate internal Linux candidate, 1.3.6-rc1, was prepared from sealed RC11 without modifying the prior archive. It applies the source-matched R4 lifecycle cleanup correction and adds a simpler Linux quickstart and component-level dependency review. The candidate source lock covers 20,584 files; 35 focused package tests and inherited offline regressions passed, and the user-local installer was exercised in dry-run mode. A Python 3.12 virtual environment and external-cache bootstrap were tested separately. These are packaging and offline runtime checks, not mining startup qualification.
+
+The exact candidate's generic start path still refuses with exit 3. The archive is internal only because native binary redistribution rights, project licensing provenance, and a complete transitive SBOM/notices package remain unresolved. Its pinned direct Python dependencies are known, but the resolver's transitive versions are not fully locked for release. No public binary or service is available.
+
+Separately, a source-pinned RTX 3080 CUDA search produced one valid certificate for authentic Testnet2 work; the private local Testnet2 test pool recorded one durable ACK after independent stock verification. The share target (1e0fffff) was easier than the network target (1a008f3c), so this was not a network-target block. No block submission or canonical acceptance occurred. A separate 600-attempt search against the network target had no winner. The planned GHOST deployment is still blocked on approved SSH authentication; no GHOST deployment or configuration change occurred. Public pool acceptance remains unverified.
+
+Ubuntu development/setup is better documented, but there is no released or enabled Linux miner. HiveOS and RabidOS need their own supported supervisor/install/rollback tests. Windows SM120 is tracked separately in issue #11 and does not block the Linux path. RTX 3060, 3060 Ti, 3070, 3090, and 5060 remain unqualified by this candidate. The proposed 3% developer fee is not implemented; defer it until functional mining is established, then document accounting and user control clearly.
