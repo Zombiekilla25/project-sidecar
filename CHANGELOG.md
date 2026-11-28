@@ -9,6 +9,7 @@ Project changes are recorded here when prepared for public release. This file do
 - Add Windows SM120 readiness status: separate arithmetic/build evidence is not physical RTX 5060 qualification; the worker account's Python/Rust/MSVC/PowerShell prerequisites remain blocked and the observed GPU was left untouched.
 - Keep native-binary redistribution blocked pending written rights and complete dependency notices/SBOM. No binaries, pool configuration, or installation payload are published.
 
+- Clarify the Linux-first qualification route: issue #7 closes only the local fixture scope; public operator authorization and shipped Linux lifecycle/redistribution gates remain open. Keep the bounded operator request unsent until separately authorized.
 ## Unreleased — 2026-11-28
 
 - Replace the historical homepage snapshot with a concise public status, compatibility and installation-readiness summary while preserving the project logo.
