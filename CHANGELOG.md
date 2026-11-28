@@ -1,13 +1,20 @@
 # Changelog
 
+Project changes are recorded here when prepared for public release. This file does not itself announce a published release.
+
+## Unreleased — 2026-11-28
+
+- Replace the historical homepage snapshot with a concise public status, compatibility and installation-readiness summary while preserving the project logo.
+- Add a dated PRL FP8 and Quantus milestone report that separates measured local work, simulation, routed design evidence and unresolved public/hardware gates.
+- Record RC9's 67/67 offline package result and CPU child-selection follow-up, including the generated stock bootstrap symlink startup blocker. No RC9 GPU run or public pool acceptance is claimed.
+- Record Quantus's source-pinned official-oracle and vendor-TAP simulation result while keeping ES1 bitstream and physical mining requirements open.
+- Keep native-binary redistribution blocked pending rights, notices and SBOM closure. No executable or release archive is published by this documentation update.
+
 ## Unreleased — 2026-11-26
 
 - Add a sanitized deploy7/FP8 release-readiness update and draft setup, compatibility, troubleshooting, licensing, and release-note documentation.
 - Document the separate inactive 1.3.2-rc1 setup-tools candidate; its local profile is not consumed by the deploy7 worker. No deploy7 GPU execution or public Testnet2 acceptance is claimed.
 - Preserve the external redistribution block pending target-specific license closure and binary rights. No binary is published.
-
-
-Project changes are recorded here when prepared for public release. This file does not itself announce a published release.
 
 ## Unreleased — 2026-11-14
 
