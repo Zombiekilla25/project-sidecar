@@ -50,6 +50,7 @@ Use placeholder credentials in examples. Never put a real wallet or password in 
 ## Development and evidence
 
 - [Latest PRL FP8 and Quantus milestone](docs/milestones/2026-11-28-release-and-quantus.md)
+- [Public status update workflow](docs/public-status-update-workflow.md)
 - [Project progress and open gates](https://github.com/Zombiekilla25/project-sidecar/issues/3)
 - [Quantus QPoW / FK33 workstream](https://github.com/Zombiekilla25/project-sidecar/issues/4)
 - [Documentation-only draft PR](https://github.com/Zombiekilla25/project-sidecar/pull/5)
