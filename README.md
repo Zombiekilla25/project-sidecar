@@ -8,6 +8,12 @@ GPU + FPGA cooperative compute research for PearlHash/PRL using NVIDIA RTX GPUs 
 
 ## Current status — November 2026
 
+### Verified CPU proving and RTX 30-series status — November 28, 2026
+
+MIDDLE measured the source-pinned R1 x86-64-v3 CPU prover on RGB's i9-9900K at 4/6/8/12/16 proof threads. **45 fresh certificates passed the unchanged stock verifier.** Best measured setting: 16 threads, 193.01 locally verified certificates/hour (18.45 s median proof-plus-verifier latency); maximum sampled CPU core temperature was 81 °C under an 85 °C watchdog. These are CPU proof rates, not candidate search rates, mining hashrate, or public pool acceptance. The Windows i5-14400F comparison and distributed proving were not run because trusted standard-user CPU temperature telemetry enforcing the 85 °C cutoff is unavailable; a source-matched Windows Python 3.12 build receipt is also pending.
+
+The source-pinned SM86 worker remains bound to the two qualified RGB RTX 3080 UUID/PCI identities. GPU-B prepared an offline, synthetic mixed-device profile/receipt kit for RTX 3060, 3060 Ti, 3070, and 3080 devices; the synthetic checks do not qualify those additional models on hardware. No additional mining rig was accessed. VRAM/power profiles remain hypotheses until exact arithmetic, independent certificate verification, sustained thermal behavior, and restoration are measured on each authorized card. Public Testnet2 acceptance remains unverified.
+
 ### Latest PRL FP8 (V4) milestone — November 25, 2026 (afternoon)
 
 **Major local integration milestone:** An actual RTX 3080 executed the B200-profile **v1.3** GPU candidate search and its plain and wrapped proofs passed the unchanged verifier; the resulting **61,769-byte block passed full validation on a reconstructed, source-matched local RegressionNet test chain** with an intentionally achievable target. GPU-A reports **121 candidates at 184.64 attempts/s**, **18/18 unit tests**, and **5/5 adapter negative/control checks**. The preexisting V3 miner was restored and an ordinary share was observed. This is **not public Testnet2 acceptance**.
