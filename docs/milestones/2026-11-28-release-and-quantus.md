@@ -83,6 +83,15 @@ GPU-A's separate SM120 arithmetic work includes a Windows-native build and CPU-m
 In the separately inventoried `sidecarworker` account, Python, Rust/Cargo, MSVC `cl.exe`, and PowerShell 7.4 were unavailable. The miner worker's native Windows tests and compile were therefore blocked there. A read-only inventory observed the RTX 5060 busy; no GPU workload was started. Windows commissioning remains on the owner-directed RAM maintenance hold until the host owner clears it.
 
 The upstream R1 distributed lifecycle handoff has a separate direct-bind successor: its source-pinned 59/59 offline suite includes a competing-listener EADDRINUSE/inode-preservation case. This change is not applicable to RC11's R9 proof-pool factory and was not imported. A source-matched RC11 lifecycle adapter and exact Windows package qualification remain future work.
+## Linux-first public qualification route
+
+The local scope of issue #7 is closed by the exact RC11 30/30 certificate and 27/27 durable-ACK fixture result above. This does not close public mining qualification. Issues #10 and #15 remain open for named operator authorization and exact public V4 endpoint/verifier/receipt evidence, plus shipped Linux startup, shutdown, rollback, fallback, and redistribution readiness.
+
+The bounded Linux operator request remains unsent. If authorization is later obtained, the proposed session is limited to ten minutes on operator-assigned genuine work and at most one qualifying share submission. Bind job, parent/ancestor context, generation, targets, candidate and verifier receipt. A share acceptance is not a canonical block; that requires separately authorized relay and independent height/hash readback. Until exact packaged startup and recovery pass, RC11 generic dispatch stays disabled.
+
+Windows SM120, distributed-runtime adaptation, and FPGA work remain independent and are not prerequisites for this Linux-first route. See issue [#7](https://github.com/Zombiekilla25/project-sidecar/issues/7), [#10](https://github.com/Zombiekilla25/project-sidecar/issues/10), and [#15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+
+
 ## Quantus state
 
 The dated QPoW simulation and routing statements above remain scoped to their pinned candidates. No FPGA image was programmed, and no physical FK33 mining or public QTC/PRL acceptance is claimed.
