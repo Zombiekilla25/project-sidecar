@@ -19,11 +19,24 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 **In development — not yet available for download.**
 
 - We've successfully tested the required calculations and verified mining proofs on RTX 3080 cards in our local test environment.
-- We're working toward accepted mining shares using real test-network jobs.
+- Our first RTX 3080 FP8 share has been accepted by our own test pool using real Pearl test-network work.
 - We plan to test RTX 3060, 3060 Ti, 3070 and 3080 cards on our own hardware.
 - Windows support and cooperation between multiple computers are in development.
 
-Public pool acceptance and real-world mining performance are not yet confirmed. There is no public miner release at this time.
+Independent public pool acceptance and sustained mining performance are not yet confirmed. There is no public miner release at this time.
+
+## Road to the first beta
+
+- [x] Make RTX 3080 cards perform the required FP8 calculations.
+- [x] Verify mining proofs with Pearl's official verifier.
+- [x] Get the first accepted share on our own test pool using real Testnet2 work.
+- [ ] Demonstrate reliable continuous mining.
+- [ ] Test RTX 3060, 3060 Ti and 3070 cards.
+- [ ] Confirm acceptance on an independent public pool.
+- [ ] Complete release packaging and licensing checks.
+- [ ] Publish the first downloadable beta.
+
+[Follow the first accepted share milestone](https://github.com/Zombiekilla25/project-sidecar/issues/10#issuecomment-7247606194). The private test-pool result is not an external pool share or a network-accepted block.
 
 ## Planned support
 
