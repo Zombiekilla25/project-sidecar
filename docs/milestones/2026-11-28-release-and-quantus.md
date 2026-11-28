@@ -68,3 +68,20 @@ Future homepage updates should be short and tied to a source-pinned milestone re
 5. the remaining qualification and licensing gates.
 
 Do not describe local ACKs as public shares, simulation as silicon, or attempts/s as network hashrate.
+
+
+## RC11 exact-package local qualification — 2026-11-28
+
+The internal **1.3.5-rc11-r1-package-fix** candidate is a separate successor; RC10 and earlier releases remain unchanged. Its source manifest SHA-256 is `6570b7b8abf694e72d3ce14dd23f3edb39a7fdda5b0e5d6470b61daa451b73cf`. Clean extraction verified 20,566 source entries; the source-tree and clean-extraction offline suites each passed 80/80. The exact-package supervised localhost fixture then independently verified 30/30 certificates and recorded 27 durable local ACKs across three arms, at 0.04497 verified certificates/s and 0.04047 local ACKs/s.
+
+The fixture exercised the packaged eight-thread x86-64-v3 prover and the stock fallback from its external runtime cache. CUDA search ran on two RTX 3080s without CPU fallback. Candidate binding, disjoint nonce leases, stale cancellation, primary reconnect and backup failover passed. GPU1 production mining was restored and a separate accepted production share was observed. These are private local-fixture and restoration results; public Testnet2 acceptance remains unverified. Generic package start remains disabled, dedicated split-CUDA proving is absent from RC11, and native-binary redistribution remains blocked pending rights review and dependency/SBOM closure.
+
+## Windows SM120 and distributed prover — current gates
+
+The separate Windows SM120 component is not an RC11 backend. The pinned Windows arithmetic worker and CPU model have source/test evidence, but the Windows host's current worker account lacks Python, Rust/Cargo, MSVC `cl.exe`, and PowerShell 7.4. Its native Windows Python suite and SM120 CUDA compile are blocked. A read-only inventory saw the RTX 5060 busy; no GPU workload was started. Windows commissioning remains on owner-directed RAM maintenance hold until the host owner clears it.
+
+The upstream R1 distributed lifecycle handoff has a separate direct-bind successor: its source-pinned 59/59 offline suite includes a competing-listener EADDRINUSE/inode-preservation case. This change is not applicable to RC11's R9 proof-pool factory and was not imported. A source-matched RC11 lifecycle adapter and exact Windows package qualification remain future work.
+
+## Quantus state
+
+The dated QPoW simulation and routing statements above remain scoped to their pinned candidates. No FPGA image was programmed, and no physical FK33 mining or public QTC/PRL acceptance is claimed.
