@@ -41,14 +41,15 @@ Do not install an internal build over another miner, enable a service, change po
 
 ## Roadmap
 
-1. Keep Linux and Windows release candidates separate and require exact source/runtime pins for each.
-2. Provision the Windows build dependencies, then run CPU-only package tests before any separately approved SM120 GPU work.
-3. Adapt distributed lifecycle handling to RC11’s actual proof-pool factory and submission boundary; do not apply upstream R1 patches across mismatched source.
-4. Verify public Testnet2 job, submission and accepted-share behavior before making network mining claims.
-5. Complete dependency notices, SBOM and written native-binary redistribution rights before publishing binaries.
-6. Qualify GPU models individually and document supported drivers and toolchains.
-7. Close FK33 board clock, CDC, silicon-revision, image-compatibility and rollback requirements before any canary.
-8. Publish concise, source-pinned milestone updates when evidence changes; keep detailed tests in dated reports.
+1. Qualify Linux startup, refusal, shutdown, rollback, supported-device checks and CPU fallback on the exact packaged artifact; keep generic dispatch disabled until those gates pass.
+2. For public V4 work, first obtain named operator approval for the exact endpoint, account, verifier and session. Use only operator-assigned genuine work and correlate any accepted share receipt to the exact candidate. A share receipt is not a canonical block claim.
+3. Keep Linux and Windows release candidates separate, with exact source/runtime pins and independent tests for each.
+4. Provision the Windows build dependencies, then run CPU-only package tests before any separately approved SM120 GPU work.
+5. Adapt distributed lifecycle handling to RC11's actual proof-pool factory and submission boundary; do not apply upstream R1 patches across mismatched source.
+6. Complete dependency notices, SBOM and written native-binary redistribution rights before publishing binaries.
+7. Qualify GPU models individually and document supported drivers and toolchains.
+8. Close FK33 board clock, CDC, silicon-revision, image-compatibility and rollback requirements before any canary.
+9. Publish concise, source-pinned milestone updates when evidence changes; keep detailed tests in dated reports.
 
 ## Development and evidence
 
