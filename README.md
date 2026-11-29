@@ -4,9 +4,9 @@
 
 # Project Sidecar
 
-**Giving older graphics cards a new lease on life.**
+**Giving your hardware a new lease on life.**
 
-Project Sidecar is building an open-source cryptocurrency miner designed to keep NVIDIA RTX 30-series graphics cards useful for mining Pearl (PRL) after its upcoming FP8 mining update.
+Project Sidecar is developing open-source software to help existing hardware work better together, starting with a cryptocurrency miner designed to keep NVIDIA RTX 30-series graphics cards useful for mining Pearl (PRL) after its upcoming FP8 mining update. Our longer-term goal is to combine CPUs, GPUs and available memory across computers, with optional FPGA acceleration.
 
 ## What are we trying to do?
 
@@ -60,8 +60,8 @@ We plan to leave overclocking and power tuning to existing tools such as HiveOS,
 1. Get Pearl mining working on RTX 30-series cards.
 2. Test more graphics cards and improve performance.
 3. Make the miner easy to install and use.
-4. Allow multiple computers to work together.
-5. Explore FPGA acceleration, additional mining algorithms and a browser-based monitoring dashboard.
+4. Develop shared CPU and GPU acceleration across multiple computers.
+5. Explore additional mining algorithms and a browser-based monitoring dashboard, with FPGA acceleration as a lower-priority research direction.
 
 ## Follow our progress
 
