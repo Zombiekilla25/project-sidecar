@@ -20,11 +20,11 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 
 - We've successfully tested the required calculations and verified mining proofs on RTX 3080 cards in our local test environment.
 - Our first RTX 3080 FP8 share has been accepted by our own test pool using real Pearl test-network work.
-- **November 28 breakthrough:** Our separate, fully synchronized Testnet2 server is now supplying live mining jobs. Its private pool recorded five accepted FP8 shares from an RTX 3080 in the initial sustained-run checkpoint. Longer testing is underway.
+- **November 28 breakthrough:** An RTX 3080 passed our first one-hour FP8 mining test, recording 59 accepted shares on our own synchronized Testnet2 pool. The overnight extension brought the reported total to 115 accepted shares at the latest checkpoint.
 - We plan to test RTX 3060, 3060 Ti, 3070 and 3080 cards on our own hardware.
 - Windows support and cooperation between multiple computers are in development.
 
-Independent public pool acceptance and sustained mining performance are not yet confirmed. There is no public miner release at this time.
+Independent public pool acceptance and longer-term stability are not yet confirmed. There is no public miner release at this time.
 
 ## Road to the first beta
 
@@ -33,13 +33,14 @@ Independent public pool acceptance and sustained mining performance are not yet 
 - [x] Get the first accepted share on our own test pool using real Testnet2 work.
 - [x] Receive live mining jobs from our own synchronized Testnet2 server.
 - [x] Record repeated accepted shares on our own test pool.
-- [ ] Demonstrate reliable continuous mining.
+- [x] Pass the first one-hour continuous mining test.
+- [ ] Complete the eight-hour stability test.
 - [ ] Test RTX 3060, 3060 Ti and 3070 cards.
 - [ ] Confirm acceptance on an independent public pool.
 - [ ] Complete release packaging and licensing checks.
 - [ ] Publish the first downloadable beta.
 
-[Follow the first accepted share milestone](https://github.com/Zombiekilla25/project-sidecar/issues/10#issuecomment-7247606194). The private test-pool results are not external pool shares or network-accepted blocks. The five-share count is an initial operator-reported checkpoint, not a completed stability benchmark.
+[Follow the first-hour mining milestone](https://github.com/Zombiekilla25/project-sidecar/issues/10#issuecomment-7250022917). These miner-reported private test-pool shares use real Testnet2 work, but are not external pool shares or network-accepted blocks. The overnight test is still in progress.
 
 ## Planned support
 
