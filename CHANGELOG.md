@@ -3,8 +3,8 @@
 Project changes are recorded here when prepared for public release. This file does not itself announce a published release.
 
 ## Unreleased — 2026-11-28 (cross-platform qualification update)
-- Add a separate internal Linux 1.3.6-rc1 beta-preparation successor with a source-matched lifecycle fix; RC11 remains sealed and the new candidate's start path stays disabled.
-- Record a private local Testnet2 test-pool ACK on authentic work while keeping public pool and network-target block acceptance unverified; no block was submitted.
+- Add a separate internal Linux 1.3.6-rc2 documentation/status successor; preserve RC11 and RC1, correct parent-versus-successor GPU evidence, and keep the generic start gate closed.
+- Record GHOST's isolated Testnet2 node/private pool staged and syncing with zero accepted shares; GPU-B owns the later readiness-gated GPU0 run. No public acceptance or canonical block is claimed; Octominer130 remains held.
 - Keep Ubuntu as development/setup-only; track HiveOS/RabidOS and native Windows management as separate unqualified platform gates. No fee or binary publication.
 
 - Record the internal RC11 exact-package supervised localhost fixture: 30 independent certificate checks, 27 durable local ACKs, and explicit no-public-acceptance boundaries. RC11 remains inactive with generic start disabled.
