@@ -20,11 +20,11 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 
 - We've successfully tested the required calculations and verified mining proofs on RTX 3080 cards in our local test environment.
 - Our first RTX 3080 FP8 share has been accepted by our own test pool using real Pearl test-network work.
-- **November 28 breakthrough:** An RTX 3080 passed our first one-hour FP8 mining test, recording 59 accepted shares on our own synchronized Testnet2 pool. The overnight extension brought the reported total to 115 accepted shares at the latest checkpoint.
+- **November 28 breakthrough:** An RTX 3080 passed our first one-hour FP8 mining test, recording 59 accepted shares on our own synchronized Testnet2 pool. On November 29, the eight-hour aggregate private-pool stability campaign completed, including two watchdog interruptions and guarded resumptions.
 - We plan to test RTX 3060, 3060 Ti, 3070 and 3080 cards on our own hardware.
 - Windows support and cooperation between multiple computers are in development.
 
-Independent public pool acceptance and longer-term stability are not yet confirmed. There is no public miner release at this time.
+Independent public pool acceptance and uninterrupted long-duration stability are not yet confirmed. There is no public miner release at this time.
 
 ## Road to the first beta
 
@@ -34,13 +34,13 @@ Independent public pool acceptance and longer-term stability are not yet confirm
 - [x] Receive live mining jobs from our own synchronized Testnet2 server.
 - [x] Record repeated accepted shares on our own test pool.
 - [x] Pass the first one-hour continuous mining test.
-- [ ] Complete the eight-hour stability test.
+- [x] Complete the eight-hour aggregate stability test (interrupted and resumed).
 - [ ] Test RTX 3060, 3060 Ti and 3070 cards.
 - [ ] Confirm acceptance on an independent public pool.
 - [ ] Complete release packaging and licensing checks.
 - [ ] Publish the first downloadable beta.
 
-[Follow the first-hour mining milestone](https://github.com/Zombiekilla25/project-sidecar/issues/10#issuecomment-7250022917). These miner-reported private test-pool shares use real Testnet2 work, but are not external pool shares or network-accepted blocks. The overnight test is still in progress.
+[Follow the first-hour mining milestone](https://github.com/Zombiekilla25/project-sidecar/issues/10#issuecomment-7250022917). These miner-reported private test-pool shares use real Testnet2 work, but are not external pool shares or network-accepted blocks. The aggregate campaign completed at 05:43 EST on November 29; this was not eight uninterrupted hours. The final consolidated share count has not yet been published.
 
 ## Planned support
 
