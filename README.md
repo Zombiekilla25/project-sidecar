@@ -21,9 +21,9 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 - We've successfully tested the required calculations and verified mining proofs on RTX 3080 cards in our local test environment.
 - Our first RTX 3080 FP8 share has been accepted by our own test pool using real Pearl test-network work.
 - **November 28 breakthrough:** An RTX 3080 passed our first one-hour FP8 mining test, recording 59 accepted shares on our own synchronized Testnet2 pool. On November 29, the eight-hour aggregate private-pool stability campaign completed, including two watchdog interruptions and guarded resumptions.
-- **November 29 (evening):** RTX 3060 (12GB), 3060 Ti (8GB) and 3070 (8GB) passed physical CUDA arithmetic checks on retained fixtures, including parallel operation on a mining rig. Fresh mining candidates and verified Testnet2 shares on these three models are still pending.
+- **November 29 (evening):** RTX 3060 (12GB), 3060 Ti (8GB) and 3070 (8GB) passed physical CUDA arithmetic checks on retained fixtures, including parallel operation on a mining rig. Subsequent short live tests on all three models produced independently verified private Testnet2 shares using a separate computer for proving. Sustained multi-GPU throughput and acceleration gains are still unqualified.
 - The exact internal RC6b package passed 15-minute and 60-minute private Testnet2 runs on one RTX 3080, recording 43 verified shares and zero rejects across both runs. Redistribution clearance remains pending.
-- **November 29 breakthrough:** A retained witness sent from one computer to another over an authenticated LAN connection produced a fresh proof accepted by the unchanged official verifier. This establishes cross-computer proof generation for one offline fixture; live mining integration and sustained acceleration remain unverified.
+- **November 29 breakthrough:** A retained witness sent from one computer to another over an authenticated LAN connection produced a fresh proof accepted by the unchanged official verifier. This established cross-computer proof generation for one offline fixture; subsequent live private mining tests demonstrated the remote proving path on three additional Ampere models. Sustained acceleration remains unverified.
 - Windows support and broader cooperation between multiple computers are in development.
 
 Independent public pool acceptance and uninterrupted long-duration stability are not yet confirmed. There is no public miner release at this time.
@@ -38,7 +38,8 @@ Independent public pool acceptance and uninterrupted long-duration stability are
 - [x] Pass the first one-hour continuous mining test.
 - [x] Complete the eight-hour aggregate stability test (interrupted and resumed).
 - [x] Pass physical arithmetic tests on RTX 3060, 3060 Ti and 3070 cards.
-- [ ] Qualify live Testnet2 mining on RTX 3060, 3060 Ti and 3070 cards.
+- [x] Obtain independently verified private Testnet2 shares on RTX 3060, 3060 Ti and 3070 using remote proving.
+- [ ] Qualify sustained multi-GPU remote mining and measure acceleration gains.
 - [ ] Confirm acceptance on an independent public pool.
 - [ ] Complete release packaging and licensing checks.
 - [ ] Publish the first downloadable beta.
