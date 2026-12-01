@@ -22,9 +22,11 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 - Our first RTX 3080 FP8 share has been accepted by our own test pool using real Pearl test-network work.
 - **November 28 breakthrough:** An RTX 3080 passed our first one-hour FP8 mining test, recording 59 accepted shares on our own synchronized Testnet2 pool. On November 29, the eight-hour aggregate private-pool stability campaign completed, including two watchdog interruptions and guarded resumptions.
 - **November 29 (evening):** RTX 3060 (12GB), 3060 Ti (8GB) and 3070 (8GB) passed physical CUDA arithmetic checks on retained fixtures, including parallel operation on a mining rig. Subsequent short live tests on all three models produced independently verified private Testnet2 shares using a separate computer for proving. Sustained multi-GPU throughput and acceleration gains are still unqualified.
-- The exact internal RC6b package passed 15-minute and 60-minute private Testnet2 runs on one RTX 3080, recording 43 verified shares and zero rejects across both runs. Redistribution clearance remains pending.
+- The exact internal RC6b package passed 15-minute and 60-minute private Testnet2 runs on one RTX 3080, recording 43 verified shares and zero rejects across both runs. Its offline suite passed 64/64, and clean install/uninstall checks passed. This qualifies only the tested private-pool and RTX 3080 scope; redistribution clearance remains pending.
 - **November 29 breakthrough:** A retained witness sent from one computer to another over an authenticated LAN connection produced a fresh proof accepted by the unchanged official verifier. This established cross-computer proof generation for one offline fixture; subsequent live private mining tests demonstrated the remote proving path on three additional Ampere models. Sustained acceleration remains unverified.
 - Windows support and broader cooperation between multiple computers are in development.
+- In a matched offline CPU proving test, four threads delivered 64.83 independently verified proofs/hour versus 37.98 at two threads (+70.7%). All eight fresh certificates passed a separate unchanged verifier. This measures single-host proof throughput, not mining throughput or distributed acceleration.
+- A reproducible source-only Ubuntu 24.04 Linux alpha candidate passed 886/886 source-manifest checks, 31/31 offline package tests and a read-only installer preflight. The archive contains no native binaries; exact-artifact physical qualification and redistribution remain pending.
 
 Independent public pool acceptance and uninterrupted long-duration stability are not yet confirmed. There is no public miner release at this time.
 
@@ -45,6 +47,8 @@ Independent public pool acceptance and uninterrupted long-duration stability are
 - [ ] Publish the first downloadable beta.
 
 [Follow the first-hour mining milestone](https://github.com/Zombiekilla25/project-sidecar/issues/10#issuecomment-7250022917). These miner-reported private test-pool shares use real Testnet2 work, but are not external pool shares or network-accepted blocks. The aggregate campaign completed at 05:43 EST on November 29; this was not eight uninterrupted hours. The final campaign recorded 554 accepted and 11 rejected private shares (98.05% acceptance).
+
+A bounded R1 private Testnet2 comparison measured 42 CPU V3 accepts and 52 CUDA-assisted accepts in roughly 20 minutes per arm, with a +23.82% difficulty-weighted-work point estimate. The reported rate-ratio uncertainty interval is 0.83–1.85, so the result does not establish a gain. It is not commercial TH/s or public-pool acceptance. [R1 comparison and scope](https://github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7288554266).
 
 ## Planned support
 
