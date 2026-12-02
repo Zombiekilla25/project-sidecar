@@ -39,6 +39,8 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 
 Independent public pool acceptance and uninterrupted long-duration stability are not yet confirmed. There is no public miner release at this time.
 
+**December 2 — exact R3f private qualification (idle-only):** The installed internal candidate completed a 780.85-second single-RTX-3080 private Testnet2 phase with **12 independently verified accepted shares, 0 rejects, 2 job rollovers, 9 stale-proof cancellations, and 0 worker failures**. This was one bounded idle-only qualification, not multi-GPU scaling or public-pool acceptance. The rig returned to idle without restarting mining. Proof-build mean was 43.26 s; median queue-to-durable-verified-ack was 79.16 s, which includes verifier/receipt timing and is not pure proof latency. CPU and whole-system energy were unavailable. Redistribution clearance and final release qualification remain pending.
+
 ## First Linux beta checklist
 
 The first beta targets the exact qualified Ubuntu 24.04 package and supported NVIDIA RTX 30-series configurations. Testnet2 is the private qualification network.
