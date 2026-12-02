@@ -37,25 +37,26 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 
 Independent public pool acceptance and uninterrupted long-duration stability are not yet confirmed. There is no public miner release at this time.
 
-## Road to the first beta
+## First Linux beta checklist
 
-- [x] Make RTX 3080 cards perform the required FP8 calculations.
-- [x] Verify mining proofs with Pearl's official verifier.
-- [x] Get the first accepted share on our own test pool using real Testnet2 work.
-- [x] Receive live mining jobs from our own synchronized Testnet2 server.
-- [x] Record repeated accepted shares on our own test pool.
-- [x] Pass the first one-hour continuous mining test.
-- [x] Complete the eight-hour aggregate stability test (interrupted and resumed).
-- [x] Pass physical arithmetic tests on RTX 3060, 3060 Ti and 3070 cards.
-- [x] Obtain independently verified private Testnet2 shares on RTX 3060, 3060 Ti and 3070 using remote proving.
-- [ ] Qualify sustained multi-GPU remote mining and measure acceleration gains.
-- [ ] Confirm acceptance on an independent public pool.
-- [ ] Complete release packaging and licensing checks.
-- [ ] Publish the first downloadable beta.
+The first beta targets the exact qualified Ubuntu 24.04 package and supported NVIDIA RTX 30-series configurations. Testnet2 is the private qualification network.
 
-[Follow the first-hour mining milestone](https://github.com/Zombiekilla25/project-sidecar/issues/10#issuecomment-7250022917). These miner-reported private test-pool shares use real Testnet2 work, but are not external pool shares or network-accepted blocks. The aggregate campaign completed at 05:43 EST on November 29; this was not eight uninterrupted hours. The final campaign recorded 554 accepted and 11 rejected private shares (98.05% acceptance).
+- [x] Demonstrate the required FP8 calculations and verify proofs with Pearl's unchanged verifier.
+- [x] Obtain repeated accepted shares on the private Testnet2 test pool, including single-GPU stability and the separately reported multi-model short tests.
+- [ ] Complete exact-artifact RC6i-R3f qualification, including a clean customer install, setup, start/stop, recovery and uninstall workflow.
+- [ ] Complete dependency redistribution and licensing review for the exact package.
+- [ ] Finish model-specific support checks that are part of the published beta scope.
+- [ ] Obtain final release clearance and owner approval before publishing a downloadable beta.
 
-A bounded R1 private Testnet2 comparison measured 42 CPU V3 accepts and 52 CUDA-assisted accepts in roughly 20 minutes per arm, with a +23.82% difficulty-weighted-work point estimate. The reported rate-ratio uncertainty interval is 0.83–1.85, so the result does not establish a gain. It is not commercial TH/s or public-pool acceptance. [R1 comparison and scope](https://github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7288554266).
+The current exact-artifact release qualification is still in progress. Earlier private Testnet2 and offline results do not establish that the current package has passed installation or release checks.
+
+## Post-beta development goals
+
+- [ ] Qualify sustained multi-GPU remote mining and measure gains with independently verified work.
+- [ ] Qualify authenticated distributed proving across enrolled computers.
+- [ ] Confirm compatibility and accepted work with an authorized independent public FP8 pool. No compatible public endpoint has been verified; public-pool acceptance is not a first-beta requirement. Testnet2 results do not count as public-pool acceptance. See [issue #10](https://github.com/Zombiekilla25/project-sidecar/issues/10).
+- [ ] Develop Windows/RTX 50-series and AMD support.
+- [ ] Continue FPGA/FK33 research after separate licensing and qualification.
 
 ## Planned support
 
