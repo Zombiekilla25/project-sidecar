@@ -18,6 +18,8 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 
 **In development — not yet available for download.**
 
+**December 2 — exact R3f installed quick:** The sealed build pair and CPU ABI controls passed; the exact package installed in a disposable environment and its setup wizard completed with mining disabled. The installed offline quick completed 200 M16/N16/K1024 candidates in **0.765283 s (261.34 attempts/s)**; the 33,920 arithmetic-oracle words passed, one fresh proof passed the unchanged verifier, and a corrupted proof was refused. The package's declared M×N×K accounting is **68.509 million units/s** (262,144 units per attempt), not commercial FP8 TH/s. Sampled GPU-board energy was estimated at 74.58 J over 0.797 s of telemetry coverage; CPU/system energy and sustained mining efficiency were not measured. Private Testnet2 and full removal/recovery qualification remain pending.
+
 - **December 2 — RTX 3080 reference-geometry measurement:** A short physical SM86 run completed 22 deterministic M64/N64/K1024 candidates (4,194,304 protocol work units each) at **51.71 attempts/s** and **216.884 million protocol work units/s**. The 66 CUDA events matched the CPU oracle with no fallback; six fresh proofs passed the unchanged stock verifier. Summed device-kernel events measured **54,788,096 MACs in 4.971296 ms (11.021 GMAC/s)**. This is an offline fixture, not sustained mining or pool acceptance. Commercial TH/s equivalence is unestablished, and integrated GPU energy was not measured.
 
 - We've successfully tested the required calculations and verified mining proofs on RTX 3080 cards in our local test environment.
