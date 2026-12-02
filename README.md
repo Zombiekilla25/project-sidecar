@@ -18,7 +18,7 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 
 **In development — not yet available for download.**
 
-**December 2 — exact R3f installed quick:** The sealed build pair and CPU ABI controls passed; the exact package installed in a disposable environment and its setup wizard completed with mining disabled. The installed offline quick completed 200 M16/N16/K1024 candidates in **0.765283 s (261.34 attempts/s)**; the 33,920 arithmetic-oracle words passed, one fresh proof passed the unchanged verifier, and a corrupted proof was refused. The package's declared M×N×K accounting is **68.509 million units/s** (262,144 units per attempt), not commercial FP8 TH/s. Sampled GPU-board energy was estimated at 74.58 J over 0.797 s of telemetry coverage; CPU/system energy and sustained mining efficiency were not measured. Private Testnet2 and full removal/recovery qualification remain pending.
+**December 2 — exact R3f installed quick (internal, one RTX 3080):** The exact sealed source candidate completed two clean source builds with all five generated outputs byte-identical; CPU ABI positive and wrong-digest controls passed. An isolated install and setup wizard passed with mining disabled. The installed offline quick checked 33,920 arithmetic-oracle words and completed 200 M16/N16/K1024 attempts in **0.765283 s (261.34 attempts/s)**; one fresh proof passed the unchanged verifier and a corrupted proof was refused. Declared fixture accounting was **68.51 million reference units/s**, not commercial FP8 TH/s. Sampled GPU-board energy was 74.58 J over 0.797 s of telemetry; CPU/system energy and sustained mining efficiency were not measured. This evidence is internal-only and does not open the ordinary installer.
 
 - **December 2 — RTX 3080 reference-geometry measurement:** A short physical SM86 run completed 22 deterministic M64/N64/K1024 candidates (4,194,304 protocol work units each) at **51.71 attempts/s** and **216.884 million protocol work units/s**. The 66 CUDA events matched the CPU oracle with no fallback; six fresh proofs passed the unchanged stock verifier. Summed device-kernel events measured **54,788,096 MACs in 4.971296 ms (11.021 GMAC/s)**. This is an offline fixture, not sustained mining or pool acceptance. Commercial TH/s equivalence is unestablished, and integrated GPU energy was not measured.
 
@@ -32,29 +32,31 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 - **November 29 breakthrough:** A retained witness sent from one computer to another over an authenticated LAN connection produced a fresh proof accepted by the unchanged official verifier. This established cross-computer proof generation for one offline fixture; subsequent live private mining tests demonstrated the remote proving path on three additional Ampere models. Sustained acceleration remains unverified.
 - Windows support and broader cooperation between multiple computers are in development.
 - In a matched offline CPU proving test, four threads delivered 64.83 independently verified proofs/hour versus 37.98 at two threads (+70.7%). All eight fresh certificates passed a separate unchanged verifier. This measures single-host proof throughput, not mining throughput or distributed acceleration.
-- The reproducible source-only Ubuntu 24.04 Linux alpha candidate passed 908/908 source-manifest checks and 29/29 focused offline tests. Its source archive contains no native binaries, and an external build receipt records Ubuntu 24.04/glibc 2.39 with SM86. Exact-artifact qualification for the release path, installation and redistribution clearance remain pending.
+- The exact R3f source-only Ubuntu 24.04 candidate passed 169/169 package regressions and verified all 934 archived source entries. Its two-root build pair matched all five outputs; fresh ABI controls passed. The private source-rights review found no unresolved external permission request for the source-only allowlist. The sealed manifest remains pending/internal-only, so public installation and publication are still blocked.
 
 - **December 1 RC6h private stability:** The exact internal source candidate completed a 3,600.50-second private Testnet2 phase on one RTX 3080: 80 independently verified shares accepted, 1 stale share rejected, 12 durable epoch closures across 11 rollovers, 50 independently verified accepted candidates after changed job and pool generation, and zero worker failures. GPU ownership was restored and the scoped endpoint stopped. This is private Testnet2 evidence, not public-pool acceptance.
 - Its separate offline quick passed 33,920 arithmetic-oracle words and produced a fresh proof accepted by the unchanged verifier (46.35 s proving, 9.19 s verification); the corrupted-proof control was rejected. These fixture timings are not mining throughput.
 - A retained-fixture offline prover comparison verified 8/8 fresh proofs and rejected 8/8 corrupted controls. After excluding cold verifier startup, serial measured 85.08 verified proofs/h versus 83.44 for overlap; both paired comparisons favored serial. The result shows no overlap throughput gain.
 - A separate two-thread, offline native-columns16 full-proof comparison produced 8/8 fresh certificates accepted by the unchanged verifier. Stock measured 31.35 verified proofs/h versus 30.89 for columns16; the experimental candidate was slower in all four matched pairs and saved only 97 MiB (1.2%) peak RSS. It was not promoted; stock remains the default. [Full comparison on issue #12](https://github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7329986138).
 
-Independent public pool acceptance and uninterrupted long-duration stability are not yet confirmed. There is no public miner release at this time.
+Independent public-pool acceptance is unconfirmed, and no public miner release is available. R3f's exact internal qualification was bounded to 780.85 seconds on one idle RTX 3080; it does not establish longer-duration stability.
 
-**December 2 — exact R3f private qualification (idle-only):** The installed internal candidate completed a 780.85-second single-RTX-3080 private Testnet2 phase with **12 independently verified accepted shares, 0 rejects, 2 job rollovers, 9 stale-proof cancellations, and 0 worker failures**. The run completed 30,568 CUDA attempts (39.15 attempts/s) and 128,916 difficulty-weighted internal accounting units/s; seven accepted candidates came from changed job contexts. This was one bounded idle-only qualification, not multi-GPU scaling or public-pool acceptance. The rig returned to idle without restarting mining. Mean proof-build time was 43.26 s; median queue-to-durable-verified-ack was 79.16 s, which includes verifier/receipt timing and is not pure proof latency. GPU-board estimates were 87.42 kJ over 832.49 s of telemetry including setup and teardown; CPU and whole-system energy were unavailable. Redistribution clearance and final release qualification remain pending.
+**December 2 — exact R3f private qualification (idle-only):** The installed internal candidate completed 780.85 seconds on one RTX 3080: **12 independently verified private Testnet2 accepts, 0 rejects, 2 job rollovers, 9 stale-proof cancellations, and 0 worker failures**. It completed 30,568 CUDA attempts (39.15 attempts/s); seven accepted candidates came from changed job contexts. Median queue-to-durable-verified-ack was 79.16 seconds, including verifier/receipt time rather than pure proof latency. Sampled GPU-board energy was 87.42 kJ over 832.49 seconds including setup and teardown; CPU/whole-system energy was unavailable. The rig returned to idle. This is bounded internal idle-only evidence, not multi-GPU or public-pool qualification.
 
 ## First Linux beta checklist
 
-The first beta targets the exact qualified Ubuntu 24.04 package and supported NVIDIA RTX 30-series configurations. Testnet2 is the private qualification network.
+The first beta is scoped to the exact Ubuntu 24.04 x86-64 source package and only the GPU models individually qualified on that artifact. Testnet2 is the private qualification network.
 
-- [x] Demonstrate the required FP8 calculations and verify proofs with Pearl's unchanged verifier.
-- [x] Obtain repeated accepted shares on the private Testnet2 test pool, including single-GPU stability and the separately reported multi-model short tests.
-- [ ] Complete exact-artifact RC6i-R3f qualification, including a clean customer install, setup, start/stop, recovery and uninstall workflow.
-- [ ] Complete dependency redistribution and licensing review for the exact package.
-- [ ] Finish model-specific support checks that are part of the published beta scope.
-- [ ] Obtain final release clearance and owner approval before publishing a downloadable beta.
+- [x] Exact R3f two-root build reproducibility, source-entry checks, CPU ABI positive and negative controls.
+- [x] Isolated exact-artifact installation and setup wizard; mining stayed disabled during setup.
+- [x] Installed offline quick: exact arithmetic oracle, independently verified fresh proof, corrupt-proof rejection, sanitized report.
+- [x] Bounded internal idle-only private Testnet2 phase on one RTX 3080: 12 accepted, 0 rejects, 2 rollovers, 0 worker failures; isolated uninstall passed.
+- [x] Source-only rights and dependency-notice review found no unresolved external permission request for the reviewed allowlist.
+- [ ] Prepare a separate source-bound distribution successor that binds the final receipts/notices and passes the ordinary public installer gate. The current R3f manifest is pending and `internal_only: true`; its public installer must refuse.
+- [ ] Qualify crash recovery separately. The tested R3f receipts establish the bounded graceful lifecycle only.
+- [ ] Publish only after the final manifest/installer gates pass and the owner approves.
 
-The current exact-artifact release qualification is still in progress. Earlier private Testnet2 and offline results do not establish that the current package has passed installation or release checks.
+The exact public-release gate remains closed despite the completed internal R3f qualification. Current artifact hardware evidence is one RTX 3080 in idle-only mode. Other models and production-owner operation are not qualified by this receipt.
 
 ## Post-beta development goals
 
@@ -68,12 +70,11 @@ The current exact-artifact release qualification is still in progress. Earlier p
 
 | Hardware and software | Goal |
 | --- | --- |
-| NVIDIA RTX 30-series | First priority |
-| NVIDIA RTX 50-series | Additional support |
-| Linux, HiveOS and RabidOS | Simple mining setup |
-| Windows | Native command-line miner |
+| Ubuntu 24.04 x86-64 / NVIDIA RTX 3080 (one GPU) | Exact R3f internal qualification passed; public distribution gate remains closed |
+| Other RTX 30-series models | Not qualified on exact R3f artifact |
+| Ubuntu 22.04 / RabidOS, Windows, AMD, FPGA | Outside this candidate's supported scope |
 
-The miner is intended to be free to download, with open-source code and a clearly disclosed developer fee. Release and redistribution requirements still need to be completed.
+The Testnet2 beta is intended to be free to use with no developer fee. Do not distribute the current internal-only source candidate; its ordinary installer remains gated.
 
 We plan to leave overclocking and power tuning to existing tools such as HiveOS, RabidOS and MSI Afterburner.
 
