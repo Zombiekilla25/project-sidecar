@@ -46,7 +46,7 @@ Independent public-pool acceptance is unconfirmed, and no public miner release i
 
 ## First Linux beta checklist
 
-The first beta targets Linux x86-64 on Ubuntu 24.04, with GPU and CPU operating modes qualified separately on the exact source package. List only individually qualified NVIDIA RTX 30-series models. Testnet2 is the private qualification network. A CPU proving benchmark does not qualify standalone CPU-only mining.
+The first beta targets Linux x86-64 on Ubuntu 24.04, with GPU and CPU operating modes qualified separately on the exact source package. List only individually qualified NVIDIA RTX 30-series models. Testnet2 is the private qualification network. A CPU proving benchmark does not qualify standalone CPU-only mining. The current R3g pool entrypoint refuses CPU-only mining dispatch, so R3g does not claim standalone CPU-only mining support.
 
 - [x] Exact R3f two-root build reproducibility, source-entry checks, CPU ABI positive and negative controls.
 - [x] Isolated exact-artifact installation and setup wizard; mining stayed disabled during setup.
@@ -54,7 +54,7 @@ The first beta targets Linux x86-64 on Ubuntu 24.04, with GPU and CPU operating 
 - [x] Bounded internal idle-only private Testnet2 phase on one RTX 3080: 12 accepted, 0 rejects, 2 rollovers, 0 worker failures; isolated uninstall passed.
 - [x] Source-only rights and dependency-notice review found no unresolved external permission request for the reviewed allowlist.
 - [ ] Complete R3g's exact two-root build, ABI/device and package workflow qualification, bind the source-only notices and receipts, then obtain final owner release approval. R3g remains internal-only; its public installer must refuse.
-- [ ] Qualify standalone CPU-only mining with the existing reference/runtime where supported, including the complete local search, proof, independent verification and private Testnet2 share path. Keep this result separate from CPU proving and CPU-assisted GPU mining; document unsupported modes clearly.
+- [ ] Document each supported operating mode separately and qualify the exact-artifact path. R3g currently refuses standalone CPU-only mining dispatch, so do not claim CPU-only mining support for this candidate. CPU proving and CPU-assisted GPU mining are distinct. If an existing reference/runtime supports standalone CPU mining, qualify its complete search, proof, independent verification and private Testnet2 share path before claiming it.
 - [ ] Qualify crash recovery separately. The tested R3f receipts establish the bounded graceful lifecycle only.
 - [ ] Publish only after the final manifest/installer gates pass and the owner approves.
 
@@ -73,7 +73,7 @@ The exact public-release gate remains closed despite the completed internal R3f 
 | Hardware and software | Goal |
 | --- | --- |
 | Ubuntu 24.04 x86-64 / individually qualified NVIDIA RTX 30-series model | Exact-artifact qualification required for each supported model; public distribution gate remains closed |
-| Linux CPU-only mining | P0 qualification target using the existing reference/runtime where supported; CPU proving alone does not qualify mining |
+| Linux CPU-only mining | R3g entrypoint refuses this mode; no CPU-only mining support is claimed for this candidate |
 | Other RTX 30-series models | Not qualified on exact R3f artifact |
 | Ubuntu 22.04 / RabidOS, Windows, AMD, FPGA | Outside this candidate's supported scope |
 
