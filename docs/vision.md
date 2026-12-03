@@ -51,6 +51,8 @@ These areas are planned directions, not present product capabilities:
 - **Additional providers and platforms:** Further NVIDIA and AMD devices, Windows, HiveOS, and RabidOS, each with independent compatibility and qualification.
 - **FPGA and specialized compute:** Reusable accelerator infrastructure, mining engines, AI inference feasibility, and PCIe/HBM integration. The active qualification plan is tracked in [issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4). FPGA research is algorithm-independent where practical and proceeds separately from the Linux beta.
 
-## Roadmap governance
+## Security and roadmap governance
+
+Security is a foundational requirement for networked Sidecar services. The [security architecture and threat model](security-architecture.md) defines the future distributed-management gate, and the root [security policy](../SECURITY.md) gives a private vulnerability-reporting route. These requirements do not expand the immediate local Linux beta.
 
 The [engineering roadmap](roadmap.md) sequences these workstreams and preserves the existing FK33 implementation phases. GitHub issues remain the detailed acceptance records. Closing an issue or completing an offline prototype does not establish that a feature is available to customers. Reconcile status and acceptance criteria before scheduling or making a public capability claim.
