@@ -31,20 +31,26 @@ Qualify additional NVIDIA and AMD GPUs and CPU configurations. Revalidate each o
 
 Develop algorithm-independent workload-provider interfaces, device capability descriptors, benchmark contracts, explicit resource assignment, leases, and authenticated worker interfaces. Keep algorithm-specific adapters outside these foundations.
 
-### 4. Coordinate authorized devices
+### 4. Security architecture and threat-model gate
 
-Develop opt-in local-network discovery, explicit secure enrollment, capability inventory, cooperative scheduling, bounded queues, stale-work rejection, fallback, and recovery. Cross-machine execution is enabled only for authenticated enrolled workers and independently verified results.
+Status: REQUIRED BEFORE ENABLING NETWORKED OR REMOTELY MANAGED FEATURES; not a blocker for the local first beta.
+
+Define trust boundaries, assets, adversaries, protocol requirements, workload isolation, update security, privacy, and recovery. Review mutual authentication, enrollment, leases, result verification, dependencies, and updates as an integrated system. Require controlled adversarial testing and independent security review before enabling distributed execution or dashboard management. See [the security architecture and threat model](security-architecture.md) and [the vulnerability reporting policy](../SECURITY.md).
+
+### 5. Coordinate authorized devices
+
+Develop opt-in local-network discovery, explicit secure enrollment, capability inventory, cooperative scheduling, bounded queues, stale-work rejection, fallback, and recovery. Discovery alone grants no permission. Cross-machine execution is enabled only for authenticated enrolled workers and independently verified results.
 
 - Authenticated distributed proving: [issue #13](https://github.com/Zombiekilla25/project-sidecar/issues/13).
-- Historical cluster discovery/scheduling proposal: [issue #14](https://github.com/Zombiekilla25/project-sidecar/issues/14), currently closed with unchecked acceptance items. Treat it as a prior requirements record; reopen or replace it before scheduling implementation.
+- Historical cluster discovery/scheduling proposal: [issue #14](https://github.com/Zombiekilla25/project-sidecar/issues/14), currently closed with unchecked acceptance items. Treat it as a prior requirements record; reconcile its tracking status before scheduling implementation.
 
-### 5. Add monitoring and controlled management
+### 6. Add monitoring and controlled management
 
-Build browser-based cluster monitoring for enrolled devices, capabilities, health, active jobs, telemetry, verified work, and recovery. Introduce remote controls only after worker authentication, role boundaries, local safety limits, audit history, and recovery have been qualified.
+Build browser-based cluster monitoring for enrolled devices, capabilities, health, active jobs, telemetry, verified work, errors, and recovery. Introduce remote controls only after worker authentication, role boundaries, local safety limits, audit history, recovery, and the security gate have been qualified.
 
 - Historical dashboard proposal: [issue #19](https://github.com/Zombiekilla25/project-sidecar/issues/19), currently closed with unchecked acceptance items. Its issue state does not mean the dashboard is implemented or available.
 
-### 6. Advance FPGA and specialized compute
+### 7. Advance FPGA and specialized compute
 
 Continue reusable FPGA infrastructure, mining acceleration, AI inference feasibility, and PCIe/HBM integration separately from the Linux beta. Qualify software-reference parity, resource use, routed timing, recovery, and end-to-end verified benefit before making performance claims. The detailed accelerator milestone is [issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4).
 
