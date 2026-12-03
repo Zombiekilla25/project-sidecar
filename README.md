@@ -18,6 +18,20 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 
 **In development — not yet available for download.**
 
+## December 3 — Development progress
+
+**The first Linux beta has passed internal hardware qualification. Public release preparation is underway.**
+
+- **Linux beta:** The exact R3g candidate passed reproducible builds, 169 package checks, isolated installation/setup, RTX 3080 arithmetic and proof verification, and clean removal. A bounded 780.686-second private Testnet2 run produced 14 independently verified accepts, one stale rejection and two job rollovers. Public redistribution, release metadata, and final approval remain pending. [Qualification record](https://github.com/Zombiekilla25/project-sidecar/issues/15#issuecomment-7379379375).
+- **Multi-GPU mining:** In a separate Ubuntu 22.04 component campaign, sustained three-GPU private Testnet2 mining passed. Matched 660-second exposure runs with complete drain produced 18 versus 21 accepted shares and approximately 14,180 versus 16,492 difficulty-weighted accepted work units/s (+16.3%), with zero rejects and zero unresolved candidates in both runs. Median ingress capacity wait increased from 0.008 ms to 23.4 s; sampled participating GPU-board energy increased from 18.28 to 62.80 kJ. The proof-and-receipt pipeline is the leading scaling bottleneck; proof-only latency remains unmeasured. This is not commercial TH/s, whole-system energy, or qualification of the R3g package on additional GPUs. [Performance tracking](https://github.com/Zombiekilla25/project-sidecar/issues/12).
+- **AMD and Windows:** Physical RX 6600 XT OpenCL enumeration and native worker loader checks passed; physical arithmetic and performance remain pending. RTX 5060 CUDA-to-WDDM identity checks passed at its existing power limit; native SM120 arithmetic and sustained Windows mining remain unqualified.
+- **FPGA and AI:** A production-target two-lane DSP INT8 compute-core fixture closed routed timing at 150 MHz (64 DSPs, 1,090 LUTs, 1,688 registers, +1.724 ns setup and +0.019 ns hold slack). This is implementation evidence, not physical FPGA execution, integrated AI inference, mining speedup or engineering-sample compatibility. [FPGA research](https://github.com/Zombiekilla25/project-sidecar/issues/4).
+- **Beyond mining:** Our [founding vision](docs/vision.md), [engineering roadmap](docs/roadmap.md), [network security architecture](docs/security-architecture.md) and [vulnerability disclosure policy](SECURITY.md) now document the longer-term goal: secure, user-controlled cooperation across CPUs, GPUs and FPGAs for mining, AI and other useful compute.
+
+The initial beta remains focused on qualified Linux GPU mining with CPU-assisted proving. Standalone CPU-only mining, broader hardware support, independent public-pool acceptance and distributed acceleration are follow-on work, not prerequisites for this first release. No public download is available yet.
+
+### Earlier engineering milestones
+
 **December 2 — exact R3f installed quick (internal, one RTX 3080):** The exact sealed source candidate completed two clean source builds with all five generated outputs byte-identical; CPU ABI positive and wrong-digest controls passed. An isolated install and setup wizard passed with mining disabled. The installed offline quick checked 33,920 arithmetic-oracle words and completed 200 M16/N16/K1024 attempts in **0.765283 s (261.34 attempts/s)**; one fresh proof passed the unchanged verifier and a corrupted proof was refused. Declared fixture accounting was **68.51 million reference units/s**, not commercial FP8 TH/s. Sampled GPU-board energy was 74.58 J over 0.797 s of telemetry; CPU/system energy and sustained mining efficiency were not measured. This evidence is internal-only and does not open the ordinary installer.
 
 - **December 2 — RTX 3080 reference-geometry measurement:** A short physical SM86 run completed 22 deterministic M64/N64/K1024 candidates (4,194,304 protocol work units each) at **51.71 attempts/s** and **216.884 million protocol work units/s**. The 66 CUDA events matched the CPU oracle with no fallback; six fresh proofs passed the unchanged stock verifier. Summed device-kernel events measured **54,788,096 MACs in 4.971296 ms (11.021 GMAC/s)**. This is an offline fixture, not sustained mining or pool acceptance. Commercial TH/s equivalence is unestablished, and integrated GPU energy was not measured.
@@ -27,7 +41,7 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 - We've successfully tested the required calculations and verified mining proofs on RTX 3080 cards in our local test environment.
 - Our first RTX 3080 FP8 share has been accepted by our own test pool using real Pearl test-network work.
 - **November 28 breakthrough:** An RTX 3080 passed our first one-hour FP8 mining test, recording 59 accepted shares on our own synchronized Testnet2 pool. On November 29, the eight-hour aggregate private-pool stability campaign completed, including two watchdog interruptions and guarded resumptions.
-- **November 29 (evening):** RTX 3060 (12GB), 3060 Ti (8GB) and 3070 (8GB) passed physical CUDA arithmetic checks on retained fixtures, including parallel operation on a mining rig. Subsequent short live tests on all three models produced independently verified private Testnet2 shares using a separate computer for proving. Sustained multi-GPU throughput and acceleration gains are still unqualified.
+- **November 29 (evening):** RTX 3060 (12GB), 3060 Ti (8GB) and 3070 (8GB) passed physical CUDA arithmetic checks on retained fixtures, including parallel operation on a mining rig. Subsequent short live tests on all three models produced independently verified private Testnet2 shares using a separate computer for proving. At that stage, sustained multi-GPU throughput and acceleration gains were unqualified; the separate December 3 result above is the subsequent bounded comparison.
 - **Historical RC6b binary-package result:** The internal RC6b package passed 15-minute and 60-minute private Testnet2 runs on one RTX 3080, recording 43 verified shares and zero rejects across both runs. Its offline suite passed 64/64, and clean install/uninstall checks passed. The old binary package was not cleared for redistribution. This historical binary-package status is separate from the R3f source-only rights review below; it does not establish public clearance for the current candidate.
 - **November 29 breakthrough:** A retained witness sent from one computer to another over an authenticated LAN connection produced a fresh proof accepted by the unchanged official verifier. This established cross-computer proof generation for one offline fixture; subsequent live private mining tests demonstrated the remote proving path on three additional Ampere models. Sustained acceleration remains unverified.
 - Windows support and broader cooperation between multiple computers are in development.
@@ -56,18 +70,20 @@ The first beta targets Linux x86-64 on Ubuntu 24.04, with GPU and CPU operating 
 - [x] R3g exact two-root build, ABI, selected RTX 3080 identity/parity, isolated installation/setup, installed offline quick and cleanup uninstall/idle restoration passed on the profile-bearing archive. This remains internal qualification only.
 - [x] Complete exact R3g internal idle-only qualification: reproducible build pair, ABI controls, isolated installation/setup, RTX 3080 offline quick, 780.686-second private Testnet2 phase (14 independently verified accepts, 1 stale rejection, 2 rollovers), clean uninstall and idle restoration. This is an internal qualification result, not public release authorization.
 - [ ] Complete exact R3g redistribution/notice clearance and public-manifest transition, then obtain owner approval. R3g remains `internal_only`; its ordinary installer must continue to refuse.
-- [ ] Document each supported operating mode separately and qualify the exact-artifact path. R3g currently refuses standalone CPU-only mining dispatch, so do not claim CPU-only mining support for this candidate. CPU proving and CPU-assisted GPU mining are distinct. If an existing reference/runtime supports standalone CPU mining, qualify its complete search, proof, independent verification and private Testnet2 share path before claiming it.
+- [ ] Document and qualify the supported GPU mining and CPU-assisted proving modes on the exact public artifact. Standalone CPU-only mining is unsupported in R3g and is separate post-beta work.
 - [ ] Qualify crash recovery separately. The tested R3f receipts establish the bounded graceful lifecycle only.
 - [ ] Publish only after the final manifest/installer gates pass and the owner approves.
 
-The exact public-release gate remains closed despite the completed internal R3f qualification. Current artifact hardware evidence is one RTX 3080 in idle-only mode. Other models and production-owner operation are not qualified by this receipt.
+The exact public-release gate remains closed despite completed internal R3f and R3g qualification. Current artifact hardware evidence is one RTX 3080 in idle-only mode. Other models and production-owner operation are not qualified by this receipt.
 
 ## Post-beta development goals
 
-- [ ] Qualify sustained multi-GPU remote mining and measure gains with independently verified work.
+- [x] Complete a bounded sustained three-GPU remote-mining comparison with independently verified work (December 3; +16.3% accepted work/s).
+- [ ] Improve multi-GPU efficiency, qualify additional proof capacity and scale beyond three GPUs.
 - [ ] Qualify authenticated distributed proving across enrolled computers.
 - [ ] Confirm compatibility and accepted work with an authorized independent public FP8 pool. No compatible public endpoint has been verified; public-pool acceptance is not a first-beta requirement. Testnet2 results do not count as public-pool acceptance. See [issue #10](https://github.com/Zombiekilla25/project-sidecar/issues/10).
-- [ ] Develop Windows/RTX 50-series and AMD support.
+- [ ] Qualify standalone CPU-only mining, including search, proof generation, independent verification and private Testnet2 work.
+- [ ] Develop Windows/RTX 50-series, AMD, HiveOS and RabidOS support.
 - [ ] Continue FPGA/FK33 research after separate licensing and qualification.
 
 ## Planned support
@@ -93,6 +109,9 @@ We plan to leave overclocking and power tuning to existing tools such as HiveOS,
 
 ## Follow our progress
 
+- [Founding vision](docs/vision.md)
+- [Engineering roadmap](docs/roadmap.md)
+- [Network security requirements](docs/security-architecture.md)
 - [Development roadmap and issues](https://github.com/Zombiekilla25/project-sidecar/issues)
 - [Releases](https://github.com/Zombiekilla25/project-sidecar/releases)
 - [Detailed engineering history](docs/milestones/2026-11-28-readme-history.md)
