@@ -10,7 +10,9 @@ Please report suspected security vulnerabilities privately. If GitHub private vu
 
 https://github.com/Zombiekilla25/project-sidecar/security/advisories/new
 
-If that private reporting path is unavailable, contact the repository maintainer through the maintainer's GitHub profile and request a private disclosure channel. Do not post exploit details, credentials, personal data, or unredacted logs in a public issue or pull request.\n\nBefore this policy is treated as operational, maintainers should verify private reporting is enabled or publish a monitored private security contact and update this file.
+If that private reporting path is unavailable, contact the repository maintainer through the maintainer's GitHub profile and request a private disclosure channel. Do not post exploit details, credentials, personal data, or unredacted logs in a public issue or pull request.
+
+Before this policy is treated as operational, maintainers should verify private reporting is enabled or publish a monitored private security contact and update this file.
 
 A useful report includes the affected commit or release, affected component, a concise impact description, and safe reproduction steps. Remove secrets, wallet data, private keys, host identifiers, and unrelated personal information. Do not access systems or data without authorization, disrupt services, or test against production devices or networks.
 
