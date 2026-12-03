@@ -31,9 +31,9 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 - **Historical RC6b binary-package result:** The internal RC6b package passed 15-minute and 60-minute private Testnet2 runs on one RTX 3080, recording 43 verified shares and zero rejects across both runs. Its offline suite passed 64/64, and clean install/uninstall checks passed. The old binary package was not cleared for redistribution. This historical binary-package status is separate from the R3f source-only rights review below; it does not establish public clearance for the current candidate.
 - **November 29 breakthrough:** A retained witness sent from one computer to another over an authenticated LAN connection produced a fresh proof accepted by the unchanged official verifier. This established cross-computer proof generation for one offline fixture; subsequent live private mining tests demonstrated the remote proving path on three additional Ampere models. Sustained acceleration remains unverified.
 - Windows support and broader cooperation between multiple computers are in development.
-- In a matched offline CPU proving test, four threads delivered 64.83 independently verified proofs/hour versus 37.98 at two threads (+70.7%). All eight fresh certificates passed a separate unchanged verifier. This measures single-host proof throughput, not mining throughput or distributed acceleration.
+- In a matched offline CPU proving test, four threads delivered 64.83 independently verified proofs/hour versus 37.98 at two threads (+70.7%). All eight fresh certificates passed a separate unchanged verifier. This measures single-host proof throughput, not mining throughput, standalone CPU-only mining or distributed acceleration.
 - The exact R3f source-only Ubuntu 24.04 package passed 169/169 regressions, a five-output two-root build pair, fresh ABI controls, isolated install/setup, offline quick, one 780.85-second idle-only private Testnet2 phase on one RTX 3080 (12 accepts, 0 rejects, 2 rollovers), and uninstall. Its source-only rights review found no unresolved external permission request; its manifest remained internal-only.
-- A separate R3g source candidate is now assembled with a new release identity and 934 manifest entries. Its build profile and exact-package qualification remain pending and `internal_only` is true; it has no download. The ordinary installer must continue to refuse it.
+- A separate R3g source candidate is assembled with a new release identity and 934 manifest entries. Its clean extraction, 934 source checks, 169 regressions and source-payload audit pass; exact output build pairs, executable/device qualification, installation, offline benchmark, private mining and removal remain pending. Its manifest is `internal_only`; it has no download, and the ordinary installer must continue to refuse it.
 
 - **December 1 RC6h private stability:** The exact internal source candidate completed a 3,600.50-second private Testnet2 phase on one RTX 3080: 80 independently verified shares accepted, 1 stale share rejected, 12 durable epoch closures across 11 rollovers, 50 independently verified accepted candidates after changed job and pool generation, and zero worker failures. GPU ownership was restored and the scoped endpoint stopped. This is private Testnet2 evidence, not public-pool acceptance.
 - Its separate offline quick passed 33,920 arithmetic-oracle words and produced a fresh proof accepted by the unchanged verifier (46.35 s proving, 9.19 s verification); the corrupted-proof control was rejected. These fixture timings are not mining throughput.
@@ -46,7 +46,7 @@ Independent public-pool acceptance is unconfirmed, and no public miner release i
 
 ## First Linux beta checklist
 
-The first beta is scoped to the exact Ubuntu 24.04 x86-64 source package and only the GPU models individually qualified on that artifact. Testnet2 is the private qualification network.
+The first beta targets Linux x86-64 on Ubuntu 24.04, with GPU and CPU operating modes qualified separately on the exact source package. List only individually qualified NVIDIA RTX 30-series models. Testnet2 is the private qualification network. A CPU proving benchmark does not qualify standalone CPU-only mining.
 
 - [x] Exact R3f two-root build reproducibility, source-entry checks, CPU ABI positive and negative controls.
 - [x] Isolated exact-artifact installation and setup wizard; mining stayed disabled during setup.
@@ -54,6 +54,7 @@ The first beta is scoped to the exact Ubuntu 24.04 x86-64 source package and onl
 - [x] Bounded internal idle-only private Testnet2 phase on one RTX 3080: 12 accepted, 0 rejects, 2 rollovers, 0 worker failures; isolated uninstall passed.
 - [x] Source-only rights and dependency-notice review found no unresolved external permission request for the reviewed allowlist.
 - [ ] Complete R3g's exact two-root build, ABI/device and package workflow qualification, bind the source-only notices and receipts, then obtain final owner release approval. R3g remains internal-only; its public installer must refuse.
+- [ ] Qualify standalone CPU-only mining with the existing reference/runtime where supported, including the complete local search, proof, independent verification and private Testnet2 share path. Keep this result separate from CPU proving and CPU-assisted GPU mining; document unsupported modes clearly.
 - [ ] Qualify crash recovery separately. The tested R3f receipts establish the bounded graceful lifecycle only.
 - [ ] Publish only after the final manifest/installer gates pass and the owner approves.
 
@@ -71,7 +72,8 @@ The exact public-release gate remains closed despite the completed internal R3f 
 
 | Hardware and software | Goal |
 | --- | --- |
-| Ubuntu 24.04 x86-64 / NVIDIA RTX 3080 (one GPU) | Exact R3f internal qualification passed; public distribution gate remains closed |
+| Ubuntu 24.04 x86-64 / individually qualified NVIDIA RTX 30-series model | Exact-artifact qualification required for each supported model; public distribution gate remains closed |
+| Linux CPU-only mining | P0 qualification target using the existing reference/runtime where supported; CPU proving alone does not qualify mining |
 | Other RTX 30-series models | Not qualified on exact R3f artifact |
 | Ubuntu 22.04 / RabidOS, Windows, AMD, FPGA | Outside this candidate's supported scope |
 
