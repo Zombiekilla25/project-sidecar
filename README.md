@@ -26,7 +26,18 @@ Our first goal is simple: **get a working miner into people's hands.** We can im
 
 **In development — not yet available for download.**
 
-## December 3 — Development progress (evening update)
+## December 4 — Development progress
+
+**The final Linux beta successor has passed its reproducible build, installation and offline hardware checks. It has also produced independently accepted private Testnet2 work, but the complete qualification remains open.**
+
+- **Linux beta:** The exact R3g2 successor completed two native builds with all five outputs byte-identical, positive and negative ABI controls, and fresh isolated installation/setup with mining disabled. On one RTX 3080, the installed offline quick matched 33,920 arithmetic-oracle words over 200 attempts (261.33 attempts/s); an independent verifier accepted the fresh proof and rejected a corrupted control. The subsequent private Testnet2 run produced one independently accepted share and zero verified stale shares before a GPU process-lifecycle observer stopped it after 111.531 seconds. Cleanup passed. This is not a completed mining qualification, and the local scorer did not finish. The next step is to correct and qualify the observer without weakening device ownership checks, then complete a fresh bounded campaign. No public-pool result or commercial hashrate is claimed. Redistribution clearance, release signing and publication approval remain open. [Release tracking](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+- **FPGA research:** A windowed Pearl permutation timing successor completed out-of-context routing at 150 MHz: +0.963 ns setup slack, +0.010 ns hold slack, all 64,682 routable nets routed, zero routing or DRC errors; 46,004 LUTs, 26,956 registers and 48 DSPs. Separate linked INT8 and W4A8 accelerator fixtures also passed out-of-context routed timing at 150 MHz. These are component implementation results, not system-level timing closure or physical performance. No new bitstream was programmed; engineering-sample licensing remains unresolved. [FPGA research](https://github.com/Zombiekilla25/project-sidecar/issues/4).
+- **Windows and multi-host development:** The RTX 5060 development host has booted with 32 GB RAM and its development status relay recovered automatically after login. Mixed-memory stability and physical Windows mining qualification remain open. This is infrastructure progress, not shipped distributed mining or Windows support.
+- **Product direction:** The first beta will prioritize a simple terminal-based Linux miner with CPU-assisted proving. A future local-first Sidecar Hub will manage enrolled clients on other computers through secure pairing, automatic hardware discovery, native monitoring and user-controlled resource scheduling. Windows, HiveOS, RabidOS and additional accelerators are follow-on targets. Mandatory third-party monitoring applications are not part of the intended user experience. The Hub/client architecture is a roadmap goal, not a released feature.
+
+**No public miner download is available yet.** Prior internal candidate qualification remains valid for those exact artifacts; it does not qualify the current successor.
+
+### December 3 — Development progress (evening update)
 
 **The first Linux beta has passed internal hardware qualification. Its public-release successor is still being qualified; no download is available yet.**
 
@@ -79,7 +90,8 @@ The first beta targets Linux x86-64 on Ubuntu 24.04, with GPU and CPU operating 
 - [x] R3g exact two-root build, ABI, selected RTX 3080 identity/parity, isolated installation/setup, installed offline quick and cleanup uninstall/idle restoration passed on the profile-bearing archive. This remains internal qualification only.
 - [x] Complete exact R3g internal idle-only qualification: reproducible build pair, ABI controls, isolated installation/setup, RTX 3080 offline quick, 780.686-second private Testnet2 phase (14 independently verified accepts, 1 stale rejection, 2 rollovers), clean uninstall and idle restoration. This is an internal qualification result, not public release authorization.
 - [x] R3g2 seed: 188 packaged checks and five byte-identical native outputs across two independent build roots; final successor archive assembled. This is not exact final artifact qualification.
-- [ ] Complete the exact final R3g2 successor native build pair, ABI checks, isolated installer lifecycle, physical SM86 correctness, proof verification and cleanup.
+- [x] Exact final R3g2 successor native build pair, ABI controls, fresh isolated installation/setup, physical RTX 3080 offline arithmetic and independent fresh/corrupt proof controls passed.
+- [ ] Complete the exact R3g2 private Testnet2 mining qualification and final installed lifecycle. First campaign stopped early on a GPU observer lifecycle check; one independently accepted share and cleanup were recorded.
 - [ ] Complete redistribution/notice clearance and release metadata/signing for the exact final public artifact, then obtain owner approval. Internal-only artifacts remain gated.
 - [ ] Document and qualify the supported GPU mining and CPU-assisted proving modes on the exact public artifact. Standalone CPU-only mining is unsupported in R3g and is separate post-beta work.
 - [ ] Qualify crash recovery separately. The tested R3f receipts establish the bounded graceful lifecycle only.
@@ -92,6 +104,7 @@ The exact public-release gate remains closed despite completed internal R3f and 
 - [x] Complete a bounded sustained three-GPU remote-mining comparison with independently verified work (December 3; +16.3% accepted work/s).
 - [ ] Improve multi-GPU efficiency, qualify additional proof capacity and scale beyond three GPUs.
 - [ ] Qualify authenticated distributed proving across enrolled computers.
+- [ ] Develop a secure local-first Hub and lightweight clients with automatic discovery, pairing, reconnect and native resource monitoring.
 - [ ] Confirm compatibility and accepted work with an authorized independent public FP8 pool. No compatible public endpoint has been verified; public-pool acceptance is not a first-beta requirement. Testnet2 results do not count as public-pool acceptance. See [issue #10](https://github.com/Zombiekilla25/project-sidecar/issues/10).
 - [ ] Qualify standalone CPU-only mining, including search, proof generation, independent verification and private Testnet2 work.
 - [ ] Develop Windows/RTX 50-series, AMD, HiveOS and RabidOS support.
