@@ -2,6 +2,13 @@
 
 Project changes are recorded here when prepared for public release. This file does not itself announce a published release.
 
+## Unreleased — 2026-12-05
+
+- Record the [completed clean-user build diagnostic](docs/run-logs/2026-12-05-linux-beta-reproducibility.md): Cargo-directory path dependence affects Rust outputs; the targeted correction and corrected-package qualification remain open.
+- Put current Linux beta readiness and the six development workstreams at the top of the README, with precise GPU/CPU and platform scope.
+- Preserve the [previous homepage and dated measurements](docs/milestones/2026-12-04-readme-history.md) as historical evidence rather than mixing old candidate checklists with current release status.
+- Align the roadmap and release-status page with the current beta milestone. This documentation update does not publish a miner release.
+
 ## Unreleased — 2026-11-14
 
 - Publish a [dated FK0957 offline integration milestone](docs/run-logs/2026-11-14-fk0957-integration.md), summarizing operations acceptance, independent audits, installer hardening, and the remaining production-authorization gates.

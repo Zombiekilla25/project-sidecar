@@ -4,18 +4,17 @@ See [the founding vision](vision.md) for the long-term product direction and pro
 
 ## P0 — First Linux Pearl beta
 
-Status: ACTIVE — exact R3g package qualification is in progress; no public download is available.
+Status: ACTIVE — clean-user testing exposed Cargo-directory-dependent Rust build outputs. The targeted correction and corrected-package qualification remain open; no public miner download is available. See the [December 5 diagnostic summary](run-logs/2026-12-05-linux-beta-reproducibility.md).
 
 - Ubuntu 24.04 x86-64, with installation, configuration, monitoring, start/stop, recovery, and clean removal documented and qualified.
-- Qualify GPU and CPU operating modes separately on the exact release artifact. List only individually qualified NVIDIA RTX 30-series models.
-- Qualify complete standalone CPU-only mining only where an existing supported runtime provides that path. CPU proving is not CPU-only mining. The current R3g package refuses standalone CPU-only mining dispatch and must document it as unsupported.
-- Qualify CPU-assisted proving with the GPU mining path where supported.
+- Qualify GPU mining and CPU-assisted proving on the exact release artifact. List only individually qualified NVIDIA RTX 30-series models.
+- Keep standalone CPU-only mining as separate post-beta work; CPU-assisted proving does not establish CPU-only mining support.
 - Use private Testnet2 for bounded qualification; the beta is intended to be free with no developer fee.
 - Complete exact-source and generated-executable integrity, build reproducibility, ABI, device, independent verification, customer install, benchmark, mining, removal, source-distribution, license-notice, and owner-approval gates.
 
 Public-pool acceptance is tracked separately and is not a substitute for private Testnet2 qualification. Windows, HiveOS, RabidOS, AMD, distributed acceleration, and FPGA support do not block this first beta.
 
-The exact R3g source candidate remains internal-only until its package-specific gates and release approvals pass. See [beta qualification issue #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+The corrected release candidate remains unavailable until its package-specific qualification and applicable release requirements are satisfied. Earlier artifact-specific evidence retains its original scope. See [beta qualification issue #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
 
 ## Post-beta sequence
 
@@ -54,9 +53,9 @@ Build browser-based cluster monitoring for enrolled devices, capabilities, healt
 
 Continue reusable FPGA infrastructure, mining acceleration, AI inference feasibility, and PCIe/HBM integration separately from the Linux beta. Qualify software-reference parity, resource use, routed timing, recovery, and end-to-end verified benefit before making performance claims. The detailed accelerator milestone is [issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4).
 
-## Existing FK33 implementation phases
+## Historical FK33 implementation phases
 
-These phases preserve the current accelerator work breakdown. Their status is specific to that workstream; it does not change the beta release gate.
+The following phase list preserves earlier accelerator milestone records. Its PASS and READY labels describe the listed work at that time, not current physical deployment readiness or engineering-sample entitlement. In particular, Phase 2 readiness covers offline implementation; its one-card hardware canary remains a separate qualification step. Consult [FPGA issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) for current blockers. These phases do not change the Linux beta release gate.
 
 ### Phase 1 — Stable FK33 runtime
 
