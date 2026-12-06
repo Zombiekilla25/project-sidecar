@@ -1,8 +1,8 @@
 # Release status
 
-**No public miner release is available.** The first Linux beta remains in qualification after a clean-user build reproducibility failure. See the [current README](README.md), [December 5 diagnostic summary](docs/run-logs/2026-12-05-linux-beta-reproducibility.md) and [Linux beta milestone #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+**No public miner release is available.** The exact R4 Linux beta archive passed its two-root build, clean-user installation/setup, installed offline quick, independent proof verification, corrupted-proof rejection, and a separate managed uninstall. These R4 results do not qualify the separate test-only sanitization successor. Its sanitization implementation and focused affected-behavior/source checks passed, but no native-build or physical receipt is bound to that successor; the R4 receipts remain tied to R4. The beta remains internal pending exact-artifact technical review, rights assertions/maintainer decisions and release index, signing/full verification, and owner publication approval. See the [current README](README.md), [December 6 qualification summary](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md), and [Linux beta milestone #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
 
-Versioned release notes, supported hardware, installation instructions and download links will accompany the qualified public artifact.
+Versioned release notes, supported hardware, installation instructions, checksums, and download links will accompany an approved public artifact. The offline fixture result is not sustained mining throughput or public-pool acceptance.
 
 ## Historical documentation milestone
 
