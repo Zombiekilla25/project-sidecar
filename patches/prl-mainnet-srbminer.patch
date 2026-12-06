@@ -22,7 +22,7 @@ diff --git a/tools/prl_mainnet.py b/tools/prl_mainnet.py
 new file mode 100644
 --- /dev/null
 +++ b/tools/prl_mainnet.py
-@@ -0,0 +1,568 @@
+@@ -0,0 +1,588 @@
 +"""Single-GPU PearlHash adapter. SRBMiner is installed separately by the customer."""
 +from __future__ import annotations
 +
@@ -59,7 +59,8 @@ new file mode 100644
 +DEVICE = re.compile(r'^GPU(\d+)\s+\[CUDA\]\[\d+\]\s+\[([0-9a-fA-F:.]+)\]', re.M)
 +REPORT_INTERVAL = 10
 +REPORT_EXPIRY = 35
-+METRICS = ('gpu_rate', 'total_rate', 'accepted', 'rejected', 'stale')
++ACK_METRICS = ('ack_accepted', 'ack_rejected', 'ack_stale')
++METRICS = ('gpu_rate', 'total_rate', 'accepted', 'rejected', 'stale', *ACK_METRICS)
 +DISCONNECTED = re.compile(r'connection (?:lost|failed|closed|refused)|disconnected|failed to connect', re.I)
 +RATE = re.compile(r'(?<![\w.])(\d+(?:\.\d+)?)\s*([kMGTPE]?H/s)\b', re.I)
 +
@@ -307,20 +308,33 @@ new file mode 100644
 +        self.retained[family] += 1
 +
 +
++CONSOLE_TIMESTAMP = re.compile(r'^\[\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\]\s*')
++SRB_ACK = re.compile(r'^GPU(\d+)\[t\d+\]\s+share\s+(accepted|rejected|stale)\b'
++                     r'.*\[pearlhash\]\[0\]\s*$', re.I)
++
++
++def decode_ack(line, index):
++    message = CONSOLE_TIMESTAMP.sub('', ANSI.sub('',line).strip())
++    match = SRB_ACK.fullmatch(message)
++    if match and match[1] == str(index) and console_family(message) != 'backend_fee':
++        return f'ack_{match[2].lower()}'
++    return None
++
++
 +def decode_line(line, index):
 +    """Return only recognized backend observations. Never expose wallet-bearing console lines."""
-+    line = ANSI.sub('',line).strip()
++    line = CONSOLE_TIMESTAMP.sub('', ANSI.sub('',line).strip())
 +    events = {}
 +    if console_family(line) in ('startup_autotune', 'backend_fee'):
 +        return events
-+    gpu = re.search(r'\bGPU\s*#?\s*(\d+)\b',line,re.I)
++    gpu = re.match(r'^#(\d+)\s+',line) or re.search(r'\bGPU\s*#?\s*(\d+)\b',line,re.I)
 +    if gpu and gpu[1] != str(index):
 +        return events
 +    rate = RATE.search(line)
 +    if rate and math.isfinite(float(rate[1])) and not re.search(r'average|efficiency|difficulty',line,re.I):
 +        if gpu and gpu[1] == str(index):
 +            events['gpu_rate'] = dict(value=float(rate[1]),unit=rate[2])
-+        elif re.search(r'\btotal\b',line,re.I):
++        elif re.match(r'^(?:Hashrate\s+|Total(?:\s|:))',line,re.I):
 +            events['total_rate'] = dict(value=float(rate[1]),unit=rate[2])
 +    # SRBMiner's periodic board row can carry [accepted | rejected | invalid].
 +    # The third field is not a pool-side stale count.
@@ -453,6 +467,7 @@ new file mode 100644
 +                last_progress = time.monotonic()
 +                disconnected = False
 +                first_job = None
++                acknowledgments = Counter()
 +                while True:
 +                    now = time.monotonic()
 +                    if cancelling or marker.exists() or (seconds and now-start >= seconds):
@@ -481,6 +496,10 @@ new file mode 100644
 +                        for line in lines.feed(part):
 +                            text = ANSI.sub('',line)
 +                            events = decode_line(text,idx) if s['board']['owned_context'] else {}
++                            acknowledgment = decode_ack(text,idx) if s['board']['owned_context'] else None
++                            if acknowledgment:
++                                acknowledgments[acknowledgment] += 1
++                                events[acknowledgment] = acknowledgments[acknowledgment]
 +                            if capture is not None:
 +                                capture.observe(text, now-start, s['board']['owned_context'], events)
 +                            if DISCONNECTED.search(text):
@@ -566,7 +585,8 @@ new file mode 100644
 +                        value=f'{val["value"]} {val["unit"]}' if isinstance(val,dict) else str(val)
 +                        age=time.time()-observation['observed_unix']
 +                        value+=f' ({age:.1f} s ago' + (', stale)' if age>REPORT_EXPIRY or s['state']!='running' else ')')
-+                    print(f'  {key}: {value}')
++                    label = f'backend share acknowledgments ({key[4:]})' if key in ACK_METRICS else key
++                    print(f'  {label}: {value}')
 +                b=s['board']
 +                print(f'NVIDIA board (last sample): {b["watts"]} W | {b["temperature_c"]} C')
 +            print('Pool-observed rate and accepted work: unavailable (no pool-side observation).')
@@ -595,7 +615,7 @@ diff --git a/tests/test_prl_mainnet.py b/tests/test_prl_mainnet.py
 new file mode 100644
 --- /dev/null
 +++ b/tests/test_prl_mainnet.py
-@@ -0,0 +1,204 @@
+@@ -0,0 +1,222 @@
 +import contextlib
 +import io
 +import json
@@ -702,6 +722,24 @@ new file mode 100644
 +        self.assertEqual(prl.console_family('new job received from pool'), 'pool_job')
 +        self.assertEqual(prl.console_family('Received new job'), 'pool_job')
 +        self.assertEqual(prl.decode_line('dev-fee Total: 50 TH/s', '3'), {})
++
++    def test_real_srb393_report_and_share_formats(self):
++        prefix = '[2026-12-06 08:32:16] '
++        hardware = '#0 RTX 3080 123.56 TH/s 293.8W 0.421 - 56C 1755 963 9251 0 0 0'
++        total = '    Hashrate 123.56 TH/s 293.8W 0.421 0 0 0'
++        ack = 'GPU0[t0] share accepted [   30ms] [pearlhash][0]'
++        rate = {'value': 123.56, 'unit': 'TH/s'}
++        self.assertEqual(prl.decode_line(prefix+hardware,'0'), {'gpu_rate':rate})
++        self.assertEqual(prl.decode_line(prefix+total,'0'), {'total_rate':rate})
++        for line in ('1 min 123.56 TH/s','15 min 123.56 TH/s','Autotune #0 123.56 TH/s'):
++            self.assertEqual(prl.decode_line(prefix+line,'0'), {})
++        self.assertEqual(prl.decode_line(prefix+hardware,'1'), {})
++        self.assertEqual(prl.decode_line(prefix+ack,'0'), {})
++        self.assertEqual(prl.decode_ack(prefix+ack,'0'), 'ack_accepted')
++        self.assertEqual(prl.decode_ack(prefix+ack.replace('accepted','rejected'),'0'), 'ack_rejected')
++        self.assertIsNone(prl.decode_ack(prefix+ack,'1'))
++        self.assertIsNone(prl.decode_ack(prefix+ack.replace('[0]','[1]'),'0'))
++        self.assertIsNone(prl.decode_ack(prefix+'dev fee '+ack,'0'))
 +
 +    def test_missing_or_wrong_executable(self):
 +        for name in ('missing', 'wrong'):
