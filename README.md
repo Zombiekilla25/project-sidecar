@@ -8,15 +8,13 @@
 
 Project Sidecar is developing software to help existing hardware work better together, starting with a Linux miner for Pearl (PRL) FP8 Testnet2 on NVIDIA RTX 30-series graphics cards, with CPU-assisted proving. Our longer-term goal is to combine CPUs, GPUs and available memory across computers, with optional FPGA acceleration.
 
-## Current status — December 5, 2026
+## Current status — December 6, 2026
 
-**The first Linux beta is undergoing release qualification. A public miner download is not available yet.**
+**The corrected Linux beta candidate passed its exact-source build, clean-user installation, installed offline quick check, proof verification, and managed uninstall. It remains internal; no public miner download is available.**
 
-Clean-user installation testing exposed a build reproducibility issue: changing Rust's Cargo dependency directory changes some generated executables, causing the installer's integrity checks to reject them. A completed diagnostic reproduced the mismatch and identified dependency paths embedded in the Rust outputs.
+The Cargo-path reproducibility correction was validated with two independent build roots using distinct Cargo homes. All five normalized outputs matched, and CPU ABI positive/negative controls passed. The corrected package then passed clean-user install and setup, installed check/config/status, and managed uninstall. Its offline quick run matched 33,920/33,920 arithmetic words, completed 200 fixture attempts at 279.63 attempts/s, and produced one certificate accepted by a fresh independent verifier; a corrupted-proof control was rejected. The complete installed quick took 60.889 seconds.
 
-The next step is to qualify a targeted path-remapping correction and verify matching builds across different Cargo directories. The corrected package must then pass fresh installation and lifecycle checks and focused final review. **The correction has not yet passed qualification.**
-
-Earlier internal candidates passed substantial correctness, private Testnet2 and installation tests. Those results remain evidence for the exact artifacts tested; they do not establish that the corrected public package is ready. Read the [December 5 diagnostic summary](docs/run-logs/2026-12-05-linux-beta-reproducibility.md) and follow [the Linux beta milestone](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+These are bounded offline fixture results on one RTX 3080. The quick run submitted no pool work and does not establish sustained mining throughput, public-pool compatibility, profitability, or support for another GPU model. Public-asset sanitization, exact-archive maintainer attestations/release index, release signing, final verification and owner publication approval remain open. See the [December 6 qualification summary](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md), [performance notes](docs/benchmarks.md), and [Linux beta milestone](https://github.com/Zombiekilla25/project-sidecar/issues/15).
 
 ## Planned first beta
 
@@ -35,11 +33,12 @@ Windows, HiveOS, RabidOS, AMD, distributed proving and FPGA acceleration are fol
 
 This checklist applies to the corrected release candidate. Historical passes are preserved in the development record.
 
-- [ ] Qualify the Cargo-path correction with matching required build outputs under different Cargo directories.
-- [ ] Complete the corrected package's fresh-user installation, setup, lifecycle and removal checks.
-- [ ] Review the exact corrected package and the applicability of its correctness, private Testnet2 and recovery evidence; rerun checks affected by the change.
-- [ ] Confirm that the final package's license notices, release metadata and signing requirements are satisfied.
-- [ ] Publish the approved, qualified artifact with installation instructions, checksums, supported GPU models and known limitations.
+- [x] Qualify the Cargo-path correction with matching required outputs from two build roots and CPU ABI positive/negative controls.
+- [x] Complete the corrected package's clean-user installation, setup, installed quick check and managed uninstall.
+- [x] Independently verify the quick-run proof and reject its corrupted-proof control.
+- [ ] Complete public-asset sanitization and exact-archive review, required maintainer attestations and release index.
+- [ ] Complete authorized production signing and full release verification.
+- [ ] Obtain final owner publication approval before publishing any artifact.
 
 A public-pool result, a new performance record or completion of every research milestone is not required to close the initial beta milestone.
 
@@ -57,8 +56,8 @@ These are the six open development milestones. **The Linux beta is the current r
 
 | Workstream | Current position | Priority |
 | --- | --- | --- |
-| [Linux beta — #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) | Clean-user build mismatch reproduced; path correction and corrected-package qualification remain open | Release first |
-| [Mining performance — #12](https://github.com/Zombiekilla25/project-sidecar/issues/12) | Bounded measurements and comparison results exist; further improvements need matched end-to-end evidence | Optimize after the release blocker |
+| [Linux beta — #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) | Corrected candidate passed build, installation, offline quick, proof-verification and uninstall gates; release controls remain open | Release first |
+| [Mining performance — #12](https://github.com/Zombiekilla25/project-sidecar/issues/12) | A short installed offline fixture is measured; sustained mining rate and public-pool performance remain unqualified | Optimize after the release blocker |
 | [Public pools — #10](https://github.com/Zombiekilla25/project-sidecar/issues/10) | Private Testnet2 acceptance does not establish independent public-pool compatibility | Separate integration |
 | [Distributed proving — #13](https://github.com/Zombiekilla25/project-sidecar/issues/13) | Protocol tests, single-host proof baselines and a remote pilot exist; matched multi-host throughput remains unqualified | Follow-on feature |
 | [Native Windows — #11](https://github.com/Zombiekilla25/project-sidecar/issues/11) | Native runtime, installer and physical GPU qualification remain open | Follow-on platform |
@@ -68,6 +67,7 @@ These are the six open development milestones. **The Linux beta is the current r
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
 
+- [December 6 — corrected Linux beta qualification](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md)
 - [December 5 — clean-user build reproducibility diagnosis](docs/run-logs/2026-12-05-linux-beta-reproducibility.md)
 - [December 4 homepage snapshot and earlier engineering milestones](docs/milestones/2026-12-04-readme-history.md)
 - [Earlier November development history](docs/milestones/2026-11-28-readme-history.md)

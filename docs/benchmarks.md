@@ -1,6 +1,23 @@
 # Performance and hashrate
 
-**The corrected beta's performance baseline is pending.** The results below are retained development measurements from December 2, 2026, on earlier exact artifacts. They are not measurements of the corrected release candidate.
+**A short corrected-candidate offline quick measurement is available; a sustained mining baseline remains pending.** It is a fixture run with no pool submissions, not a mining-phase rate. The December 2 results below are retained measurements from earlier exact artifacts and must not be combined with or treated as measurements of the corrected candidate.
+
+## Corrected-candidate installed offline quick — December 6, 2026
+
+The exact corrected internal package passed one installed offline quick on an RTX 3080. This validates the bounded fixture/proof path, not sustained mining or pool operation.
+
+| Measurement | Result | Scope |
+| --- | ---: | --- |
+| Arithmetic agreement | 33,920/33,920 words | CPU/CUDA fixture comparison |
+| Fixture search | 200 attempts in 0.7152 s (279.63 attempts/s) | One fixed offline fixture; not pool-effective H/s |
+| Proof generation | 48.4086 s | One fresh proof |
+| Independent verification | 9.6465 s | Fresh verifier process |
+| Complete proof phase | 58.8592 s | Proof plus verification |
+| Installed quick | 60.889 s | Entire installed offline quick command |
+| Corrupted-proof control | Rejected | Negative verification control |
+| Pool submissions | 0 | Offline fixture; acceptance metrics do not apply |
+
+The candidate also passed clean-user installation/setup, installed check/config/status, and managed uninstall. The quick run does not establish sustained mining throughput, public-pool compatibility, profitability, or qualification of another GPU model. Effective H/s remains unqualified until protocol accounting is demonstrated for the exact runtime. No whole-system power result is claimed. See the [dated qualification summary](run-logs/2026-12-06-linux-beta-r4-qualification.md) and [issue #12](https://github.com/Zombiekilla25/project-sidecar/issues/12).
 
 ## RTX 3080 development baseline
 
