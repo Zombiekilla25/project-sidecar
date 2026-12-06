@@ -13,6 +13,9 @@
 namespace {
 alignas(16) unsigned char fake_device_storage[256];
 alignas(16) unsigned char fake_handle_storage[128];
+alignas(16) unsigned char other_device_storage[256];
+bool include_other = false;
+int detach_mode = -1;
 ftdi_context *created_context = nullptr;
 ftdi_context *opened_context = nullptr;
 ftdi_context *reset_context = nullptr;
@@ -42,6 +45,13 @@ int ftdi_usb_find_all(ftdi_context *ctx, ftdi_device_list **out, int, int) {
   auto *node = static_cast<ftdi_device_list *>(std::calloc(1, sizeof(ftdi_device_list)));
   node->dev = reinterpret_cast<libusb_device *>(fake_device_storage);
   *out = node;
+  if (include_other) {
+    auto *other = static_cast<ftdi_device_list *>(std::calloc(1, sizeof(ftdi_device_list)));
+    other->dev = reinterpret_cast<libusb_device *>(other_device_storage);
+    other->next = node;
+    *out = other;
+    return 2;
+  }
   return 1;
 }
 void ftdi_list_free(ftdi_device_list **list) {
@@ -61,6 +71,7 @@ int ftdi_usb_open_dev(ftdi_context *ctx, libusb_device *) {
   ++open_calls;
   opened_context = ctx;
   open_sequence = ++sequence;
+  detach_mode = ctx->module_detach_mode;
   if (ctx->interface != 0) return -1;
   ctx->usb_dev = reinterpret_cast<libusb_device_handle *>(fake_handle_storage);
   opened = true;
@@ -87,9 +98,9 @@ int ftdi_tcioflush(ftdi_context *ctx) { context_same &= ctx==created_context; re
 int ftdi_usb_close(ftdi_context *ctx) { context_same &= ctx==created_context; closed_context=ctx; ++close_calls; ctx->usb_dev=nullptr; return 0; }
 const char *ftdi_get_error_string(ftdi_context *ctx) { return ctx ? ctx->error_str : "null"; }
 uint8_t libusb_get_bus_number(libusb_device *) { return 1; }
-int libusb_get_port_numbers(libusb_device *, uint8_t *ports, int length) {
+int libusb_get_port_numbers(libusb_device *device, uint8_t *ports, int length) {
   if (length < 2) return -1;
-  ports[0]=9; ports[1]=3;
+  ports[0]=9; ports[1]=device == reinterpret_cast<libusb_device *>(other_device_storage) ? 4 : 3;
   return 2;
 }
 int libusb_get_device_descriptor(libusb_device *, libusb_device_descriptor *desc) {
@@ -127,4 +138,15 @@ int main() {
   }
   assert(rejected && open_calls==1 && bitmode_calls==0 && close_calls==1);
   std::cout << "NONZERO_OPEN_RETURN_REJECTED=PASS\n";
+
+  open_return = string_calls = strings_after_open = open_calls = close_calls = 0;
+  opened = false;
+  include_other = true;
+  {
+    sidecar::jtag::LibFtdiIo bounded(id, {}, sidecar::jtag::UsbAccess::ExactNoDetach);
+    assert(detach_mode == DONT_DETACH_SIO_MODULE && open_calls == 1);
+    assert(string_calls == 1 && strings_after_open == 0);
+  }
+  assert(close_calls == 1);
+  std::cout << "EXACT_PATH_NO_SIBLING_DESCRIPTOR_AND_NO_DETACH=PASS\n";
 }

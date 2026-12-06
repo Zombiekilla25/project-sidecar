@@ -26,9 +26,12 @@ class BackendFailure final : public std::runtime_error {
   int error_number_, ftdi_code_;
 };
 
+enum class UsbAccess { Legacy, ExactNoDetach };
+
 class LibFtdiIo final : public Io {
  public:
-  explicit LibFtdiIo(const UsbIdentity& expected, ProgressCallback phase = {});
+  explicit LibFtdiIo(const UsbIdentity& expected, ProgressCallback phase = {},
+                     UsbAccess access = UsbAccess::Legacy);
   ~LibFtdiIo() override;
   void write_exact(const uint8_t* bytes, size_t size) override;
   void read_exact(uint8_t* bytes, size_t size) override;

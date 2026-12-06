@@ -72,6 +72,11 @@ void MpsseTap::tms(const std::vector<uint8_t>& bits, uint8_t tdi_level) {
   }
 }
 
+void MpsseTap::clock_idle(unsigned clocks) {
+  if (!clocks || clocks > 128) throw std::invalid_argument("invalid idle clock count");
+  tms(std::vector<uint8_t>(clocks, 0));
+}
+
 void MpsseTap::reset_tap() {
   require_ready();
   tms({1, 1, 1, 1, 1, 0});
@@ -109,7 +114,8 @@ std::vector<uint8_t> MpsseTap::shift_data(const uint8_t* tdi, size_t bit_count,
     io_.write_exact(cmd, sizeof(cmd));
     uint8_t rx = 0;
     io_.read_exact(&rx, 1);
-    for (size_t i = 0; i < partial; ++i) append_bit(tdo, offset + i, (rx >> i) & 1);
+    // FTDI places partial samples at the high end of the received byte.
+    for (size_t i = 0; i < partial; ++i) append_bit(tdo, offset + i, (rx >> (8 - partial + i)) & 1);
     offset += partial;
   }
 
@@ -119,7 +125,7 @@ std::vector<uint8_t> MpsseTap::shift_data(const uint8_t* tdi, size_t bit_count,
     io_.write_exact(cmd, sizeof(cmd));
     uint8_t rx = 0;
     io_.read_exact(&rx, 1);
-    append_bit(tdo, bit_count - 1, rx & 1);
+    append_bit(tdo, bit_count - 1, rx >> 7);
   }
   return tdo;
 }
