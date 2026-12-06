@@ -1,0 +1,81 @@
+--- a/sidecar_pool/runtime.py
++++ b/sidecar_pool/runtime.py
+@@ -241,6 +241,7 @@
+         finally:
+             prove_seconds = monotonic() - start
+             self.stats.time('prove', prove_seconds)
++        launch = job
+         if not self.current(session, job):
+             refreshed = self.refresh_after_difficulty(session, job, candidate)
+             if refreshed is None:
+@@ -271,10 +272,17 @@
+         self.stats.inc(f'certificates_{candidate.backend}')
+         start = monotonic()
+         try:
++            self.stats.log('submission_binding', wire_sha256=sha256(wire).hexdigest(),
++                           plain_proof_sha256=candidate.sha256, job_id=job.template.job_id,
++                           incomplete_header_sha256=sha256(job.mining.incomplete_header_bytes).hexdigest(),
++                           session_id=job.session_id, launch_generation=launch.generation,
++                           submit_generation=job.generation, launch_bits=launch.mining.share_bits,
++                           share_bits=job.mining.share_bits, difficulty_rechecked=job is not launch)
+             outcome = await session.submit(job, wire, self.settings.share_timeout)
+         except asyncio.CancelledError:
+             self.stats.inc('unknown')
+-            self.stats.log('share_unknown', logging.WARNING, reason='shutdown_during_send')
++            self.stats.log('share_unknown', logging.WARNING, reason='shutdown_during_send',
++                           wire_sha256=sha256(wire).hexdigest())
+             raise
+         finally:
+             submit_seconds = monotonic() - start
+--- a/tests/test_hardening.py
++++ b/tests/test_hardening.py
+@@ -159,9 +159,49 @@
+         self.assertEqual(len(peer.writes), 1)
+         logged = [json.loads(record.getMessage()) for record in captured.records]
+         acks = [event for event in logged if event['event'] == 'share_accepted']
++        binding, = [event for event in logged if event['event'] == 'submission_binding']
++        self.assertTrue(binding['difficulty_rechecked'])
++        self.assertEqual(binding['share_bits'], SHARE - 1)
++        self.assertEqual(binding['launch_bits'], SHARE)
++        self.assertEqual(binding['wire_sha256'], sha256(bytes.fromhex(peer.writes[0][-1])).hexdigest())
++        self.assertEqual(binding['job_id'], peer.writes[0][1])
++        self.assertEqual(binding['launch_generation'], job.generation)
++        self.assertEqual(binding['submit_generation'], result['status']['last_ack']['generation'])
++        self.assertEqual(binding['incomplete_header_sha256'], sha256(job.mining.incomplete_header_bytes).hexdigest())
+         self.assertEqual(len(acks), 1)
+         self.assertEqual(acks[0]['plain_proof_sha256'], 'one')
+         self.assertEqual(acks[0]['wire_sha256'], sha256(bytes.fromhex(peer.writes[0][-1])).hexdigest())
++
++    async def test_interrupted_send_records_wire_without_assuming_acceptance(self):
++        _, cfg = await self.pool()
++        miner = Miner(cfg)
++        session = Session(cfg.pools[0], 'x', miner.stats)
++        await session.start()
++        self.addAsyncCleanup(session.stop)
++        job = await until(session.work_cache.work)
++        miner.prover = FakeProver()
++        sending = asyncio.Event()
++
++        async def interruptible_submit(*_):
++            sending.set()
++            await asyncio.Event().wait()
++
++        with (patch.object(session, 'submit', side_effect=interruptible_submit),
++              patch('sidecar_pool.runtime.check_candidate', return_value=(SimpleNamespace(ancestor_chain=[]), 'fixture')),
++              self.assertLogs('sidecar_pool', level='INFO') as captured):
++            task = asyncio.create_task(miner.process(session, job, Candidate(b'fixture', 'one')))
++            await asyncio.wait_for(sending.wait(), 1)
++            task.cancel()
++            with self.assertRaises(asyncio.CancelledError):
++                await task
++        events = [json.loads(record.getMessage()) for record in captured.records]
++        binding, = [event for event in events if event['event'] == 'submission_binding']
++        unknown, = [event for event in events if event['event'] == 'share_unknown']
++        self.assertEqual(unknown['wire_sha256'], binding['wire_sha256'])
++        self.assertEqual(unknown['reason'], 'shutdown_during_send')
++        self.assertEqual(binding['plain_proof_sha256'], 'one')
++        self.assertFalse(binding['difficulty_rechecked'])
++        self.assertFalse(any(event['event'] == 'share_accepted' for event in events))
+
+     async def test_config_missing_secret_and_status_file_errors(self):
+         config = make_config(self.path, [12345])
