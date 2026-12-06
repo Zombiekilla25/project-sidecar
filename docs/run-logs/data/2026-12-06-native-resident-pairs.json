@@ -1,0 +1,19 @@
+{
+  "shared_seed_cycles": 35,
+  "shared_attempts": 7000,
+  "matched_verified_witnesses": 32,
+  "cold_median_phase_s": 55.12491914752172,
+  "resident_median_phase_s": 47.38434698848869,
+  "median_paired_savings_s": 7.6414489680028055,
+  "median_paired_prove_saving_s": 7.505785903980723,
+  "median_paired_peer_saving_s": -0.16553630749695003,
+  "full_wall_cert_min_ratio": 1.1544029234738276,
+  "cold_completed_before_cutoff": 31,
+  "resident_completed_before_cutoff": 36,
+  "cold_full_wall_s": 1824.5562153920182,
+  "resident_full_wall_s": 1827.4755556739983,
+  "cold_report_sha256": "c520e72090566fcb35dbc2a462d493defe7fb7b68e743a41279f581f40160f24",
+  "resident_report_sha256": "37e256287608178716840198629260bcf67ccff75eab0609c48e569fd5a444b8",
+  "cold_source": "32a7b745afce62e29617b3e400c4549ba5ccb05d",
+  "resident_source": "5e162ace43423347c0e81ef5004c13b132a63cc1"
+}
