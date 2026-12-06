@@ -27,6 +27,9 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3060 8 GiB | Current PRL mainnet, 30-minute scored interval | pass | 2,157.71 | Post-warmup miner display, time-weighted 54.437 TH/s | 145.84 | 61.00 |
 | RTX 3060 12 GiB | Current PRL mainnet, 30-minute scored interval | pass | 2,157.71 | Post-warmup miner display, time-weighted 55.235 TH/s | 156.25 | 72.00 |
 | RTX 3070 8 GiB | Current PRL mainnet, 30-minute scored interval | pass | 2,157.33 | Post-warmup miner display, time-weighted 66.746 TH/s | 80.17 | 52.00 |
+| RTX 3060 12 GiB | Private Testnet2 V4, one-job remote GPU search canary | partial | 25.54 | Single-canary peer-credited expected work 0.000 expected work units/s | — | 33.00 |
+| RTX 3060 8 GiB | Private Testnet2 V4, one-job remote GPU search canary | partial | 12.84 | Single-canary peer-credited expected work 0.000 expected work units/s | — | 32.00 |
+| RTX 3060 Ti 8 GiB | Private Testnet2 V4, one-job remote GPU search canary | pass | 49.91 | Single-canary peer-credited expected work 21,010.005 expected work units/s | — | 30.00 |
 
 ## Current PRL share and sampling coverage
 
