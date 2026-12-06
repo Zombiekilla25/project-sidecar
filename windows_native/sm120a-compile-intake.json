@@ -7,7 +7,13 @@
   },
   "tool_observed": {
     "nvcc": "13.5.37",
-    "target_base_advertised": "sm_120"
+    "target_base_advertised": "sm_120",
+    "windows_executable_sha256": {
+      "nvcc": "a5c45ec6c31454a622482fe6bb15d8bd48bb33f19ca1086dc83d59e20fca03b6",
+      "cl": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+      "link": "49a5df25c3182a22684375b1d62a025016deffccea247894fe5ca2c85610c6a6"
+    },
+    "sha256_inventory_utc": "2026-12-06T15:03:17.8459232Z"
   },
   "argv": [
     "nvcc.exe",
