@@ -176,7 +176,7 @@
       "hardware": "RTX 3080 10 GiB + Core i9-9900K",
       "scope": "offline FP8, fresh producer",
       "backend": "Sidecar native FP8 + fresh stock peer",
-      "source": "32a7b745",
+      "source": "32a7b745afce62e29617b3e400c4549ba5ccb05d",
       "status": "pass",
       "settings": "Ubuntu 24.04, 4 Rayon threads, 4 CPU equivalents, 14 GiB, swap 0, 128 tasks",
       "wall_seconds": 1824.5562153920182,
@@ -242,7 +242,7 @@
       "hardware": "RTX 3080 10 GiB",
       "scope": "mainnet PRL, incomplete warm-up",
       "backend": "SRBMiner-MULTI 3.9.3",
-      "source": "e7d35e1",
+      "source": "e7d35e1e8b5816ff76dd321d856a5e0f6c57def0",
       "status": "partial",
       "settings": "Ubuntu 24.04, one card with 340 W cap; 75 \u00b0C guard",
       "wall_seconds": 142.046,
@@ -262,9 +262,10 @@
       "average_board_w": 274.59,
       "peak_observed_temperature_c": 74,
       "system_power_w": null,
-      "evidence": "48187bdb",
+      "evidence": "48187bdb8f457ff4dcd75d398eaf03a163738ba6cf2a5b09a466c530787711c8",
       "note": "Retained 12 backend reports, 120.89\u2013123.23 TH/s. Guard ended the run before five minutes of warm-up; trigger sample unavailable. Pool supplied no matching worker or chart. Board mean covers 138.99 seconds.",
-      "reaped": true
+      "reaped": true,
+      "adapter_sha256": "7d1bf62bfdaec6dc912251e8021da96344c6c5a21ed79cc5fae447122a4ffcfd"
     },
     {
       "id": "offhost-proof-stop-20261206",
@@ -307,6 +308,72 @@
       "sampled_peak_memory_bytes": 1228001280,
       "evidence": "fb56a4e32cd92fbadc94be2345cf95d4d8c51ac6c1266bcad73bd553bd803117",
       "note": "The host-wide swap-out counter advanced one page after 12.455 seconds. The experiment did not establish which process owned it. The worker stopped before a verifier verdict. No device or pool work.",
+      "reaped": true
+    },
+    {
+      "id": "rtx3080-resident-20261206",
+      "hardware": "RTX 3080 10 GiB + Core i9-9900K",
+      "scope": "offline FP8, resident producer",
+      "backend": "Sidecar native FP8 + fresh stock peer",
+      "source": "5e162ace43423347c0e81ef5004c13b132a63cc1",
+      "status": "pass",
+      "settings": "Ubuntu 24.04, 4 Rayon threads, 4 CPU equivalents, 14 GiB, swap 0, 128 tasks",
+      "wall_seconds": 1827.4755556739983,
+      "metrics": [
+        {
+          "metric": "Search-phase",
+          "value": 260.0696198440281,
+          "unit": "attempts/s"
+        },
+        {
+          "metric": "Full-wall",
+          "value": 4.377623533820396,
+          "unit": "attempts/s"
+        },
+        {
+          "metric": "Verified",
+          "value": 1.2147905306351598,
+          "unit": "cert/min"
+        }
+      ],
+      "counts": {
+        "search_attempts": 8000,
+        "locally_target_qualified_plain": 117,
+        "completed_certificates": 37,
+        "corrupted_rejections": 37,
+        "pending_at_close": 0,
+        "pool_submissions": 0,
+        "pool_accepted": null,
+        "pool_rejected": null,
+        "stale_pool_work": null
+      },
+      "average_board_w": 12.862506801226667,
+      "peak_observed_temperature_c": 39.0,
+      "system_power_w": null,
+      "evidence": "37e256287608178716840198629260bcf67ccff75eab0609c48e569fd5a444b8",
+      "note": "Single resident stock producer, independent fresh verifier process and corrupted-proof control for every emitted certificate. Same seeded inputs as the cold comparison. Includes final drain.",
+      "utc": "2026-12-06T15:03:30.477559+00:00",
+      "archive_sha256": "467b6f0504b514716105d3b66169000735198bf08497c3ec183e51edfbf80e00",
+      "active_search_s": 30.760993939999025,
+      "proof_phase_s": {
+        "min": 46.463455980003346,
+        "median": 47.23886552697513,
+        "mean": 47.728806773372106,
+        "p95": 49.75703249295475,
+        "max": 57.12227657495532
+      },
+      "peer_s": {
+        "min": 8.97596628597239,
+        "median": 9.162814998999238,
+        "mean": 9.192727758454764,
+        "p95": 9.536354379961267,
+        "max": 9.611259519006126
+      },
+      "peak_cpu_c": 71.0,
+      "cpu_seconds": 6631.70513,
+      "peak_memory_bytes": 8609562624,
+      "power_sample_count": 1748,
+      "power_coverage_s": 1826.4043243229971,
       "reaped": true
     }
   ]

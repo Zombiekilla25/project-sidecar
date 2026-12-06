@@ -1,5 +1,7 @@
 # Performance and hashrate
 
+On the same RTX 3080 and four CPU threads, the experimental resident producer completed 37 independently verified offline certificates in 1827.48 s. The [matched proof report](run-logs/2026-12-06-native-resident-prover.md) compares identical witnesses, time and power with the fresh-producer baseline.
+
 The [hardware benchmark ledger](hardware/README.md) records individual hardware runs, timing windows, power observations and interrupted attempts.
 
 ## Expanded hardware coverage — December 6, 2026
