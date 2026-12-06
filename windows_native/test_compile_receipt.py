@@ -33,6 +33,21 @@ class ReceiptTests(unittest.TestCase):
     def test_exact_compile(self):
         self.assertEqual(verify(fixture())['argv'][4],'-arch=sm_120a')
 
+    def test_direct_compile_requires_normal_project_target_define(self):
+        row = fixture()
+        pin = "a" * 64
+        row.update(dispatch=c.DIRECT_DISPATCH, launcher_bundle_sha256=pin,
+                   sdk_environment_sha256=pin, owner_lock_sha256=pin,
+                   boot_epoch_unix=90, cpu_feed_reader={
+                       "path": r"C:\Sidecar\CpuFeed.exe", "sha256": pin,
+                   })
+        with self.assertRaisesRegex(ValueError, "command differs"):
+            verify(row)
+        row["argv"].insert(4, "-DSIDECAR_SM=120")
+        self.assertEqual(verify(row)["argv"][4], "-DSIDECAR_SM=120")
+        with self.assertRaisesRegex(ValueError, "same-boot anchor"):
+            verify(row | {"boot_epoch_unix": False})
+
     def test_scope(self):
         for key in c.FORBIDDEN:
             with self.assertRaisesRegex(ValueError,'unapproved'):

@@ -13,6 +13,7 @@ SHA = re.compile(r"[0-9a-f]{64}")
 ID = re.compile(r"[0-9a-f]{32}")
 SCHEMA = "sidecar-win-sm120a-compile-v1"
 HOST = "5060_TEST"
+DIRECT_DISPATCH = "direct-nvcc-job-v1"
 ARGS = ("-std=c++17", "-arch=sm_120a", "-cubin", "fp8_tensor_probe.cu", "-o", "fp8-tensor-sm120a.cubin")
 LIMITS = {
     "job_cpu_rate_units": 600,
@@ -69,7 +70,15 @@ def validate(raw, digest, now):
              for p in (root,output,lock))
          and output.parent != root and output.name == ARGS[-1],
          "invalid staging, exclusion lock or unique output path")
-    need(tuple(r["argv"]) == (str(nvcc), "--compiler-bindir",str(cl.parent),*ARGS[:-1],str(output)),
+    args = ARGS
+    if r.get("dispatch") == DIRECT_DISPATCH:
+        args = (ARGS[0], "-DSIDECAR_SM=120", *ARGS[1:])
+        for field in ("launcher_bundle_sha256", "sdk_environment_sha256", "owner_lock_sha256"):
+            need(bool(SHA.fullmatch(r.get(field, ""))), f"{field} missing or malformed")
+        need(type(r.get("boot_epoch_unix")) is int and r["boot_epoch_unix"] > 0,
+             "missing same-boot anchor")
+        pinned_file(r["cpu_feed_reader"], ".exe")
+    need(tuple(r["argv"]) == (str(nvcc), "--compiler-bindir",str(cl.parent),*args[:-1],str(output)),
          "command differs from the exact compile-only entry")
     need(launcher.name.lower() != nvcc.name.lower(), "compiler is not a restricted launcher")
     return r
