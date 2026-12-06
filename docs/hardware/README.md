@@ -30,6 +30,8 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3060 12 GiB | Private Testnet2 V4, one-job remote GPU search canary | partial | 25.54 | Single-canary peer-credited expected work 0.000 expected work units/s | — | 33.00 |
 | RTX 3060 8 GiB | Private Testnet2 V4, one-job remote GPU search canary | partial | 12.84 | Single-canary peer-credited expected work 0.000 expected work units/s | — | 32.00 |
 | RTX 3060 Ti 8 GiB | Private Testnet2 V4, one-job remote GPU search canary | pass | 49.91 | Single-canary peer-credited expected work 21,010.005 expected work units/s | — | 30.00 |
+| RTX 3080 10 GiB | Private Testnet2 V4, serial control | pass | 1,822.38 | Eligible normalized work 21,864.693 work units/s · Independently credited expected work 20,138.552 expected work units/s | 13.98 | 40.00 |
+| RTX 3080 10 GiB | Private Testnet2 V4, one-candidate GPU lookahead | pass | 1,850.69 | Eligible normalized work 41,360.789 work units/s · Independently credited expected work 18,130.774 expected work units/s | 14.00 | 41.00 |
 
 ## Current PRL share and sampling coverage
 
