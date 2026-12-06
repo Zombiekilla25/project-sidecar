@@ -44,3 +44,19 @@ From an authorized x64 Visual Studio Developer PowerShell, the native component 
 ```
 
 The RTX 5060 host inventory found 8,151 MiB reported VRAM, compute capability 12.0, driver 621.47, NVCC 13.5.37 with `sm_120` listed, Visual Studio `cl.exe` and `link.exe` after developer environment setup, SDK headers 10.0.26100.0, and Rust/Cargo 1.100.1 for x86_64-pc-windows-msvc. The build is 26300 and reports display version 26H2. The SSH session found no native Python launcher or Python executable. Five scripts parsed under the native PowerShell 5.1 parser. The installer lifecycle fixture was refused by Windows script execution policy before any fixture ran, so no lifecycle pass is claimed. The next step is an admitted Windows session that can execute the reviewed scripts under existing policy, and a compatible x64 Python 3.12 environment for the CPU proof ABI. No compiler or GPU workload was started.
+
+### Compile-only admission and portable cross-check
+
+The native Windows stability hold and the old workload-specific Job Object receipt prevent reusing that receipt for NVCC. The approved SSH account also refused uploaded PowerShell file execution. Do not change execution policy. For the first native build result, use a newly admitted direct NVCC invocation from the existing x64 Visual Studio Native Tools environment. The compiler-only target is the pinned probe source:
+
+```cmd
+nvcc.exe -std=c++17 -arch=sm_120a -cubin fp8_tensor_probe.cu -o C:\Path\NewOutput\fp8-tensor-sm120a.cubin
+```
+
+Use the command inside the existing bounded Windows job after its owner binds the exact compiler, reviewed source package, output directory and fresh host admission. It does not execute the CUDA probe. The PowerShell installer fixture requires an approved execution context under the host's policy.
+
+The portable release contract exercises pure version-pointer, tamper and preservation behavior. It independently calculates the exact three FP32 expected words for the staged SM120a E4M3 probe and checks the source manifest when provided. This complements the native PowerShell parser result. Neither establishes a native compiler, installer or GPU execution result.
+
+```sh
+SIDECAR_WINDOWS_COMPONENT_SOURCE=/path/to/staged-component-source python3 -B -m unittest windows_native.test_offline_release_contract -v
+```
