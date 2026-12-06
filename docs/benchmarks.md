@@ -2,6 +2,18 @@
 
 The [hardware benchmark ledger](hardware/README.md) records individual hardware runs, timing windows, power observations and interrupted attempts.
 
+## Expanded hardware coverage — December 6, 2026
+
+The ledger records measured runs, not a claim of support for every inventoried card. The RTX 3070 8 GiB and RTX 3060 12 GiB each passed 72 raw arithmetic blocks (36 scored policy/batch cells) on Ubuntu 22.04. Matched full-reload to persistent-compact fixture evaluation rates improved by 25.62% and 102.96%, respectively; these short timed blocks do not measure mining throughput or sustained efficiency. An off-host CPU proof attempt stopped at the existing thermal guard before producing a proof. See the [ledger and exact inputs](hardware/README.md).
+
+| Hardware or platform | Current coverage | Outstanding measurement |
+| --- | --- | --- |
+| RTX 5060 / native Windows | Toolchain inventory; staged installer source; five scripts parsed, 10 portable inventory tests and four portable source/state/oracle tests passed. [Windows reports](https://github.com/Zombiekilla25/project-sidecar/issues/11#issuecomment-7459422606), [follow-up](https://github.com/Zombiekilla25/project-sidecar/issues/11#issuecomment-7459465990). | Native compile and installer execution blocked in the tested session by admission/execution-policy requirements; verified x64 Python still needed for proof ABI. No GPU runtime result. |
+| Other available NVIDIA and AMD devices | No new scored run in this ledger yet. | Device-specific correctness, sustained work, power, and compatibility. |
+| FK33 | Matched production-target 150 MHz route passed; physical mining and Sidecar acceleration not qualified by the route. [Route result](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7459466034). | Current authenticated per-board or aggregate workload measurements; native ES1 compatibility and restoration for new images. |
+
+The active test inventory excludes hardware not owned. These coverage statuses are not additional benchmark samples. The historical private Testnet2 graphic is unchanged.
+
 ## RTX 3080 native FP8, one 30-minute offline window
 
 The GPU searched 7,000 distinct attempts; the CPU proved 32 emitted winners, and the independent peer verified all 32. Full-wall rates including the 24.56-second drain were 3.837 attempts/s and 0.01754 certificates/s. Active-search throughput was 264.81 attempts/s. Pool submissions were zero. The [linked-witness report and raw numeric summaries](run-logs/2026-12-06-native-linked-fp8.md) document the target, timing, power and limits. Historical private-pool measurements below use different work and denominators.
