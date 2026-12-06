@@ -1008,6 +1008,49 @@
       },
       "evidence": "eb1a7b7a88877d3b8b5952966ec75ca5bf1d391d295cd5e056dad8e361048783",
       "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. The complete scored interval was reached."
+    },
+    {
+      "id": "octo-prl-6bba3fee7b752908",
+      "utc": "2026-12-06T21:54:25.903+00:00",
+      "hardware": "RTX 3070 8 GiB",
+      "scope": "Current PRL mainnet, 30-minute scored interval",
+      "backend": "SRBMiner-MULTI 3.9.3",
+      "source": "a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314",
+      "status": "pass",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 220 W existing cap, 300 s warm-up",
+      "wall_seconds": 2157.334,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 66.74594731946416,
+          "unit": "TH/s"
+        }
+      ],
+      "average_board_w": 80.16910352168264,
+      "peak_observed_temperature_c": 52.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 13,
+        "rejected": null,
+        "stale": null
+      },
+      "distinct_accepted_ack_counts_observed_in_window": 13,
+      "sampled_rate_seconds": 1770.5370693206787,
+      "sampled_board_seconds": 1799.2135093212128,
+      "pool_observations": {
+        "start": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        },
+        "end": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        }
+      },
+      "evidence": "ba1e6618f8051efc7589d472f51696e2d22ef2c7b03859b2cc76b67305eb4e0a",
+      "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. The complete scored interval was reached."
     }
   ]
 }
