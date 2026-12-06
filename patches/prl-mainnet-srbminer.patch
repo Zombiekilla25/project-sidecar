@@ -680,7 +680,7 @@ new file mode 100644
 +from tools import prl_mainnet as prl
 +
 +GPU = 'GPU-01234567-890a-bcde-f012-34567890abcd'
-+PCI = '00000000:02:00.0'
++PCI = '00000000:27:00.0'
 +ROOT = Path(__file__).resolve().parents[1]
 +
 +
@@ -709,7 +709,7 @@ new file mode 100644
 +                prl.validate(self.config() | {field: bad})
 +
 +    def test_cuda_id_from_bdf_only(self):
-+        line = 'GPU3 [CUDA][0] [0000:02:00.0]'
++        line = 'GPU3 [CUDA][0] [0000:27:00.0]'
 +        self.assertEqual(prl.gpu_id(line, PCI), '3')
 +        for text in ['', line+'\n'+line, line.replace('02:00','03:00')]:
 +            with self.assertRaises(ValueError):
@@ -835,7 +835,7 @@ new file mode 100644
 +            ({'temperature_c':75}, 'temperature_at_or_above_limit'),
 +            ({'temperature_c':None}, 'temperature_unavailable'),
 +            ({'board_w':None}, 'board_watts_unavailable'),
-+            ({'pci':'00000000:03:00.0'}, 'physical_identity_mismatch'),
++            ({'pci':'00000000:28:00.0'}, 'physical_identity_mismatch'),
 +            ({'vram_free_mib':256}, 'native_capability_or_vram_admission'),
 +        ]
 +        for update,predicate in cases:
