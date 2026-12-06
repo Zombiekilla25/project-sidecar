@@ -10,11 +10,25 @@ Project Sidecar is developing software to help existing hardware work better tog
 
 ## Current status — December 6, 2026
 
-**The exact R4 Linux beta archive passed its two-root source build, clean-user installation, installed offline quick, proof verification, and separate managed uninstall. It remains internal; no public miner download is available.**
+**The Linux source beta candidate is signed and has passed full V3 release verification. Publication of the download remains pending.**
 
-The R4 Cargo-path correction was validated with two independent build roots using distinct Cargo homes. All five normalized outputs matched, and CPU ABI positive/negative controls passed. The same R4 archive passed clean-user install/setup, installed check/config/status, and its offline quick run matched 33,920/33,920 arithmetic words, completed 200 fixture attempts at 279.63 attempts/s, and produced one certificate accepted by a fresh independent verifier; a corrupted-proof control was rejected. The 60.889-second measurement is the service quick observation window. Managed uninstall passed as a separate subsequent step. The dated report pins the exact R4 archive. Separate test-only successor `6db8ec9d…` passed affected-behavior/source checks, but has no native-build or physical receipt and is not release-qualified.
+The selected source archive `6db8ec9d…` has affirmative maintainer technical and source-only redistribution decisions, a detached signature from the established release key, and a verified sequence-2 release index. All seven payload files match the finalized public checksum list. The repository notice below publishes the verification values separately from the release assets.
 
-These R4 results are bounded offline fixture results on one RTX 3080 and apply only to that exact archive. The quick run submitted no pool work and does not establish sustained mining throughput, public-pool compatibility, profitability, or support for another GPU model. Public-asset sanitization implementation and focused affected-behavior/source checks passed on separate test-only successor `6db8ec9d…`. R4 native-build, installation and physical-device receipts remain bound to the exact R4 archive; the successor has no native-build or physical receipt. Exact-artifact technical review, rights assertions/release index, signing/full verification and owner publication approval remain open. See the [December 6 qualification summary](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md), [performance notes](docs/benchmarks.md), and [Linux beta milestone](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+The physical qualification remains the R4 run on Ubuntu 24.04 x86-64 with one RTX 3080. Its two native builds matched across all five normalized outputs using distinct Cargo homes, and the CPU ABI checks passed. Clean installation, installed check/config/status, the 33,920-word CPU/CUDA arithmetic comparison, offline search, a fresh independently verified proof, corrupted-proof rejection, and separate managed uninstall passed. The distribution candidate replaces one audit test with synthetic inputs and updates its two outer checksum records. Its unchanged components use that R4 evidence under the maintainer's documented applicability decision; no new native build or physical run of the sanitized archive is claimed.
+
+The offline fixture completed 200 attempts at **279.63 attempts/s** and one complete proof phase in **58.8592 seconds**. It submitted no pool work. Sustained mining throughput, public-pool compatibility, profitability, and additional GPU models remain unqualified. See the [qualification history](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md), [performance notes](docs/benchmarks.md), and [Linux beta milestone](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+
+### Official release-verification notice
+
+**Maintainer:** `Zombiekilla25`  
+**Official download location:** [Project Sidecar Releases](https://github.com/Zombiekilla25/project-sidecar/releases)
+
+| Verification value | Expected identity |
+| --- | --- |
+| V3 trust-policy SHA-256 | `a87c8b5944c33883da10b04d8e9ad09dca394c74fbed897e085cedf0d30ebb61` |
+| Release-signing key fingerprint | `B110B00FE15D32D02E58557BBD6B04D03FE62090` |
+
+Read the [complete verification notice and exact candidate asset checksums](docs/release-verification.md). This is a repository reference separate from the downloadable release assets; it uses the same GitHub account and hosting. The candidate download is not yet published.
 
 ## Planned first beta
 
@@ -31,15 +45,16 @@ Windows, HiveOS, RabidOS, AMD, distributed proving and FPGA acceleration are fol
 
 ### What remains before a download
 
-This checklist applies to the exact R4 archive. The separate test-only sanitization successor is not qualified by these results. Historical passes are preserved in the development record.
+This checklist covers the selected source-only candidate `6db8ec9d…`. R4's native and physical observations retain their original artifact identity and apply only to unchanged components under the recorded maintainer decision.
 
 - [x] Qualify the R4 Cargo-path correction with matching outputs from two build roots and CPU ABI positive/negative controls.
 - [x] Complete the R4 archive's clean-user installation, setup, installed quick check and separate managed uninstall.
 - [x] Independently verify the R4 quick-run proof and reject its corrupted-proof control.
-- [x] Complete public-asset sanitization implementation and focused affected-behavior/source checks on test-only successor `6db8ec9d…`.
-- [ ] Complete exact-artifact technical review, including determining/closing native-build and physical evidence applicability for the selected artifact, plus rights assertions and release index.
-- [ ] Complete authorized production signing and full release verification.
-- [ ] Obtain final owner publication approval before publishing any artifact.
+- [x] Complete the sanitized successor's affected-behavior/source checks and document evidence applicability.
+- [x] Record the exact-artifact technical and source-only rights decisions and prepare the sequence-2 release index.
+- [x] Complete offline production signing, full V3 verification, and final asset checksum checks.
+- [x] Publish the trust-policy digest, signer fingerprint and candidate checksums in this repository.
+- [ ] Obtain final owner publication approval and publish the eight verified release assets.
 
 A public-pool result, a new performance record or completion of every research milestone is not required to close the initial beta milestone.
 
@@ -57,7 +72,7 @@ These are the six open development milestones. **The Linux beta is the current r
 
 | Workstream | Current position | Priority |
 | --- | --- | --- |
-| [Linux beta — #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) | Corrected candidate passed build, installation, offline quick, proof-verification and uninstall gates; release controls remain open | Release first |
+| [Linux beta — #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) | Source-only candidate is signed and passed V3 verification; publication of the verified assets remains pending | Release first |
 | [Mining performance — #12](https://github.com/Zombiekilla25/project-sidecar/issues/12) | A short installed offline fixture is measured; sustained mining rate and public-pool performance remain unqualified | Optimize after the release blocker |
 | [Public pools — #10](https://github.com/Zombiekilla25/project-sidecar/issues/10) | Private Testnet2 acceptance does not establish independent public-pool compatibility | Separate integration |
 | [Distributed proving — #13](https://github.com/Zombiekilla25/project-sidecar/issues/13) | Protocol tests, single-host proof baselines and a remote pilot exist; matched multi-host throughput remains unqualified | Follow-on feature |
