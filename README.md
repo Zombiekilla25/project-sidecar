@@ -76,14 +76,15 @@ Our long-term proposal is to let separate computers and accelerators cooperate, 
 
 *The architecture is a proposal, not a shipped feature. The measured panel reports private Testnet2 results from one versus three GPUs on a single rig (18 versus 21 accepted shares and about 14,180 versus 16,492 difficulty-weighted work units per second). It does not measure cross-computer proving, FPGA acceleration, public-pool mining, or the proposed architecture as a whole.*
 
-## Six active workstreams
+## Active workstreams
 
-The Linux source beta is published. **These six open milestones track beta feedback and further qualification, performance, integration and platform work.**
+The Linux source beta is published. **These milestones track beta feedback and further qualification, performance, integration and platform work.**
 
 | Workstream | Current position | Priority |
 | --- | --- | --- |
 | [Linux beta — #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) | Source-only beta published; installation feedback and broader qualification remain tracked | Beta feedback |
-| [Mining performance — #12](https://github.com/Zombiekilla25/project-sidecar/issues/12) | A short installed offline fixture is measured; sustained mining rate and public-pool performance remain unqualified | Post-beta optimization |
+| [Mining performance — #12](https://github.com/Zombiekilla25/project-sidecar/issues/12) | 30-minute linked-witness offline hardware interval completed; sustained pool mining rate and effective H/s remain unqualified | Post-beta optimization |
+| [Current PRL mainnet — #49](https://github.com/Zombiekilla25/project-sidecar/issues/49) | Separate SRBMiner backend in [draft PR #50](https://github.com/Zombiekilla25/project-sidecar/pull/50); short hardware diagnostic observed a backend-reported share acknowledgement. Sustained mainnet qualification pending; not included in the published beta. | Customer integration |
 | [Public pools — #10](https://github.com/Zombiekilla25/project-sidecar/issues/10) | Private Testnet2 acceptance does not establish independent public-pool compatibility | Separate integration |
 | [Distributed proving — #13](https://github.com/Zombiekilla25/project-sidecar/issues/13) | Protocol tests, single-host proof baselines and a remote pilot exist; matched multi-host throughput remains unqualified | Follow-on feature |
 | [Native Windows — #11](https://github.com/Zombiekilla25/project-sidecar/issues/11) | Native runtime, installer and physical GPU qualification remain open | Follow-on platform |
