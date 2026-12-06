@@ -375,6 +375,43 @@
       "power_sample_count": 1748,
       "power_coverage_s": 1826.4043243229971,
       "reaped": true
+    },
+    {
+      "id": "rtx3080-current-prl-220w-20261206",
+      "hardware": "RTX 3080 10 GiB",
+      "scope": "Current PRL mainnet, 220 W",
+      "backend": "SRBMiner-MULTI 3.9.3",
+      "source": "9aaf7241e44bddf07954d4dc43cfa76be9a6d5dc165e81fcf210a6cb9b7e0fe5",
+      "status": "pass",
+      "settings": "Ubuntu 24.04, one GPU, 220 W cap, 75 \u00b0C stop, 2 CPU equivalents, 4 GiB RAM, zero cgroup swap, 128 tasks. Backend fee 2%.",
+      "utc": "2026-12-06T15:49:03.546+00:00",
+      "wall_seconds": 1800,
+      "adapter_duration_s": 2160.632,
+      "metrics": [
+        {
+          "metric": "Miner time-weighted",
+          "value": 108.99669379776326,
+          "unit": "TH/s"
+        }
+      ],
+      "counts": {
+        "backend_accepted": 17,
+        "backend_rejected": 0,
+        "backend_stale": 0,
+        "full_run_backend_accepted": 19,
+        "rate_reports": 153,
+        "board_samples": 1645,
+        "pool_confirmed_accepted": null
+      },
+      "average_board_w": 209.663076684394,
+      "peak_observed_temperature_c": 69.0,
+      "system_power_w": null,
+      "evidence": "3ebf435ef40c1c0955fc3d465df3e11ba6e114a2a52aa3e4ed00ec4b0bcf996f",
+      "weighted_rate_evidence": "df94542ca1cfd301d6d278583a880fb8e062265bd20e9498366eab8ef3a95539",
+      "rate_coverage_s": 1790.1863584518433,
+      "board_coverage_s": 1799.242819070816,
+      "pool_rate": null,
+      "note": "Five-minute warmup, then 30 minutes scored. Each current backend rate was held until the next retained report. Rates covered 99.45% of the window. Median 109.01 TH/s. About 0.520 TH/s per mean board watt. Reconnects occurred. Pool boundary queries returned no matching worker or chart points. Both units exited successfully and the original 340 W cap was restored."
     }
   ]
 }
