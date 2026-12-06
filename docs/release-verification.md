@@ -4,7 +4,7 @@
 **Maintainer:** `Zombiekilla25`  
 **Official release location:** https://github.com/Zombiekilla25/project-sidecar/releases
 
-This owner-designated repository notice publishes the V3 trust-policy digest, signing fingerprint and finalized candidate checksums separately from the release downloads. The source-only candidate has passed full detached-index V3 verification. **Publication of the release download remains pending.**
+This owner-designated repository notice publishes the V3 trust-policy digest, signing fingerprint and finalized candidate checksums separately from the release downloads. The source-only beta passed full detached-index V3 verification and was published at `2026-12-06T12:01:04Z`. **[Download the published beta](https://github.com/Zombiekilla25/project-sidecar/releases/tag/1.3.6-rc6i-r3g2-linux-alpha-source-candidate).** GitHub reports all eight listed assets uploaded with matching digests.
 
 ## Trust policy and signing identity
 
@@ -18,18 +18,20 @@ This owner-designated repository notice publishes the V3 trust-policy digest, si
 
 Use this reference only through a repository identity you trust. It is published separately from the release assets, but the notice and downloads share GitHub hosting and the same account. It is not an independent announcement outside GitHub.
 
-## Finalized source candidate
+## Published source beta
 
 - **Release/tag:** `1.3.6-rc6i-r3g2-linux-alpha-source-candidate`
 - **Release sequence:** `2`
 - **Source manifest SHA-256:** `9abc5a515855e94bd1a781f0c47d6aa3de4aff0c1af176f4069f2109d48d8369`
 - **Index created:** `2026-12-06T11:23:57Z`
-- **Index expires:** `2026-12-13T11:23:57Z`
+- **Index expires:** `2026-12-13T11:23:57Z` (December 13, 2026, at 6:23:57 AM Eastern).
 - **Technical decision:** `QUALIFIED`, retaining the documented evidence limitations.
 - **Redistribution decision:** `CLEARED_FOR_SOURCE_ONLY`, with no unresolved exceptions in the maintainer's record and no native payloads included.
 - **Verification result:** `PASS_DETACHED_INDEX_V3_VERIFICATION`.
 
-The signature and verification do not themselves publish a release. The index records `publication_authorized: false`; final publication is a separate owner action. Do not edit the signed index to change that field.
+Publication was a separate owner action after signature verification. The signed index retains its original `publication_authorized: false` field; the subsequent publication event did not modify those signed bytes.
+
+The signed verification index has the expiry above. A renewed index and signature will be needed before that deadline for continued release verification. This is release-verification maintenance, not a claim that already-installed software stops at that time.
 
 ### Exact public assets
 
@@ -46,7 +48,7 @@ The signature and verification do not themselves publish a release. The index re
 
 The checksum list contains the seven other asset hashes. Its own hash is recorded above rather than included recursively in itself.
 
-After publication, use the explicitly named source-archive asset and the accompanying `INSTALL_LINUX_V3.md` instructions. GitHub's automatically generated repository source snapshots are not the installer source archive. The repository's root `RELEASE_NOTES.md` is a status page; the release asset with that name is the separate, hash-pinned candidate note listed above.
+Use the explicitly named source-archive asset and the accompanying [`INSTALL_LINUX_V3.md` instructions](https://github.com/Zombiekilla25/project-sidecar/releases/download/1.3.6-rc6i-r3g2-linux-alpha-source-candidate/INSTALL_LINUX_V3.md). GitHub's automatically generated repository source snapshots are not the installer source archive. The repository's root `RELEASE_NOTES.md` is a status page; the release asset with that name is the separate, hash-pinned candidate note listed above.
 
 ## Qualification scope
 

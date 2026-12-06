@@ -8,11 +8,19 @@
 
 Project Sidecar is developing software to help existing hardware work better together, starting with a Linux miner for Pearl (PRL) FP8 Testnet2 on NVIDIA RTX 30-series graphics cards, with CPU-assisted proving. Our longer-term goal is to combine CPUs, GPUs and available memory across computers, with optional FPGA acceleration.
 
+## Download the Linux source beta
+
+**[Open the beta release and download its assets](https://github.com/Zombiekilla25/project-sidecar/releases/tag/1.3.6-rc6i-r3g2-linux-alpha-source-candidate)**
+
+Start with the [installation and verification guide](https://github.com/Zombiekilla25/project-sidecar/releases/download/1.3.6-rc6i-r3g2-linux-alpha-source-candidate/INSTALL_LINUX_V3.md) and the [published verification values and checksums](docs/release-verification.md). This is a source distribution for Ubuntu 24.04 x86-64 under the pinned toolchain, with the documented RTX 3080 fixture qualification.
+
+Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its accompanying verification files. GitHub's automatically generated repository source snapshots are not the installer archive.
+
 ## Current status — December 6, 2026
 
-**The Linux source beta candidate is signed and has passed full V3 release verification. Publication of the download remains pending.**
+**The first Linux source beta is publicly available as a GitHub prerelease.** It was published on December 6, 2026, at **07:01 AM Eastern (12:01 UTC)** after offline signing and full V3 verification.
 
-The selected source archive `6db8ec9d…` has affirmative maintainer technical and source-only redistribution decisions, a detached signature from the established release key, and a verified sequence-2 release index. All seven payload files match the finalized public checksum list. The repository notice below publishes the verification values separately from the release assets.
+The published source archive `6db8ec9d…` has affirmative maintainer technical and source-only redistribution decisions, a detached signature from the established release key, and a verified sequence-2 release index. GitHub reports all eight assets uploaded, with every SHA-256 matching the finalized package. The repository notice below publishes the verification values separately from the release assets.
 
 The physical qualification remains the R4 run on Ubuntu 24.04 x86-64 with one RTX 3080. Its two native builds matched across all five normalized outputs using distinct Cargo homes, and the CPU ABI checks passed. Clean installation, installed check/config/status, the 33,920-word CPU/CUDA arithmetic comparison, offline search, a fresh independently verified proof, corrupted-proof rejection, and separate managed uninstall passed. The distribution candidate replaces one audit test with synthetic inputs and updates its two outer checksum records. Its unchanged components use that R4 evidence under the maintainer's documented applicability decision; no new native build or physical run of the sanitized archive is claimed.
 
@@ -28,9 +36,9 @@ The offline fixture completed 200 attempts at **279.63 attempts/s** and one comp
 | V3 trust-policy SHA-256 | `a87c8b5944c33883da10b04d8e9ad09dca394c74fbed897e085cedf0d30ebb61` |
 | Release-signing key fingerprint | `B110B00FE15D32D02E58557BBD6B04D03FE62090` |
 
-Read the [complete verification notice and exact candidate asset checksums](docs/release-verification.md). This is a repository reference separate from the downloadable release assets; it uses the same GitHub account and hosting. The candidate download is not yet published.
+Read the [complete verification notice and exact candidate asset checksums](docs/release-verification.md). This is a repository reference separate from the downloadable release assets; it uses the same GitHub account and hosting. The [published beta assets](https://github.com/Zombiekilla25/project-sidecar/releases/tag/1.3.6-rc6i-r3g2-linux-alpha-source-candidate) match this notice.
 
-## Planned first beta
+## Initial Linux source beta
 
 | Area | Initial scope |
 | --- | --- |
@@ -43,7 +51,7 @@ Read the [complete verification notice and exact candidate asset checksums](docs
 
 Windows, HiveOS, RabidOS, AMD, distributed proving and FPGA acceleration are follow-on targets. They are not prerequisites for the initial Linux beta.
 
-### What remains before a download
+### Completed release milestones
 
 This checklist covers the selected source-only candidate `6db8ec9d…`. R4's native and physical observations retain their original artifact identity and apply only to unchanged components under the recorded maintainer decision.
 
@@ -54,7 +62,7 @@ This checklist covers the selected source-only candidate `6db8ec9d…`. R4's nat
 - [x] Record the exact-artifact technical and source-only rights decisions and prepare the sequence-2 release index.
 - [x] Complete offline production signing, full V3 verification, and final asset checksum checks.
 - [x] Publish the trust-policy digest, signer fingerprint and candidate checksums in this repository.
-- [ ] Obtain final owner publication approval and publish the eight verified release assets.
+- [x] Complete the owner's publication action and verify all eight uploaded release assets.
 
 A public-pool result, a new performance record or completion of every research milestone is not required to close the initial beta milestone.
 
@@ -68,12 +76,12 @@ Our long-term proposal is to let separate computers and accelerators cooperate, 
 
 ## Six active workstreams
 
-These are the six open development milestones. **The Linux beta is the current release priority; the other five are separate integration, optimization or platform work.**
+The Linux source beta is published. **These six open milestones track beta feedback and further qualification, performance, integration and platform work.**
 
 | Workstream | Current position | Priority |
 | --- | --- | --- |
-| [Linux beta — #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) | Source-only candidate is signed and passed V3 verification; publication of the verified assets remains pending | Release first |
-| [Mining performance — #12](https://github.com/Zombiekilla25/project-sidecar/issues/12) | A short installed offline fixture is measured; sustained mining rate and public-pool performance remain unqualified | Optimize after the release blocker |
+| [Linux beta — #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) | Source-only beta published; installation feedback and broader qualification remain tracked | Beta feedback |
+| [Mining performance — #12](https://github.com/Zombiekilla25/project-sidecar/issues/12) | A short installed offline fixture is measured; sustained mining rate and public-pool performance remain unqualified | Post-beta optimization |
 | [Public pools — #10](https://github.com/Zombiekilla25/project-sidecar/issues/10) | Private Testnet2 acceptance does not establish independent public-pool compatibility | Separate integration |
 | [Distributed proving — #13](https://github.com/Zombiekilla25/project-sidecar/issues/13) | Protocol tests, single-host proof baselines and a remote pilot exist; matched multi-host throughput remains unqualified | Follow-on feature |
 | [Native Windows — #11](https://github.com/Zombiekilla25/project-sidecar/issues/11) | Native runtime, installer and physical GPU qualification remain open | Follow-on platform |
@@ -83,6 +91,7 @@ These are the six open development milestones. **The Linux beta is the current r
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
 
+- [December 6 — first Linux source beta publication](docs/run-logs/2026-12-06-linux-source-beta-release.md)
 - [December 6 — corrected Linux beta qualification](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md)
 - [December 5 — clean-user build reproducibility diagnosis](docs/run-logs/2026-12-05-linux-beta-reproducibility.md)
 - [December 4 homepage snapshot and earlier engineering milestones](docs/milestones/2026-12-04-readme-history.md)
@@ -95,7 +104,7 @@ Measurements must retain their original scope. Search attempts, verified proofs,
 
 ## Longer-term direction
 
-After the first beta, we plan to improve useful work rate and efficiency, qualify additional hardware, and develop a local-first Sidecar Hub with lightweight clients. Planned features include secure pairing, hardware discovery, monitoring and user-controlled resource scheduling across enrolled computers. Network discovery alone will not grant permission to run work.
+Following the first beta, we plan to improve useful work rate and efficiency, qualify additional hardware, and develop a local-first Sidecar Hub with lightweight clients. Planned features include secure pairing, hardware discovery, monitoring and user-controlled resource scheduling across enrolled computers. Network discovery alone will not grant permission to run work.
 
 We plan to leave overclocking and power tuning to existing tools such as HiveOS, RabidOS and MSI Afterburner. The Hub, distributed acceleration and FPGA support remain development goals.
 
