@@ -54,7 +54,23 @@ The first guarded live attempt on one RTX 3080 / Ubuntu 24.04 stopped at the 90-
 
 A subsequent bounded console diagnostic on the same GPU model and backend connected to Kryptex, displayed 123.56 TH/s and logged one accepted-share acknowledgement from the backend. The initial parser missed the actual output labels, causing the observation stop. The corrected adapter at commit [`e7d35e1`](https://github.com/Zombiekilla25/project-sidecar/commit/e7d35e1e8b5816ff76dd321d856a5e0f6c57def0) passed 16 focused tests. A separate five-minute warm-up plus 30-minute measurement was staged. [Diagnostic and correction](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458280904)
 
-The short console observation is not a sustained mean, a pool-observed rate, a reconciled share count, an efficiency score, or a native FP8 measurement. It does not support a like-for-like replacement of the historical private Testnet2 scaling graphic.
+### Corrected live observation and guard stop
+
+The staged measurement was attempted on one RTX 3080 under Ubuntu 24.04 with SRBMiner-MULTI 3.9.3 and the corrected adapter (commit `e7d35e1`, reported adapter digest prefix `7d1bf62b`). The combined GPU identity, power and 75 °C safety guard stopped it before the five-minute warm-up completed.
+
+| Measurement | Result | Scope |
+| --- | ---: | --- |
+| Service interval | 142.046 s | Ended before the planned scored interval |
+| Backend-reported warm-up rate | 121.665 TH/s median | 12 aggregate samples; range 120.89–123.23 TH/s |
+| Accepted-share acknowledgments | 3 | Backend console; not independently reconciled |
+| Peak sampled GPU board power | 296.71 W | Not average board or system power |
+| Last retained valid GPU temperature | 74 °C | Failing sample unavailable; exact stop predicate unknown |
+
+Kryptex boundary queries returned HTTP 200 but no matching worker or timestamped points. Pool rate, reconciled accepts/rejects/stales, sustained hashrate and efficiency remain unavailable. Cleanup released the owned process and GPU. No clocks or power limits changed. See [live observation](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458357744).
+
+The subsequent guard-diagnostics revision (reported commit `4da2e43`) records individual predicates and the failing sample when available; **17/17 focused offline tests passed**. That revision has not been physically qualified. The next step is a verified lower-load configuration or a temporary board cap with readback and exact restoration; the existing safety guard remains in force. [Qualification disposition](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458388976).
+
+These are partial external-backend live observations, not a sustained mean, pool-observed rate, reconciled share count, efficiency score or native FP8 measurement. They do not support a like-for-like replacement of the historical private Testnet2 scaling graphic.
 
 ## Reporting Pearl FP8 hashrate
 
