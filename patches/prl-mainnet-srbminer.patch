@@ -22,7 +22,7 @@ diff --git a/tools/prl_mainnet.py b/tools/prl_mainnet.py
 new file mode 100644
 --- /dev/null
 +++ b/tools/prl_mainnet.py
-@@ -0,0 +1,597 @@
+@@ -0,0 +1,638 @@
 +"""Single-GPU PearlHash adapter. SRBMiner is installed separately by the customer."""
 +from __future__ import annotations
 +
@@ -361,24 +361,57 @@ new file mode 100644
 +    return f.fileno()
 +
 +
++class BoardGuardStop(ValueError):
++    def __init__(self, predicate, **observed):
++        super().__init__(f'GPU guard failed: {predicate}')
++        self.receipt = dict(predicate=predicate, observed_unix=time.time(), **observed)
++
++
 +def board_check(c, child=None, expected_limit=None):
 +    uuid = c['gpu']['uuid']
-+    b = sample(uuid)
-+    admit(b,uuid,b['pci'])
-+    if pci_key(b['pci']) != pci_key(c['gpu']['pci']) or b['temperature_c'] >= 75 or b['board_w'] is None:
-+        raise ValueError('GPU identity, watts or 75 C thermal guard failed')
-+    caps = query('gpu', 'power.limit,enforced.power.limit', uuid)
++    try:
++        b = sample(uuid)
++    except (ValueError, OSError, subprocess.SubprocessError):
++        raise BoardGuardStop('selected_board_sample_unavailable') from None
++    try:
++        matches = b['uuid'] == uuid and pci_key(b['pci']) == pci_key(c['gpu']['pci'])
++    except (ValueError, KeyError, TypeError):
++        matches = False
++    if not matches:
++        raise BoardGuardStop('physical_identity_mismatch')
++    observed = dict(temperature_c=b['temperature_c'], watts=b['board_w'])
++    if b['temperature_c'] is None:
++        raise BoardGuardStop('temperature_unavailable', **observed)
++    if b['temperature_c'] >= 75:
++        raise BoardGuardStop('temperature_at_or_above_limit', limit_c=75, **observed)
++    if b['board_w'] is None:
++        raise BoardGuardStop('board_watts_unavailable', **observed)
++    try:
++        admit(b,uuid,b['pci'])
++    except ValueError:
++        raise BoardGuardStop('native_capability_or_vram_admission',
++                             compute_capability=b['compute_capability'],
++                             vram_free_mib=b['vram_free_mib'], **observed) from None
++    try:
++        caps = query('gpu', 'power.limit,enforced.power.limit', uuid)
++    except (ValueError, OSError, subprocess.SubprocessError):
++        raise BoardGuardStop('power_limit_readback_unavailable', **observed) from None
 +    if len(caps) != 1 or len(caps[0]) != 2:
-+        raise ValueError('GPU power limits unavailable')
++        raise BoardGuardStop('power_limit_shape_invalid', **observed)
 +    configured, enforced = map(numeric, caps[0])
 +    if configured is None or configured <= 0 or configured != enforced or (expected_limit is not None and configured != expected_limit):
-+        raise ValueError('GPU configured or enforced limit changed or is unavailable')
-+    owners = compute_owners()
-+    for gpu,pid in owners:
-+        if (gpu == uuid and pid != child) or (pid == child and gpu != uuid):
-+            raise ValueError('GPU compute ownership changed')
-+    return {'watts':b['board_w'],'temperature_c':b['temperature_c'],
-+            'limit_w':configured,'model':b['model'],'owned_context':(uuid, child) in owners}
++        raise BoardGuardStop('power_limit_readback_mismatch', configured_w=configured,
++                             enforced_w=enforced, expected_w=expected_limit, **observed)
++    try:
++        owners = compute_owners()
++    except (ValueError, OSError, subprocess.SubprocessError):
++        raise BoardGuardStop('compute_roster_unavailable', **observed) from None
++    if any(gpu == uuid and pid != child for gpu,pid in owners):
++        raise BoardGuardStop('selected_gpu_has_foreign_owner', **observed)
++    if any(pid == child and gpu != uuid for gpu,pid in owners):
++        raise BoardGuardStop('owned_process_seen_on_other_gpu', **observed)
++    return dict(**observed, limit_w=configured, model=b['model'],
++                owned_context=(uuid, child) in owners)
 +
 +
 +def lock_held(root):
@@ -425,7 +458,13 @@ new file mode 100644
 +        session_fd = lock(stack,root,'session.lock')
 +        g = ensure_device_lock_root(Path.home())
 +        fds = (session_fd,lock(stack,g,'gpu-exclusive.lock'),lock(stack,g,f'{d.uuid}.lock'))
-+        initial = board_check(c, expected_limit=expected_limit)
++        try:
++            initial = board_check(c, expected_limit=expected_limit)
++        except BoardGuardStop as error:
++            status = dict(network='PRL mainnet', backend=BACKEND, state='failed',
++                          error=str(error), guard_failure=error.receipt)
++            save(root/'status.json', status)
++            raise
 +        token = uuid.uuid4().hex
 +        work = private_dir(root/token)
 +        marker = root/('stop-'+token)
@@ -541,6 +580,8 @@ new file mode 100644
 +            return 0
 +        except BaseException as e:
 +            s.update(state='failed',error=str(e))
++            if isinstance(e, BoardGuardStop):
++                s['guard_failure'] = e.receipt
 +            raise
 +        finally:
 +            s.update(duration_s=round(time.monotonic()-start,3),ended_unix=time.time())
@@ -624,7 +665,7 @@ diff --git a/tests/test_prl_mainnet.py b/tests/test_prl_mainnet.py
 new file mode 100644
 --- /dev/null
 +++ b/tests/test_prl_mainnet.py
-@@ -0,0 +1,230 @@
+@@ -0,0 +1,252 @@
 +import contextlib
 +import io
 +import json
@@ -782,10 +823,32 @@ new file mode 100644
 +            prl,'query',return_value=[['170','170']]), patch.object(
 +            prl,'compute_owners',return_value=[(GPU,555)]):
 +            self.assertTrue(prl.board_check(cfg,555,170)['owned_context'])
-+            with self.assertRaisesRegex(ValueError,'ownership'):
++            with self.assertRaisesRegex(ValueError,'foreign_owner'):
 +                prl.board_check(cfg,556,170)
 +            with self.assertRaisesRegex(ValueError,'limit'):
 +                prl.board_check(cfg,555,200)
++
++    def test_guard_records_exact_predicate_and_trigger_sample(self):
++        board=dict(uuid=GPU,pci=PCI,model='RTX',compute_capability='8.6',
++                   temperature_c=74,board_w=295.0,vram_free_mib=4000)
++        cases = [
++            ({'temperature_c':75}, 'temperature_at_or_above_limit'),
++            ({'temperature_c':None}, 'temperature_unavailable'),
++            ({'board_w':None}, 'board_watts_unavailable'),
++            ({'pci':'00000000:03:00.0'}, 'physical_identity_mismatch'),
++            ({'vram_free_mib':256}, 'native_capability_or_vram_admission'),
++        ]
++        for update,predicate in cases:
++            with self.subTest(predicate=predicate), patch.object(prl,'sample',return_value=board | update):
++                with self.assertRaises(prl.BoardGuardStop) as result:
++                    prl.board_check(self.config())
++                evidence=result.exception.receipt
++                self.assertEqual(evidence['predicate'],predicate)
++                if 'temperature_c' in update:
++                    self.assertEqual(evidence['temperature_c'],update['temperature_c'])
++                if predicate == 'temperature_at_or_above_limit':
++                    self.assertEqual(evidence['limit_c'],75)
++                    self.assertEqual(evidence['watts'],295.0)
 +
 +    def test_pty_child_cleanup_and_unrelated_process(self):
 +        child_cmd=[sys.executable,'-c','import time; time.sleep(30)']

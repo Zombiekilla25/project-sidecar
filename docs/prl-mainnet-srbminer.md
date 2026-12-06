@@ -35,7 +35,7 @@ Config is under `${XDG_CONFIG_HOME:-$HOME/.config}/sidecar/prl-mainnet.json` and
 
 ## Qualification status
 
-Sixteen focused offline tests cover configuration, version pinning, device mapping, contention, cleanup, a simulated reconnect, unexpected child exit, and console formats. The CLI read-only check can verify the real executable and GPU identity without connecting to a pool. Sustained mainnet work, the exact live telemetry format and pool-side rate reconciliation remain qualification items.
+Seventeen focused offline tests cover configuration, version pinning, device mapping, contention, cleanup, a simulated reconnect, unexpected child exit, and console formats. The CLI read-only check can verify the real executable and GPU identity without connecting to a pool. Sustained mainnet work, the exact live telemetry format and pool-side rate reconciliation remain qualification items.
 
 Actual redacted output from the read-only interface check on Ubuntu 24.04 with an RTX 3080 and the official executable. The example configuration used a reserved hostname and made no pool connection.
 
@@ -49,3 +49,9 @@ No owned mainnet session is running.
 For a short diagnostic, `start --diagnostic-console` keeps bounded, redacted representative console lines in the private session directory. The file separates startup and autotune, connection events, work notices, rate and share reports, and faults. Those labels describe console observations. Autotune rates do not count as work. Compare actual work and share evidence with pool observations before reporting an end-to-end result.
 
 The live console canary identified the selected GPU's `#index` line and the current `Hashrate` summary. The CLI displays rolling 1-minute, 15-minute, 1-hour, and 6-hour values separately. The canary did not preserve the actual heading for the trailing counts, so those cells are omitted. Explicit backend share acknowledgments and pool-side statistics remain separate.
+
+### Partial live qualification
+
+The live 142.046-second RTX 3080 attempt used the `e7d35e1` overlay, adapter SHA-256 `7d1bf62bfdaec6dc912251e8021da96344c6c5a21ed79cc5fae447122a4ffcfd`, and a separately issued one-use allocation. It verified an owned CUDA context and three backend share acknowledgments. Warm-up ended early when the combined GPU guard refused. Its last retained reading was 74°C, and the exact failed predicate was unavailable. The terminal state and postflight show the owned workload released. No sustained qualification score is available. [Live measurement report](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458357744)
+
+The later source records individual GPU stop predicates and captures the failing readings where available. It has offline coverage and was not part of the live attempt. The official 3.9.3 `--gpu-intensity` option is documented generically. There is no documented PearlHash RTX 3080 duty or watt guarantee in the versioned parameters. The hardware power-limit and tuning options modify GPU settings and require a separately authorized control and restoration path. [Versioned backend parameters](https://github.com/doktor83/SRBMiner-Multi/blob/3.9.3/Parameters)
