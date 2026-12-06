@@ -21,6 +21,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3080 10 GiB + Core i9-9900K | Private FP8 Testnet2, bounded discard | pass | 1,819.58 | Completed eligible work 26,652.703 FP8 H/s · Target-weighted independently accepted 20,169.632 work units/s | 14.13 | 40.00 |
 | RTX 3070 8 GiB | Current PRL mainnet, incomplete 30-minute interval | partial | 689.01 | Post-warmup miner display, time-weighted 66.800 TH/s | 79.86 | 52.00 |
 | RTX 3060 12 GiB + two RTX 3070 8 GiB | Private FP8 Testnet2, shared-prover three-card run | pass | 667.60 | Aggregate target-weighted independently accepted 16,491.893 work units/s | — | 39.00 |
+| RTX 3060 Ti 8 GiB | Current PRL mainnet, 30-minute scored interval | pass | 2,157.66 | Post-warmup miner display, time-weighted 72.518 TH/s | 183.69 | 70.00 |
 
 ## Current PRL share and sampling coverage
 
@@ -31,6 +32,7 @@ These are customer-work acknowledgments reported by SRBMiner. An em dash means t
 | RTX 3080 10 GiB | SRBMiner-MULTI 3.9.3 | 1,790.19 | 1,799.24 | 17 | 0 | 0 |
 | RTX 3060 12 GiB | SRBMiner-MULTI 3.9.0 | 270.31 | 389.28 | 2 | — | — |
 | RTX 3070 8 GiB | SRBMiner-MULTI 3.9.0 | 270.06 | 388.62 | 6 observed, boundary delta unknown | — | — |
+| RTX 3060 Ti 8 GiB | SRBMiner-MULTI 3.9.3 | 1,780.51 | 1,798.91 | 20 | — | — |
 
 ## Interpretation
 
