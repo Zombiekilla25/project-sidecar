@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "octo-sm86-slot0-20261206",
+      "hardware": "RTX 3070 8 GiB",
+      "scope": "offline arithmetic",
+      "backend": "Native matrix + stock FP32 oracle",
+      "source": "521e90ff2c385f5b4649ad2739e1f19c7f03df9507f2e6e113e0c32f2b2a3cf9",
+      "status": "pass",
+      "settings": "Ubuntu 22.04, NVIDIA 550.142, Pentium G4400; one card at 220 W; batches 1/2/8/16/32/64",
+      "wall_seconds": 3.9867630004882812,
+      "metrics": [
+        {
+          "metric": "Full reload",
+          "value": 51565.14359792016,
+          "unit": "fixture eval/s"
+        },
+        {
+          "metric": "Persistent compact",
+          "value": 64777.59516776694,
+          "unit": "fixture eval/s"
+        }
+      ],
+      "counts": {
+        "raw_blocks": 72,
+        "scored_cells": 36,
+        "pool_submissions": 0
+      },
+      "average_board_w": null,
+      "peak_observed_temperature_c": 38,
+      "system_power_w": null,
+      "evidence": "15f8b815b75825d9e490ace0f2b026e0ece822b95f5d558e1d3dde16545a5a78",
+      "note": "Each rate is total fixed evaluations divided by total timed block duration for that policy. Launcher wall includes transport. Sparse samples do not measure full-load power.",
+      "utc": "2026-12-06T14:56:54.724160+00:00",
+      "policies": {
+        "full_reload": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.057247974,
+          "evaluations_per_second": 51565.14359792016,
+          "h2d_bytes": 96834816,
+          "d2h_bytes": 2952
+        },
+        "persistent_compact": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.045571312,
+          "evaluations_per_second": 64777.59516776694,
+          "h2d_bytes": 49157376,
+          "d2h_bytes": 1152
+        },
+        "persistent_cross_update": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.040066432,
+          "evaluations_per_second": 73677.63618182922,
+          "h2d_bytes": 48862464,
+          "d2h_bytes": 1152
+        },
+        "persistent_double": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.03493533,
+          "evaluations_per_second": 84498.98712850286,
+          "h2d_bytes": 49157376,
+          "d2h_bytes": 2952
+        },
+        "persistent_serial": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.047457146,
+          "evaluations_per_second": 62203.487752929774,
+          "h2d_bytes": 49157376,
+          "d2h_bytes": 2952
+        },
+        "shared_reload": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.043409869000000004,
+          "evaluations_per_second": 68002.96955514884,
+          "h2d_bytes": 50828544,
+          "d2h_bytes": 2952
+        }
+      },
+      "max_resource_sample_board_w": 30.89,
+      "reaped": true
+    },
+    {
+      "id": "octo-sm86-slot1-20261206",
+      "hardware": "RTX 3060 12 GiB",
+      "scope": "offline arithmetic",
+      "backend": "Native matrix + stock FP32 oracle",
+      "source": "521e90ff2c385f5b4649ad2739e1f19c7f03df9507f2e6e113e0c32f2b2a3cf9",
+      "status": "pass",
+      "settings": "Ubuntu 22.04, NVIDIA 550.142, Pentium G4400; one card at 170 W; batches 1/2/8/16/32/64",
+      "wall_seconds": 4.989781618118286,
+      "metrics": [
+        {
+          "metric": "Full reload",
+          "value": 5234.468206410196,
+          "unit": "fixture eval/s"
+        },
+        {
+          "metric": "Persistent compact",
+          "value": 10623.91117281649,
+          "unit": "fixture eval/s"
+        }
+      ],
+      "counts": {
+        "raw_blocks": 72,
+        "scored_cells": 36,
+        "pool_submissions": 0
+      },
+      "average_board_w": null,
+      "peak_observed_temperature_c": 35,
+      "system_power_w": null,
+      "evidence": "ad1430bc0174b89405e16326e4fcfaedf158ecf6d1401624882c26711b17d17a",
+      "note": "Each rate is total fixed evaluations divided by total timed block duration for that policy. Launcher wall includes transport. Sparse samples do not measure full-load power.",
+      "utc": "2026-12-06T14:57:23.348597+00:00",
+      "policies": {
+        "full_reload": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.563954137,
+          "evaluations_per_second": 5234.468206410196,
+          "h2d_bytes": 96834816,
+          "d2h_bytes": 2952
+        },
+        "persistent_compact": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.277863769,
+          "evaluations_per_second": 10623.91117281649,
+          "h2d_bytes": 49157376,
+          "d2h_bytes": 1152
+        },
+        "persistent_cross_update": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.276283236,
+          "evaluations_per_second": 10684.68736192159,
+          "h2d_bytes": 48862464,
+          "d2h_bytes": 1152
+        },
+        "persistent_double": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.27642162,
+          "evaluations_per_second": 10679.338323825756,
+          "h2d_bytes": 49157376,
+          "d2h_bytes": 2952
+        },
+        "persistent_serial": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.322871912,
+          "evaluations_per_second": 9142.944586644626,
+          "h2d_bytes": 49157376,
+          "d2h_bytes": 2952
+        },
+        "shared_reload": {
+          "blocks": 6,
+          "timed_evaluations": 2952,
+          "timed_seconds": 0.33991192,
+          "evaluations_per_second": 8684.602764151372,
+          "h2d_bytes": 50828544,
+          "d2h_bytes": 2952
+        }
+      },
+      "max_resource_sample_board_w": 45.38,
+      "reaped": true
+    },
+    {
+      "id": "rgb-cold-20261206",
+      "hardware": "RTX 3080 10 GiB + Core i9-9900K",
+      "scope": "offline FP8, fresh producer",
+      "backend": "Sidecar native FP8 + fresh stock peer",
+      "source": "32a7b745",
+      "status": "pass",
+      "settings": "Ubuntu 24.04, 4 Rayon threads, 4 CPU equivalents, 14 GiB, swap 0, 128 tasks",
+      "wall_seconds": 1824.5562153920182,
+      "metrics": [
+        {
+          "metric": "Search-phase",
+          "value": 264.8119695021396,
+          "unit": "attempts/s"
+        },
+        {
+          "metric": "Full-wall",
+          "value": 3.8365493707169787,
+          "unit": "attempts/s"
+        },
+        {
+          "metric": "Verified",
+          "value": 1.0523106845395143,
+          "unit": "cert/min"
+        }
+      ],
+      "counts": {
+        "search_attempts": 7000,
+        "locally_target_qualified_plain": 106,
+        "completed_certificates": 32,
+        "corrupted_rejections": 32,
+        "pending_at_close": 0,
+        "pool_submissions": 0,
+        "pool_accepted": null,
+        "pool_rejected": null,
+        "stale_pool_work": null
+      },
+      "average_board_w": 12.477134748421934,
+      "peak_observed_temperature_c": 39.0,
+      "system_power_w": null,
+      "evidence": "c520e72090566fcb35dbc2a462d493defe7fb7b68e743a41279f581f40160f24",
+      "note": "Offline fixed job. Measured wall includes bounded drain. Each proof comes from the current cycle\u2019s GPU output. Pool share counters are inapplicable.",
+      "utc": "2026-12-06T12:44:28.007352+00:00",
+      "archive_sha256": "467b6f0504b514716105d3b66169000735198bf08497c3ec183e51edfbf80e00",
+      "active_search_s": 26.433850453060586,
+      "proof_phase_s": {
+        "min": 53.95592384698102,
+        "median": 55.12491914752172,
+        "mean": 55.278077542177925,
+        "p95": 56.46062692196574,
+        "max": 57.372653001977596
+      },
+      "peer_s": {
+        "min": 8.811261663970072,
+        "median": 8.983756651985459,
+        "mean": 9.01527960270505,
+        "p95": 9.24376406299416,
+        "max": 9.312400244001765
+      },
+      "peak_cpu_c": 73.0,
+      "cpu_seconds": 6476.960468,
+      "peak_memory_bytes": 8714592256,
+      "power_sample_count": 1750,
+      "power_coverage_s": 1823.4828753359616,
+      "reaped": true
+    },
+    {
+      "id": "rgb-prl-warmup-20261206",
+      "hardware": "RTX 3080 10 GiB",
+      "scope": "mainnet PRL, incomplete warm-up",
+      "backend": "SRBMiner-MULTI 3.9.3",
+      "source": "e7d35e1",
+      "status": "partial",
+      "settings": "Ubuntu 24.04, one card at 340 W; 75 \u00b0C guard",
+      "wall_seconds": 142.046,
+      "metrics": [
+        {
+          "metric": "Median miner display",
+          "value": 121.665,
+          "unit": "TH/s"
+        }
+      ],
+      "counts": {
+        "backend_accepted_acks": 3,
+        "pool_accepted": null,
+        "pool_rejected": null,
+        "pool_stale": null
+      },
+      "average_board_w": 274.59,
+      "peak_observed_temperature_c": 74,
+      "system_power_w": null,
+      "evidence": "48187bdb",
+      "note": "Retained 12 backend reports, 120.89\u2013123.23 TH/s. Guard ended the run before five minutes of warm-up; trigger sample unavailable. Pool supplied no matching worker or chart. Board mean covers 138.99 seconds.",
+      "reaped": true
+    },
+    {
+      "id": "offhost-proof-stop-20261206",
+      "hardware": "Core i7-7700K",
+      "scope": "off-host CPU proof",
+      "backend": "Stock FP8 proof worker",
+      "source": "cd94ccf8586b153987104590bb2516aa343d5a710bd1bf95907e2d4021e58ad9",
+      "status": "stopped",
+      "settings": "Ubuntu 26.04, 4 CPU equivalents, 7 GiB, swap 0, 128 tasks",
+      "wall_seconds": null,
+      "metrics": [],
+      "counts": {
+        "completed_proofs": 0
+      },
+      "average_board_w": null,
+      "peak_observed_temperature_c": 81,
+      "system_power_w": null,
+      "evidence": "78ae780d9d39c78f3ccb9af7d63af6c2461331a25900ad64670bd24f935c966e",
+      "note": "Package temperature rose from 65 to 81 \u00b0C at the 1.003-second runtime sample. The 75 \u00b0C guard stopped the job. No proof rate.",
+      "reaped": true
+    }
+  ]
+}

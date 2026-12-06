@@ -1,5 +1,7 @@
 # Performance and hashrate
 
+The [hardware benchmark ledger](hardware/README.md) records individual hardware runs, timing windows, power observations and interrupted attempts.
+
 ## RTX 3080 native FP8, one 30-minute offline window
 
 The GPU searched 7,000 distinct attempts; the CPU proved 32 emitted winners, and the independent peer verified all 32. Full-wall rates including the 24.56-second drain were 3.837 attempts/s and 0.01754 certificates/s. Active-search throughput was 264.81 attempts/s. Pool submissions were zero. The [linked-witness report and raw numeric summaries](run-logs/2026-12-06-native-linked-fp8.md) document the target, timing, power and limits. Historical private-pool measurements below use different work and denominators.

@@ -1,0 +1,21 @@
+# Hardware benchmark ledger
+
+Rates carry their own units and timing windows. Blank power and share fields mean the instrument did not provide that measurement. Source digests, settings, work counts and timing denominators are in [measurements.json](measurements.json).
+
+| Hardware | Workload | Outcome | Wall (s) | Measured rate | Mean board W | Peak observed °C |
+|---|---|---|---:|---|---:|---:|
+| RTX 3070 8 GiB | offline arithmetic | pass | 3.99 | Full reload 51,565.144 fixture eval/s · Persistent compact 64,777.595 fixture eval/s | — | 38.00 |
+| RTX 3060 12 GiB | offline arithmetic | pass | 4.99 | Full reload 5,234.468 fixture eval/s · Persistent compact 10,623.911 fixture eval/s | — | 35.00 |
+| RTX 3080 10 GiB + Core i9-9900K | offline FP8, fresh producer | pass | 1,824.56 | Search-phase 264.812 attempts/s · Full-wall 3.837 attempts/s · Verified 1.052 cert/min | 12.48 | 39.00 |
+| RTX 3080 10 GiB | mainnet PRL, incomplete warm-up | partial | 142.05 | Median miner display 121.665 TH/s | 274.59 | 74.00 |
+| Core i7-7700K | off-host CPU proof | stopped | — | — | — | 81.00 |
+
+## Interpretation
+
+* Arithmetic fixture rates use timed blocks. Each card ran two orders of six batch sizes and six policies. Temperature is the highest captured value; the short arithmetic runs sampled too sparsely for sustained power or efficiency.
+* For native FP8, full-wall time includes search, proving, independent verification and drain. The verifier also had to reject a corrupted proof. The external current-PRL miner reports its own algorithm and units.
+* A stopped job remains in the record even when it produced zero completed work. Rate fields stay empty if the timing window never completed.
+
+## Repeat runs
+
+There is one qualified run per exact hardware, backend and settings combination. Cross-model pooling would conceal the different devices or workloads.
