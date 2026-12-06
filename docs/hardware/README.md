@@ -11,6 +11,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | Core i7-7700K | off-host CPU proof | stopped | — | — | — | 81.00 |
 | Intel N100 | off-host verification of retained certificate | stopped | — | — | — | 70.00 |
 | RTX 3080 10 GiB + Core i9-9900K | offline FP8, resident producer | pass | 1,827.48 | Search-phase 260.070 attempts/s · Full-wall 4.378 attempts/s · Verified 1.215 cert/min | 12.86 | 39.00 |
+| RTX 3080 10 GiB | Current PRL mainnet, 220 W | pass | 1,800.00 | Miner time-weighted 108.997 TH/s | 209.66 | 69.00 |
 
 ## Interpretation
 
