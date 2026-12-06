@@ -137,6 +137,14 @@ This closes the initial deployment phase. The installed production runtime is no
 
 See [initial production deployment milestone](production-deployment-milestone.md).
 
+## Pearl W3 accelerator implementation
+
+The integrated Goldilocks/Poseidon12 W3 state ring closed a 150 MHz out-of-context route on the production VU33P target. Its setup slack was +0.835 ns and hold slack was +0.011 ns. The fixture used 44,259 LUTs, 27,009 registers, 48 DSPs and zero BRAM. [Routed milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7457660398)
+
+The grant-split successor separates the two operand-select controls at the existing grant edge. The focused RTL replay matched 1,938 multiplier packets and four independently checked full states over 3,137 clock edges. In matched synthesis, the successor used 42,116 LUTs, 27,135 registers and 48 DSPs, saving 2,396 LUTs (5.38%) and adding 209 registers. Setup WNS was +3.428 ns with zero failing endpoints. Pre-route hold remained open at −0.160 ns. [Synthesis milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7458162939)
+
+The original ring remains the routed reference. Physical ES1 qualification requires supported tooling and entitlement, native image acceptance and verified restoration. FK33 contribution to end-to-end Sidecar proving and mining throughput remains unmeasured.
+
 ## Remaining gates
 
 The production-deployment phase is complete. Remaining work is now split between long-running validation and the project’s actual acceleration objective:

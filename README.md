@@ -87,7 +87,7 @@ The Linux source beta is published. **These six open milestones track beta feedb
 | [Public pools — #10](https://github.com/Zombiekilla25/project-sidecar/issues/10) | Private Testnet2 acceptance does not establish independent public-pool compatibility | Separate integration |
 | [Distributed proving — #13](https://github.com/Zombiekilla25/project-sidecar/issues/13) | Protocol tests, single-host proof baselines and a remote pilot exist; matched multi-host throughput remains unqualified | Follow-on feature |
 | [Native Windows — #11](https://github.com/Zombiekilla25/project-sidecar/issues/11) | Native runtime, installer and physical GPU qualification remain open | Follow-on platform |
-| [FPGA accelerators — #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) | Offline arithmetic, RTL and routed component milestones exist; physical acceleration and complete mining benefit remain unqualified | Separate research |
+| [FPGA accelerators — #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) | [Pearl W3 timing fixture](docs/qualification-progress.md#pearl-w3-accelerator-implementation) routed at 150 MHz on the production target. Grant-split synthesis reduced LUTs by 5.38%. Physical FPGA acceleration remains unqualified. | Separate research |
 
 ## Development record
 
