@@ -922,6 +922,49 @@
       "native_search_s": 0.181631568,
       "evidence": "164997113ca7cdc5c1b3b154caf87da0e0b2ea8aa3630179e2b9058f8ad99dc7",
       "note": "Historical one-share point estimate. The denominator begins at the carrier request and includes the peer response. Power spans the separate short guard observation, including startup and idle samples. This run cannot establish sustained model hashrate."
+    },
+    {
+      "id": "octo-prl-a0bff17294206c0d",
+      "utc": "2026-12-06T20:29:15.360+00:00",
+      "hardware": "RTX 3060 8 GiB",
+      "scope": "Current PRL mainnet, 30-minute scored interval",
+      "backend": "SRBMiner-MULTI 3.9.3",
+      "source": "a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314",
+      "status": "pass",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 170 W existing cap, 300 s warm-up",
+      "wall_seconds": 2157.707,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 54.43671127553912,
+          "unit": "TH/s"
+        }
+      ],
+      "average_board_w": 145.8420931990943,
+      "peak_observed_temperature_c": 61.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 9,
+        "rejected": null,
+        "stale": null
+      },
+      "distinct_accepted_ack_counts_observed_in_window": 9,
+      "sampled_rate_seconds": 1780.614206790924,
+      "sampled_board_seconds": 1798.553256034851,
+      "pool_observations": {
+        "start": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        },
+        "end": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        }
+      },
+      "evidence": "ba6df45c8c3387ed838538a2988b5530965b4b7647c015d5ce1e70861771e2d3",
+      "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. The complete scored interval was reached."
     }
   ]
 }
