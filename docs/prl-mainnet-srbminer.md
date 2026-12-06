@@ -35,9 +35,9 @@ Config is under `${XDG_CONFIG_HOME:-$HOME/.config}/sidecar/prl-mainnet.json` and
 
 ## Qualification status
 
-Seventeen focused offline tests cover configuration, version pinning, device mapping, contention, cleanup, a simulated reconnect, unexpected child exit, and console formats. The CLI read-only check can verify the real executable and GPU identity without connecting to a pool. Sustained mainnet work, the exact live telemetry format and pool-side rate reconciliation remain qualification items.
+Seventeen focused offline tests cover configuration, executable pinning, GPU mapping, contention, cleanup, reconnect and exit, console formats, and individual guard failures. The read-only CLI check verified the official executable and physical GPU without connecting to a pool. Sustained mainnet throughput and pool-side reconciliation remain open.
 
-Actual redacted output from the read-only interface check on Ubuntu 24.04 with an RTX 3080 and the official executable. The example configuration used a reserved hostname and made no pool connection.
+Actual redacted output from the Ubuntu 24.04 read-only interface check with an RTX 3080 and the official executable. The configuration used a reserved example hostname. [Original interface capture in issue #49](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7457558595)
 
 ```text
 PRL mainnet | verified SRBMiner-MULTI 3.9.3 executable and configured physical GPU
@@ -52,6 +52,15 @@ The live console canary identified the selected GPU's `#index` line and the curr
 
 ### Partial live qualification
 
-The live 142.046-second RTX 3080 attempt used the `e7d35e1` overlay, adapter SHA-256 `7d1bf62bfdaec6dc912251e8021da96344c6c5a21ed79cc5fae447122a4ffcfd`, and a separately issued one-use allocation. It verified an owned CUDA context and three backend share acknowledgments. Warm-up ended early when the combined GPU guard refused. Its last retained reading was 74°C, and the exact failed predicate was unavailable. The terminal state and postflight show the owned workload released. No sustained qualification score is available. [Live measurement report](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458357744)
+| Evidence | Exact source and result |
+| --- | --- |
+| Initial live attempt | The `1112791` overlay launched the pinned SRBMiner backend on one RTX 3080. The initial parser recognized no progress and stopped at its observation deadline. [Terminal report](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458173485) |
+| Console diagnostic | The `cf7811c` diagnostic captured the selected `#0` line, the current `Hashrate` row, and one explicit backend share acknowledgment. That evidence isolated the parser mismatch. [Console finding](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458280904) |
+| Live parser fix | The `e7d35e1` overlay used adapter SHA-256 `7d1bf62bfdaec6dc912251e8021da96344c6c5a21ed79cc5fae447122a4ffcfd` under a fresh one-use allocation. The adapter ended after **142.046 s** at the combined GPU guard. The last retained valid sample was **74°C**. The failing readback was unavailable. The owned process exited and the GPU compute roster cleared. [Live measurement report](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458357744) |
+| Later source | `07fb793` labels rolling rates separately and leaves unlabeled counter columns uncredited. `4da2e43` records the individual guard predicate and available trigger readings. These changes passed offline tests and have no hardware evidence under the live receipt. [Draft PR #50](https://github.com/Zombiekilla25/project-sidecar/pull/50) |
 
-The later source records individual GPU stop predicates and captures the failing readings where available. It has offline coverage and was not part of the live attempt. The official 3.9.3 `--gpu-intensity` option is documented generically. There is no documented PearlHash RTX 3080 duty or watt guarantee in the versioned parameters. The hardware power-limit and tuning options modify GPU settings and require a separately authorized control and restoration path. [Versioned backend parameters](https://github.com/doktor83/SRBMiner-Multi/blob/3.9.3/Parameters)
+The live fix recorded 12 backend warm-up rate samples with a median of **121.665 TH/s** and a range of **120.89–123.23 TH/s**. The bounded raw console independently preserves two of those aggregate rows and all three selected-GPU accepted-share acknowledgments. These acknowledgments are backend observations. The Kryptex start and end queries both returned HTTP 200 with no matching worker or timestamped chart points. Rejected and stale counts, pool-side hashrate, and sustained throughput and efficiency remain unmeasured. [Qualification disposition](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458388976)
+
+The live evidence manifest SHA-256 is `48187bdb8f457ff4dcd75d398eaf03a163738ba6cf2a5b09a466c530787711c8`. The raw logs and receipt are in the private campaign handoff.
+
+No follow-up run is scheduled at the same load. The 3.9.3 documentation lists a generic `--gpu-intensity` option. Applicability as a process-only load bound for this PearlHash/NVIDIA combination remains unverified. A later run requires a verified process-only lower-load mode or an owner-controlled per-board cap with exact ownership, readback, and restoration. [Versioned backend parameters](https://github.com/doktor83/SRBMiner-Multi/blob/3.9.3/Parameters)
