@@ -10,7 +10,7 @@ The ledger records measured runs, not a claim of support for every inventoried c
 
 | Hardware or platform | Current coverage | Outstanding measurement |
 | --- | --- | --- |
-| RTX 5060 / native Windows | Toolchain inventory; staged installer source; five scripts parsed, 10 portable inventory tests and four portable source/state/oracle tests passed. [Windows reports](https://github.com/Zombiekilla25/project-sidecar/issues/11#issuecomment-7459422606), [follow-up](https://github.com/Zombiekilla25/project-sidecar/issues/11#issuecomment-7459465990). | Native compile and installer execution blocked in the tested session by admission/execution-policy requirements; verified x64 Python still needed for proof ABI. No GPU runtime result. |
+| RTX 5060 / native Windows | Toolchain inventory and staged installer; five scripts parsed. Fixed compile-only dispatcher passes 23 offline tests ([source milestone](https://github.com/Zombiekilla25/project-sidecar/issues/11#issuecomment-7459792280), commit `becf93a7a0b92c0e402687ed424db8df7a7bae76`). | Native compilation awaits live CPU-package telemetry, approved interpreter and fresh admission; installer lifecycle remains unqualified; x64 Python needed for proof ABI. No GPU runtime result. |
 | Other available NVIDIA and AMD devices | No new scored run in this ledger yet. | Device-specific correctness, sustained work, power, and compatibility. |
 | FK33 | Matched production-target 150 MHz route passed; physical mining and Sidecar acceleration not qualified by the route. [Route result](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7459466034). | Current authenticated per-board or aggregate workload measurements; native ES1 compatibility and restoration for new images. |
 
@@ -84,9 +84,26 @@ The staged measurement was attempted on one RTX 3080 under Ubuntu 24.04 with SRB
 
 Kryptex boundary queries returned HTTP 200 but no matching worker or timestamped points. Pool rate, reconciled accepts/rejects/stales, sustained hashrate and efficiency remain unavailable. Cleanup released the owned process and GPU. No clocks or power limits changed. See [live observation](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458357744).
 
-The subsequent guard-diagnostics revision (reported commit `4da2e43`) records individual predicates and the failing sample when available; **17/17 focused offline tests passed**. That revision has not been physically qualified. The next step is a verified lower-load configuration or a temporary board cap with readback and exact restoration; the existing safety guard remains in force. [Qualification disposition](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458388976).
+The subsequent guard-diagnostics revision (reported commit `4da2e43`) recorded individual predicates and the failing sample when available; **17/17 focused offline tests passed**. At that stage a lower-load configuration with readback and restoration was still required. The following completed 220 W run supplies the subsequent physical measurement; the 75 °C guard remains in force. [Qualification disposition](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458388976).
 
 These are partial external-backend live observations, not a sustained mean, pool-observed rate, reconciled share count, efficiency score or native FP8 measurement. They do not support a like-for-like replacement of the historical private Testnet2 scaling graphic.
+
+### Completed 220 W baseline — December 6, 2026
+
+The later scored interval completed on one RTX 3080 10 GiB / Ubuntu 24.04 using SRBMiner-MULTI 3.9.3 (2% backend fee) and the 220 W cap. The earlier warm-up stop above remains historical. The [merged hardware ledger record](hardware/measurements.json) identifies the source as `9aaf7241e44bddf07954d4dc43cfa76be9a6d5dc165e81fcf210a6cb9b7e0fe5`; see [PR #59](https://github.com/Zombiekilla25/project-sidecar/pull/59) and [issue #49](https://github.com/Zombiekilla25/project-sidecar/issues/49).
+
+| Measurement | Result |
+| --- | ---: |
+| Warm-up / scored / entire adapter run | 300 / 1,800 / 2,160.632 s |
+| Miner-reported time-weighted rate | 108.997 TH/s |
+| Rate coverage | 1,790.186 s (99.45%, 153 reports) |
+| Scored backend accept/reject/stale acknowledgments | 17 / 0 / 0 |
+| Full-run backend accepts | 19 |
+| Mean GPU-board power | 209.663 W (1,799.243 s coverage) |
+| Peak GPU temperature | 69 °C |
+| Approximate miner-reported rate per board watt | 0.520 TH/s/W |
+
+Reconnects occurred. No matching pool worker/chart was returned by the boundary queries; independently pool-confirmed counts and rate remain unavailable. Whole-system power was not measured. The scoped jobs exited successfully and the original 340 W cap was restored. No higher-power arm completed in this receipt. This is a current-mainnet external-backend baseline, not a native FP8 hashrate, a matched power-sweep comparison, or evidence of FPGA/distributed speedup. The published beta remains unchanged.
 
 ## Reporting Pearl FP8 hashrate
 
