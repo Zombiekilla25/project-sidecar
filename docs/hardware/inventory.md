@@ -4,7 +4,7 @@ The Linux, Windows and FPGA inventories below count physical devices separately 
 
 | Platform | Observed devices | Measurement or remaining condition |
 |---|---|---|
-| Ubuntu 24.04, Core i9-9900K | Two RTX 3080 10 GiB | The compute card has a 30-minute FP8 baseline and a partial current-PRL warm-up. The other card drives the desktop. |
+| Ubuntu 24.04, Core i9-9900K | Two RTX 3080 10 GiB | The compute card has scored 30-minute intervals for private Testnet2 FP8 and for current-mainnet PearlHash at 220 W. The other card drives the desktop. |
 | Ubuntu 22.04, Pentium G4400 | Two RTX 3070 8 GiB | One card completed the 72-block arithmetic fixture. Its result applies to that card. |
 | Same seven-card rig | One RTX 3060 12 GiB and one RTX 3060 8 GiB | The 12 GiB card completed all 72 blocks. The 8 GiB card requires a separate device-bound run. |
 | Same seven-card rig | Two RTX 3060 Ti 8 GiB | One card has an outstanding historical PCIe/Xid fault. The other has a reviewed fixture and a verified exclusive lock; its 200 W electrical and loaded-cooling envelope remains open. |

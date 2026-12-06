@@ -412,6 +412,48 @@
       "board_coverage_s": 1799.242819070816,
       "pool_rate": null,
       "note": "Five-minute warmup, then 30 minutes scored. Each current backend rate was held until the next retained report. Rates covered 99.45% of the window. Median 109.01 TH/s. About 0.520 TH/s per mean board watt. Reconnects occurred. Pool boundary queries returned no matching worker or chart points. Both units exited successfully and the original 340 W cap was restored."
+    },
+    {
+      "id": "rtx3080-private-testnet2-policy-audit-20261206",
+      "hardware": "RTX 3080 10 GiB",
+      "scope": "Pearl V4 FP8, private Testnet2",
+      "backend": "Sidecar native ABI v2 packed-warp audit, stock proof and independent remote verification",
+      "source": "44f8b7dd35435a644f2a139168a26be42a534e0a6783149072d5f76ae0c2ffde",
+      "status": "pass",
+      "settings": "Ubuntu 24.04, Core i9-9900K, one GPU at 340 W cap, four Rayon threads, four CPU equivalents, 14 GiB RAM and zero cgroup swap. 5 min warmup followed by 30 min of scored dispatch and final drain.",
+      "utc": "2026-12-06T16:47:01.963368+00:00",
+      "wall_seconds": 1815.487624240981,
+      "metrics": [
+        {
+          "metric": "Full-wall eligible-ticket work",
+          "value": 21081.401761689885,
+          "unit": "FP8 H/s"
+        },
+        {
+          "metric": "Private-pool difficulty-equivalent estimate",
+          "value": 21370.208467411438,
+          "unit": "FP8 work units/s"
+        }
+      ],
+      "counts": {
+        "completed_attempts": 146,
+        "eligible_tickets": 146,
+        "policy_rejected": 0,
+        "matched_private_pool_accepts": 37,
+        "submission_rejects": 2,
+        "submission_unknown": 0,
+        "local_stale_proofs": 11
+      },
+      "average_board_w": 13.879186998354399,
+      "system_power_w": null,
+      "peak_observed_temperature_c": 40.0,
+      "evidence": "8684c50aeb6245b33407a8038330204bed3e1c8b82fa44a3dbd5b3a4fddc0586",
+      "note": "Each policy-admissible V4 lottery tile receives 262,144 work units. The pool estimate sums target-specific expected work over freshly committed, independently matched wire digests. Live private-pool confirmations, no public relay.",
+      "active_search_hps": 2232468.392068924,
+      "active_search_wall_seconds": 17.143814504146576,
+      "score_dispatch_s": 1800,
+      "drain_s": 15.48762424098095,
+      "board_power_coverage_s": 1815.487624240981
     }
   ]
 }
