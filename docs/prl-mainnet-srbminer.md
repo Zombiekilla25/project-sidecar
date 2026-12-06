@@ -47,3 +47,5 @@ No owned mainnet session is running.
 ```
 
 For a short diagnostic, `start --diagnostic-console` keeps bounded, redacted representative console lines in the private session directory. The file separates startup and autotune, connection events, work notices, rate and share reports, and faults. Those labels describe console observations. Autotune rates do not count as work. Compare actual work and share evidence with pool observations before reporting an end-to-end result.
+
+The live console canary identified the selected GPU's `#index` line and the current `Hashrate` summary. The CLI displays rolling 1-minute, 15-minute, 1-hour, and 6-hour values separately. The canary did not preserve the actual heading for the trailing counts, so those cells are omitted. Explicit backend share acknowledgments and pool-side statistics remain separate.
