@@ -22,11 +22,12 @@ diff --git a/tools/prl_mainnet.py b/tools/prl_mainnet.py
 new file mode 100644
 --- /dev/null
 +++ b/tools/prl_mainnet.py
-@@ -0,0 +1,457 @@
+@@ -0,0 +1,538 @@
 +"""Single-GPU PearlHash adapter. SRBMiner is installed separately by the customer."""
 +from __future__ import annotations
 +
 +import argparse
++from collections import Counter
 +import contextlib
 +import ctypes
 +import errno
@@ -217,11 +218,81 @@ new file mode 100644
 +    raise ValueError('SRBMiner device enumeration exceeded its bounds')
 +
 +
++CONSOLE_FAMILIES = (
++    ('backend_fee', re.compile(r'\bdev[ -]?fee\b', re.I)),
++    ('startup_autotune', re.compile(r'auto[ -]?tun|bench(?:mark|ing)|initializ|warm[ -]?up|ramp[ -]?up', re.I)),
++    ('disconnect', DISCONNECTED),
++    ('fault', re.compile(r'hardware error|thermal shutdown|GPU hung|CUDA error', re.I)),
++    ('pool_job', re.compile(r'\bnew job\b', re.I)),
++    ('share_report', re.compile(r'\b(?:accepted|rejected|stale)\b', re.I)),
++    ('rate_report', RATE),
++    ('connection', re.compile(r'connect|authoriz|subscrib|pool', re.I)),
++)
++CONSOLE_PRIVACY = re.compile(
++    r'(?i)\b(?:prl1[a-z0-9]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|[a-f0-9]{32,})\b'
++)
++MAX_CONSOLE_LINE = 8192
++MAX_LINES_PER_FAMILY = 12
++
++
++def console_family(line):
++    return next((name for name, pattern in CONSOLE_FAMILIES if pattern.search(line)), 'other')
++
++
++class ConsoleLines:
++    """Frame CR/LF output, discarding overlong lines in full."""
++
++    def __init__(self):
++        self.partial = b''
++        self.dropping = False
++
++    def feed(self, part):
++        chunks = part.replace(b'\r', b'\n').split(b'\n')
++        for piece in chunks[:-1]:
++            if not self.dropping and len(self.partial) + len(piece) <= MAX_CONSOLE_LINE:
++                line = (self.partial + piece).decode(errors='replace')
++                if line:
++                    yield line
++            self.partial = b''
++            self.dropping = False
++        if not self.dropping:
++            if len(self.partial) + len(chunks[-1]) > MAX_CONSOLE_LINE:
++                self.partial = b''
++                self.dropping = True
++            else:
++                self.partial += chunks[-1]
++
++
++class ConsoleCapture:
++    def __init__(self, stream, config):
++        self.stream = stream
++        self.counts = Counter()
++        self.retained = Counter()
++        values = {config['payout'], config['worker'], config['pool'], config['pool'].rsplit(':', 1)[0],
++                  config.get('password', 'x'), config['gpu']['uuid'], config['gpu']['pci']}
++        options = [re.escape(x) if len(x) > 1 else r'(?<!\w)'+re.escape(x)+r'(?!\w)'
++                   for x in sorted(filter(None, values), key=len, reverse=True)]
++        self.literal = re.compile('|'.join(options), re.I)
++
++    def observe(self, line, elapsed, owned, metrics):
++        line = ANSI.sub('', line)
++        line = ''.join(ch for ch in line if ch.isprintable())
++        family = console_family(line)
++        self.counts[family] += 1
++        if self.retained[family] >= MAX_LINES_PER_FAMILY:
++            return
++        cleaned = CONSOLE_PRIVACY.sub('[redacted]', self.literal.sub('[redacted]', line))
++        record = dict(elapsed_s=round(elapsed, 3), family=family, owned_context=owned,
++                      decoded_metric_names=sorted(metrics), line=cleaned[:512])
++        print(json.dumps(record), file=self.stream, flush=True)
++        self.retained[family] += 1
++
++
 +def decode_line(line, index):
 +    """Return only recognized backend observations. Never expose wallet-bearing console lines."""
 +    line = ANSI.sub('',line).strip()
 +    events = {}
-+    if 'devfee' in line.lower() or 'dev fee' in line.lower():
++    if console_family(line) in ('startup_autotune', 'backend_fee'):
 +        return events
 +    gpu = re.search(r'\bGPU\s*#?\s*(\d+)\b',line,re.I)
 +    if gpu and gpu[1] != str(index):
@@ -310,7 +381,7 @@ new file mode 100644
 +    raise ValueError('owned session has not confirmed cleanup; inspect status')
 +
 +
-+def run(c, root, seconds, expected_limit=None):
++def run(c, root, seconds, expected_limit=None, diagnostic_console=False):
 +    supported_host()
 +    d = verify_selected(c['gpu'],discover_devices())
 +    executable(c['miner'])
@@ -345,12 +416,20 @@ new file mode 100644
 +            if cancelling or marker.exists():
 +                s['state']='stopped'
 +                return 0
-+            with terminal_child(arguments(c,idx),env,work,fds) as (child, fd), (work/'observations.jsonl').open('x') as log:
++            with contextlib.ExitStack() as diagnostics, terminal_child(arguments(c,idx),env,work,fds) as (child, fd), (work/'observations.jsonl').open('x') as log:
++                capture = None
++                if diagnostic_console:
++                    path = work/'backend-console.redacted.jsonl'
++                    capture_fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
++                    stream = diagnostics.enter_context(os.fdopen(capture_fd, 'w'))
++                    capture = ConsoleCapture(stream, c)
++                    s['console_capture_counts'] = capture.counts
++                    s['console_retained_counts'] = capture.retained
 +                boot_time = time.monotonic()
 +                s.update(state='running',pid=child.pid,srb_gpu_id=idx,connection='awaiting backend work')
 +                save(status,s)
 +                print(f'{BACKEND} | PRL mainnet | GPU{idx} | {c["pool"]} | Ctrl-C to stop',flush=True)
-+                partial = b''
++                lines = ConsoleLines()
 +                next_sample = 0
 +                last_progress = time.monotonic()
 +                disconnected = False
@@ -374,10 +453,11 @@ new file mode 100644
 +                    if part == b'' or (part is None and child.poll() is not None):
 +                        raise ValueError(f'backend exited unexpectedly (exit {child.poll()}); check endpoint, wallet and device')
 +                    if part:
-+                        lines = (partial+part).replace(b'\r',b'\n').split(b'\n')
-+                        partial = lines.pop()[-8192:]
-+                        for line in lines:
-+                            text = ANSI.sub('',line.decode(errors='replace'))
++                        for line in lines.feed(part):
++                            text = ANSI.sub('',line)
++                            events = decode_line(text,idx) if s['board']['owned_context'] else {}
++                            if capture is not None:
++                                capture.observe(text, now-start, s['board']['owned_context'], events)
 +                            if DISCONNECTED.search(text):
 +                                if not disconnected:
 +                                    last_progress = now
@@ -385,12 +465,12 @@ new file mode 100644
 +                                s['connection']='disconnected; retrying'
 +                            if re.search(r'\b(?:hardware error|thermal shutdown|GPU hung|CUDA error)\b', text, re.I):
 +                                raise ValueError('backend reported a hardware or thermal fault')
-+                            events = decode_line(text,idx) if s['board']['owned_context'] else {}
 +                            observed_work = any(events.get(key, {}).get('value', 0) > 0
 +                                                for key in ('gpu_rate','total_rate'))
-+                            if re.search(r'\bnew job\b',text,re.I) or (observed_work and not disconnected):
++                            pool_job = console_family(text) == 'pool_job'
++                            if pool_job or (observed_work and not disconnected):
 +                                last_progress = now
-+                            if re.search(r'\bnew job\b',text,re.I):
++                            if pool_job:
 +                                disconnected = False
 +                                s['connection']='backend received work'
 +                            for key,value in events.items():
@@ -425,6 +505,7 @@ new file mode 100644
 +    start=sub.add_parser('start',help='mine in foreground on the configured GPU')
 +    start.add_argument('--confirm-pool-connection',action='store_true',required=True)
 +    start.add_argument('--seconds', type=int, default=3600, help='bounded duration, default 3600 seconds')
++    start.add_argument('--diagnostic-console', action='store_true', help='retain bounded redacted console samples privately')
 +    start.add_argument('--expected-limit-w', type=float, help='required configured and enforced board cap for an admitted run')
 +    sub.add_parser('status',help='show backend metrics, pool observations and board telemetry')
 +    sub.add_parser('stop',help='request cleanup of this user’s owned mainnet session')
@@ -476,7 +557,7 @@ new file mode 100644
 +            raise ValueError('--seconds must be between 1 and 86400')
 +        if a.expected_limit_w is not None and (not math.isfinite(a.expected_limit_w) or a.expected_limit_w <= 0):
 +            raise ValueError('expected board cap must be finite and positive')
-+        return run(c,root,a.seconds,a.expected_limit_w)
++        return run(c,root,a.seconds,a.expected_limit_w,a.diagnostic_console)
 +    except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError, EOFError) as e:
 +        print(f'PRL mainnet: {e}',file=sys.stderr)
 +        return 2
@@ -484,9 +565,10 @@ diff --git a/tests/test_prl_mainnet.py b/tests/test_prl_mainnet.py
 new file mode 100644
 --- /dev/null
 +++ b/tests/test_prl_mainnet.py
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,191 @@
 +import contextlib
 +import io
++import json
 +import os
 +from pathlib import Path
 +import subprocess
@@ -541,6 +623,42 @@ new file mode 100644
 +        for line in ['GPU2 10 MH/s accepted: 8', 'dev fee Total: 20 MH/s',
 +                     'pool difficulty: 3000', 'Total average 40 MH/s']:
 +            self.assertEqual(prl.decode_line(line,'3'), {})
++
++    def test_console_capture_redacts_before_truncation(self):
++        config = self.config() | {'password': 'fooSecret'}
++        stream = io.StringIO()
++        capture = prl.ConsoleCapture(stream, config)
++        capture.observe('\x1b[31mConnected WORKER=rig-one Customer.Address fooSecret '
++                        'pool.example:3333 GPU=' + GPU + ' foo@example.com\x1b[0m',
++                        .125, True, {})
++        row = json.loads(stream.getvalue())
++        self.assertEqual(row['family'], 'connection')
++        for value in ('rig-one', 'Customer.Address', 'fooSecret', 'pool.example', GPU, 'foo@example.com'):
++            self.assertNotIn(value.casefold(), row['line'].casefold())
++        self.assertNotIn('\x1b', row['line'])
++
++    def test_framing_reassembles_literals_and_discards_overlong_lines(self):
++        lines = prl.ConsoleLines()
++        self.assertEqual(list(lines.feed(b'Pool account Customer.')), [])
++        self.assertEqual(list(lines.feed(b'Address\r\nGPU3 10 MH/s\n')),
++                         ['Pool account Customer.Address', 'GPU3 10 MH/s'])
++        self.assertEqual(list(lines.feed(b'x' * (prl.MAX_CONSOLE_LINE + 1))), [])
++        self.assertEqual(list(lines.feed(b'secret-tail\nnew job\n')), ['new job'])
++
++    def test_autotune_rate_is_not_work_and_capture_budget_is_per_family(self):
++        stream = io.StringIO()
++        capture = prl.ConsoleCapture(stream, self.config())
++        for _ in range(100):
++            line = 'Autotune GPU3 142 MH/s'
++            self.assertFalse(prl.decode_line(line,'3'))
++            capture.observe(line, 1, True, {})
++        capture.observe('new job received', 2, True, {})
++        event = prl.decode_line('Total: 11 MH/s','3')
++        capture.observe('Total: 11 MH/s', 3, True, event)
++        self.assertEqual(len(stream.getvalue().splitlines()), prl.MAX_LINES_PER_FAMILY + 2)
++        self.assertEqual(capture.counts['startup_autotune'],100)
++        self.assertEqual(prl.console_family('new job received'),'pool_job')
++        self.assertEqual(event['total_rate']['value'],11)
 +
 +    def test_missing_or_wrong_executable(self):
 +        for name in ('missing', 'wrong'):
@@ -602,12 +720,16 @@ new file mode 100644
 +                    prl,'board_check',return_value=board), patch.object(
 +                    prl,'compute_owners',return_value=[]), contextlib.redirect_stdout(io.StringIO()):
 +                    if code == program:
-+                        self.assertEqual(prl.run(self.config(),root,1),0)
++                        self.assertEqual(prl.run(self.config(),root,1,diagnostic_console=True),0)
 +                        state=prl.snapshot(root)
 +                        self.assertEqual(state['state'],'stopped')
 +                        self.assertEqual(state['backend_metrics']['accepted']['value'],8)
 +                        self.assertEqual(state['connection'],'backend received work')
 +                        self.assertIn('roster empty',state['cleanup'])
++                        output=root/state['session']/'backend-console.redacted.jsonl'
++                        families=[json.loads(line)['family'] for line in output.read_text().splitlines()]
++                        self.assertEqual(families,['disconnect','pool_job','rate_report'])
++                        self.assertEqual(output.stat().st_mode & 0o777,0o600)
 +                    else:
 +                        with self.assertRaisesRegex(ValueError,'backend exited unexpectedly'):
 +                            prl.run(self.config(),root,1)
