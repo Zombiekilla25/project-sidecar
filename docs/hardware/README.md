@@ -22,13 +22,23 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3070 8 GiB | Current PRL mainnet, incomplete 30-minute interval | partial | 689.01 | Post-warmup miner display, time-weighted 66.800 TH/s | 79.86 | 52.00 |
 | RTX 3060 12 GiB + two RTX 3070 8 GiB | Private FP8 Testnet2, shared-prover three-card run | pass | 667.60 | Aggregate target-weighted independently accepted 16,491.893 work units/s | — | 39.00 |
 
+## Current PRL share and sampling coverage
+
+These are customer-work acknowledgments reported by SRBMiner. An em dash means that an exact count could not be established. The coverage columns give the observed time used for the rate and board-power averages after warm-up.
+
+| GPU | Backend | Rate coverage (s) | Board coverage (s) | Accepted | Rejected | Stale |
+|---|---|---:|---:|---:|---:|---:|
+| RTX 3080 10 GiB | SRBMiner-MULTI 3.9.3 | 1,790.19 | 1,799.24 | 17 | 0 | 0 |
+| RTX 3060 12 GiB | SRBMiner-MULTI 3.9.0 | 270.31 | 389.28 | 2 | — | — |
+| RTX 3070 8 GiB | SRBMiner-MULTI 3.9.0 | 270.06 | 388.62 | 6 observed, boundary delta unknown | — | — |
+
 ## Interpretation
 
 See the dated [hardware inventory](inventory.md) for device counts, operating systems and pending qualification conditions.
 
 * Arithmetic fixture rates use timed blocks. Each card ran two orders of six batch sizes and six policies. Temperature is the highest captured value; the short arithmetic runs sampled too sparsely for sustained power or efficiency.
 * For native FP8, full-wall time includes search, proving, independent verification and drain. The verifier also had to reject a corrupted proof. The external current-PRL miner reports its own algorithm and units.
-* A stopped job remains in the record even when it produced zero completed work. Rate fields stay empty if the timing window never completed.
+* A partial run may have valid rate samples before a guard stops it. Its row gives the measured interval. A full-window rate requires a complete scored window.
 
 ## Repeat runs
 
