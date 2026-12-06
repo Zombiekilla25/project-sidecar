@@ -143,7 +143,9 @@ The integrated Goldilocks/Poseidon12 W3 state ring closed a 150 MHz out-of-conte
 
 The grant-split successor separates the two operand-select controls at the existing grant edge. The focused RTL replay matched 1,938 multiplier packets and four independently checked full states over 3,137 clock edges. In matched synthesis, the successor used 42,116 LUTs, 27,135 registers and 48 DSPs, saving 2,396 LUTs (5.38%) and adding 209 registers. Setup WNS was +3.428 ns with zero failing endpoints. Pre-route hold remained open at −0.160 ns. [Synthesis milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7458162939)
 
-The original ring remains the routed reference. Physical ES1 qualification requires supported tooling and entitlement, native image acceptance and verified restoration. FK33 contribution to end-to-end Sidecar proving and mining throughput remains unmeasured.
+The grant-split checkpoint also closed at 150 MHz. It used 41,914 LUTs, 27,204 registers, 48 DSPs and zero BRAM. This saves 2,345 LUTs (5.30%) and adds 195 registers against the matched route. Setup slack was +0.679 ns, hold slack was +0.010 ns, and all 62,782 nets routed without errors or blocking DRCs. The critical select net had 64 sinks compared with 131 on the original critical grant net. The original ring retains 0.156 ns more setup margin. [Matched route milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7459466034)
+
+Physical ES1 qualification requires supported tooling and entitlement, native image acceptance and verified restoration. FK33 contribution to end-to-end Sidecar proving and mining throughput remains unmeasured.
 
 ## Remaining gates
 
