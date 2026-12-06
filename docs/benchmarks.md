@@ -1,6 +1,8 @@
 # Performance and hashrate
 
-**A short R4 offline quick measurement is available; a sustained mining baseline remains pending.** It is a fixture run with no pool submissions, not a mining-phase rate. The December 2 results below are retained measurements from earlier exact artifacts and must not be combined with or treated as measurements of the exact R4 archive.
+## RTX 3080 native FP8, one 30-minute offline window
+
+The GPU searched 7,000 distinct attempts; the CPU proved 32 emitted winners, and the independent peer verified all 32. Full-wall rates including the 24.56-second drain were 3.837 attempts/s and 0.01754 certificates/s. Active-search throughput was 264.81 attempts/s. Pool submissions were zero. The [linked-witness report and raw numeric summaries](run-logs/2026-12-06-native-linked-fp8.md) document the target, timing, power and limits. Historical private-pool measurements below use different work and denominators.
 
 ## R4 installed offline quick — December 6, 2026
 
