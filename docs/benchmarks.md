@@ -157,3 +157,7 @@ Track the measurement and optimization work in [issue #12](https://github.com/Zo
 ## Earlier component notes
 
 The previous benchmark page included historical FPGA runtime and offline PCIe implementation notes. Those records are preserved in [the prior version](https://github.com/Zombiekilla25/project-sidecar/blob/b44985dd8bd0a1c2390136ec9d735a8ddc4dfd94/docs/benchmarks.md). Current FPGA qualification is tracked separately in [issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4).
+
+### December 6 — additional RTX 3060 8 GiB current-PRL baseline
+
+One RTX 3060 8 GiB on Ubuntu 22.04.5, official SRBMiner-MULTI 3.9.3 (SHA-256 `a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314`), existing 170 W cap. Five-minute warmup and completed 1,800 s scored interval; first-to-last owned sample 2,157.707 s. Time-weighted miner display 54.4367 TH/s over 1,780.614 s (98.92% coverage); board mean 145.842 W over 1,798.553 s, 61 °C peak. Backend accepted count increased from 3 to 12 (nine scored accepts); rejected/stale deltas, independent pool worker rate/counts and whole-system power unavailable. Exit 0 and unchanged cap, with clean release. Evidence SHA-256 `ba6df45c8c3387ed838538a2988b5530965b4b7647c015d5ce1e70861771e2d3`. [Per-device ledger PR #76](https://github.com/Zombiekilla25/project-sidecar/pull/76) is under review; this is external mainnet mining, not native FP8 or exact-package qualification.
