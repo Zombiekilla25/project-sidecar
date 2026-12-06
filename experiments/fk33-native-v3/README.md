@@ -1,0 +1,7 @@
+# FK33 native PHK mailbox patch
+
+Apply `native-v3.patch` to the retained PHK canary base `be268e8c4b7adf2bd99c1097bbe058947ba34aa3`. Its SHA-256 is `34f4e8fac48f950207d40b34824984694145d74648850374201e5b4652ead9ea`. The qualified source revision is `0f47e4f03b625f602bf8598331e9ee0b9346195d`. The patch adds a dedicated FK33 top and a PHK v1 binding for the 144-byte current-mainnet V3 digest request. The retained base and private test fixtures remain separate from this source patch.
+
+A reproducible offline input archive was built twice and all 46 entries verified, including the 13 exact ES1 build inputs. The unpacked package passed 60 simulated USER-chain digest and target comparisons and two additional open Stage8 producer replies. Backpressure, cancellation, stale generations, duplicate work, CRC, version and length controls passed. The archived proof missed its original pool target. A deliberately easy offline job exercised stock proof verification, the V5.3 wire encoder and mock acknowledgment accounting.
+
+The XPM reset-busy guard was checked with a behavioral stub. Native ES1 implementation and hardware qualification require the AMD-confirmed exact part, authentic HBM ES catalog support and entitlement, a current exclusive card scope, and a verified compatible candidate and workload-matched restore. No FPGA programming, measured hardware throughput, or live pool submission was performed.
