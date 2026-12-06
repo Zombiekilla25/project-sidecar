@@ -71,6 +71,7 @@ def report(run, score):
                 unresolved_run=len(unresolved['run_unknown']), receipt_rows_without_ack=len(unresolved['uncredited_receipts']),
                 scored_restarts=summarize([r['restart_s'] for r in scored if r['restart_s'] is not None]),
                 scored_grace=summarize([e['wait_s'] for e in waits]), scored_grace_reuses=sum(e['reused'] for e in waits),
+                all_run_proof_timeouts=stats['counters'].get('proof_timeouts', 0),
                 all_run_retirements=len(retired), all_run_grace_reuses=sum(bool(r['grace'] and r['grace']['reused']) for r in retired),
                 scored_submitted_proof_s=summarize(proof_times), scored_submit_s=summarize(submit_times),
                 run_proof_including_restart_s=stats['seconds']['prove'],
