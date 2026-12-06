@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path, PureWindowsPath
 import stat
+import struct
 import subprocess
 import sys
 import time
@@ -39,6 +40,18 @@ def digest(path):
 
 def expect(path, expected):
     need(digest(path) == expected, f"identity differs: {path.name}")
+
+
+def check_cubin_header(stream):
+    """Validate the container identity without loading or executing CUDA code."""
+    header = stream.read(64)
+    need(len(header) == 64 and header[:7] == b"\x7fELF\x02\x01\x01",
+         "compiler output is not ELF64 little-endian")
+    machine, version = struct.unpack_from("<HI", header, 18)
+    header_bytes, = struct.unpack_from("<H", header, 52)
+    need(machine == 190 and version == 1 and header_bytes == 64,
+         "compiler output is not a CUDA ELF container")
+    need(bool(stream.read(1)), "compiler output contains only an ELF header")
 
 
 def verify_bundle(receipt):
@@ -100,7 +113,8 @@ def supervise(job, argv, cwd, env, safety, ready, deadline,
             need(clock() < deadline, "compiler work timeout")
             pause(min(0.25, max(0, deadline - clock())))
         need(clock() < deadline, "compiler completion outside work deadline")
-        need(job.exit_code() == 0, "compiler returned nonzero")
+        exit_code = job.exit_code()
+        need(exit_code == 0, f"compiler exit code {exit_code}")
         safety()
         need(clock() < deadline, "terminal safety read exceeded work deadline")
     finally:
@@ -200,8 +214,10 @@ def execute(receipt_path, receipt_sha):
             supervise(NativeJob(receipt["allocation_id"], receipt["limits"]), receipt["argv"],
                       source, env, safety, lambda: validate(raw, receipt_sha, time.time()), deadline)
             with plain(output).open("rb") as stream:
-                need(stream.read(4) == b"\x7fELF", "compiler emitted no ELF cubin")
-            terminal.update(status="PASS_COMPILE_ONLY", cubin_sha256=digest(output))
+                check_cubin_header(stream)
+                stream.seek(0)
+                cubin_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+            terminal.update(status="PASS_COMPILE_ONLY", cubin_sha256=cubin_sha256)
         except BaseException as exc:
             terminal.update(error_type=type(exc).__name__, reason=str(exc))
             raise

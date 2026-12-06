@@ -1,7 +1,9 @@
 """Portable behavioral controls for the separate native compile dispatcher."""
+import io
+import struct
 from unittest import TestCase
 
-from windows_native.launch_compile_only import supervise, warm
+from windows_native.launch_compile_only import check_cubin_header, supervise, warm
 
 
 class FakeJob:
@@ -87,3 +89,22 @@ class SupervisionTests(TestCase):
         rows = iter((first, dict(first, sequence=2)))
         result = warm(lambda: next(rows), Monitor(), pause=lambda _: None, clock=lambda: 0)
         self.assertEqual(result["sequence"], 2)
+
+
+class ArtifactTests(TestCase):
+    def test_only_cuda_elf64_container_accepted(self):
+        header = bytearray(64)
+        header[:7] = b"\x7fELF\x02\x01\x01"
+        struct.pack_into("<HI", header, 18, 190, 1)
+        struct.pack_into("<H", header, 52, 64)
+        check_cubin_header(io.BytesIO(header + b"payload"))
+        with self.assertRaisesRegex(ValueError, "only an ELF header"):
+            check_cubin_header(io.BytesIO(header))
+        struct.pack_into("<H", header, 18, 62)
+        with self.assertRaisesRegex(ValueError, "not a CUDA ELF container"):
+            check_cubin_header(io.BytesIO(header + b"payload"))
+
+    def test_magic_prefix_and_wrong_class_refused(self):
+        for payload in (b"\x7fELF", b"\x7fELF\x01\x01\x01" + bytes(66)):
+            with self.subTest(payload=payload[:7]), self.assertRaisesRegex(ValueError, "not ELF64"):
+                check_cubin_header(io.BytesIO(payload))
