@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from statistics import median
 
 from stages import rows, summarize
 
@@ -61,6 +62,15 @@ def report(run, score):
         raise ValueError('worker restart census mismatch')
     scored = [r for r in retired if r['scored']]
     waits = [r['grace'] for r in scored if r['grace'] is not None]
+    drain, = [e for e in meter if e['event']=='drain']
+    stamps = [e['monotonic'] for e in rows(run/'telemetry.jsonl')]
+    intervals = [b-a for a,b in zip(stamps,stamps[1:]) if b>start['score_start'] and a<drain['t']]
+    cadence = median(intervals)
+    if abs(max(intervals)-settled['max_gap_s'])>1e-6:
+        raise ValueError('telemetry interval and scorer disagree')
+    coverage=settled['coverage_s']/settled['wall_including_drain_s']
+    # Analysis convention for this comparison: allow up to three normal sample periods.
+    power_ok = coverage>=0.99 and settled['max_gap_s']<=3*cadence
     return dict(runtime_sha256=runtime, native_sha256=native, rayon_threads=threads,
                 grace_enabled=enabled, wall_s=settled['wall_including_drain_s'],
                 eligible_tickets=settled['scored_eligible_tickets'], eligible_work=settled['scored_work'],
@@ -75,7 +85,10 @@ def report(run, score):
                 all_run_retirements=len(retired), all_run_grace_reuses=sum(bool(r['grace'] and r['grace']['reused']) for r in retired),
                 scored_submitted_proof_s=summarize(proof_times), scored_submit_s=summarize(submit_times),
                 run_proof_including_restart_s=stats['seconds']['prove'],
-                board_mean_w=settled['board_mean_w'], peak_gpu_c=settled['scored_peak_gpu_c'],
+                board_mean_w=settled['board_mean_w'] if power_ok else None,
+                board_coverage_s=settled['coverage_s'], board_coverage_fraction=coverage,
+                board_median_period_s=cadence, board_max_gap_s=settled['max_gap_s'],
+                peak_gpu_c=settled['scored_peak_gpu_c'],
                 peak_cpu_c=settled['scored_peak_cpu_c'], scored_cpu_s=settled['scored_cpu_seconds'],
                 peak_sampled_cgroup_bytes=settled['scored_max_rss_cgroup_bytes'])
 
