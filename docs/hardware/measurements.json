@@ -552,7 +552,7 @@
     },
     {
       "id": "rtx3060-12g-private-first-share-r5",
-      "utc": null,
+      "utc": "2026-11-30T04:02:50.156183+00:00",
       "hardware": "RTX 3060 12 GiB",
       "scope": "Private FP8 Testnet2 first-share canary",
       "backend": "Jammy native SM86 resident search and remote Gateway proof",
