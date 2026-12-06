@@ -147,6 +147,16 @@ The grant-split checkpoint also closed at 150 MHz. It used 41,914 LUTs, 27,204 r
 
 Physical ES1 qualification requires supported tooling and entitlement, native image acceptance and verified restoration. FK33 contribution to end-to-end Sidecar proving and mining throughput remains unmeasured.
 
+## Current-mainnet Pearl V3 FK33 host/RTL canary — December 6, 2026
+
+The [offline canary](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7461059000) matched 66 exact RTL digest/target comparisons (43 hits, 23 misses), independently replayed 20 captured transcripts, passed six host tests and missing/corrupted vector, reset, cancellation, stale-result and backpressure controls. Simulation measured 16 clock edges to first response and 18 edges between unstalled input admissions; this is not a measured hardware clock or mining rate. The reproducible source/fixture archive SHA-256 is `9fc0567bca5726ea0dc48ba1c3cc276b6917001fbe12951535fe53a7854dcc97`; two archive builds matched and 24/24 extracted inputs verified. The historical V5.3 physical proof replayed successfully under an easy stock-verifier target but missed its actual adjusted pool bound. No share was submitted or accepted in this qualification. The new 144-byte request requires a native mailbox binding, open producer/submission integration, a revision-compatible ES1 image and workload-matched restore, and verified card custody before physical testing. No card was programmed or vendor fleet changed. The earlier 150 MHz proof-component route is separate.
+
+## Windows and AMD source qualification — December 6, 2026
+
+The [RTX 5060 native compile-only launcher](https://github.com/Zombiekilla25/project-sidecar/issues/11#issuecomment-7460915809) passed 25/25 portable tests at commit `785cf05622eb2eb0afa649fe4850c58168c5224b`, including CUDA ELF64 output and exact compiler failure status controls. The approved CPU-package reader was present but the live publisher/sample was absent; an accessible pinned x64 interpreter and advancing verified thermal feed remain prerequisites. No native compiler or GPU job started and no host policies changed.
+
+The AMD single-row-crossing range-addressing candidate matched 66,205/66,205 CPU-model cases (7,688 using the new branch) against the absolute-index reference. The bounded unit completed in 1.344 s, peak 6.3 MiB, zero swap and clean exit; no GPU device calls. Source SHA-256 `1ecf5613bf9c63b46c9d9daa161b24b851b22ec1efb91dda938c4a68e382140d`, evidence SHA-256 `f21e75b4e0ef241d8e021440f6685a4f57d6c182d7aeea425af6af6661a15bee`. Native target compiler and loaded slot/cable envelope are still required. No emitted ISA or mining performance was measured.
+
 ## Remaining gates
 
 The production-deployment phase is complete. Remaining work is now split between long-running validation and the project’s actual acceleration objective:
