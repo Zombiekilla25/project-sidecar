@@ -285,6 +285,29 @@
       "evidence": "78ae780d9d39c78f3ccb9af7d63af6c2461331a25900ad64670bd24f935c966e",
       "note": "Package temperature rose from 65 to 81 \u00b0C at the 1.003-second runtime sample. The 75 \u00b0C guard stopped the job. No proof rate.",
       "reaped": true
+    },
+    {
+      "id": "n100-peer-stop-20261206",
+      "hardware": "Intel N100",
+      "scope": "off-host verification of retained certificate",
+      "backend": "Source-pinned independent FP8 verifier",
+      "source": "6574a8550e058440b68f852da80d5ee69073851afde6e23c258ed6eff4a3a6dd",
+      "status": "stopped",
+      "settings": "Ubuntu 22.04, one logical CPU with affinity changes denied, 3 GiB memory, swap 0, 64 tasks",
+      "wall_seconds": null,
+      "guard_sample_seconds": 12.455442381091416,
+      "metrics": [],
+      "counts": {
+        "completed_verifications": 0,
+        "host_swapout_delta_pages": 1
+      },
+      "average_board_w": null,
+      "peak_observed_temperature_c": 70.0,
+      "system_power_w": null,
+      "sampled_peak_memory_bytes": 1228001280,
+      "evidence": "fb56a4e32cd92fbadc94be2345cf95d4d8c51ac6c1266bcad73bd553bd803117",
+      "note": "The host-wide swap-out counter advanced one page after 12.455 seconds. The experiment did not establish which process owned it. The worker stopped before a verifier verdict. No device or pool work.",
+      "reaped": true
     }
   ]
 }

@@ -35,6 +35,7 @@ def table(data):
             return '—' if v is None else f'{v:,.2f}'
         lines.append(f"| {r['hardware']} | {r['scope']} | {r['status']} | {display('wall_seconds')} | {' · '.join(rates) or '—'} | {display('average_board_w')} | {display('peak_observed_temperature_c')} |")
     lines += ['', '## Interpretation', '',
+              'See the dated [hardware inventory](inventory.md) for device counts, operating systems and pending qualification conditions.', '',
               '* Arithmetic fixture rates use timed blocks. Each card ran two orders of six batch sizes and six policies. Temperature is the highest captured value; the short arithmetic runs sampled too sparsely for sustained power or efficiency.',
               '* For native FP8, full-wall time includes search, proving, independent verification and drain. The verifier also had to reject a corrupted proof. The external current-PRL miner reports its own algorithm and units.',
               '* A stopped job remains in the record even when it produced zero completed work. Rate fields stay empty if the timing window never completed.',

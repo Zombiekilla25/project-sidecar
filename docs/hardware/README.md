@@ -9,8 +9,11 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3080 10 GiB + Core i9-9900K | offline FP8, fresh producer | pass | 1,824.56 | Search-phase 264.812 attempts/s · Full-wall 3.837 attempts/s · Verified 1.052 cert/min | 12.48 | 39.00 |
 | RTX 3080 10 GiB | mainnet PRL, incomplete warm-up | partial | 142.05 | Median miner display 121.665 TH/s | 274.59 | 74.00 |
 | Core i7-7700K | off-host CPU proof | stopped | — | — | — | 81.00 |
+| Intel N100 | off-host verification of retained certificate | stopped | — | — | — | 70.00 |
 
 ## Interpretation
+
+See the dated [hardware inventory](inventory.md) for device counts, operating systems and pending qualification conditions.
 
 * Arithmetic fixture rates use timed blocks. Each card ran two orders of six batch sizes and six policies. Temperature is the highest captured value; the short arithmetic runs sampled too sparsely for sustained power or efficiency.
 * For native FP8, full-wall time includes search, proving, independent verification and drain. The verifier also had to reject a corrupted proof. The external current-PRL miner reports its own algorithm and units.
