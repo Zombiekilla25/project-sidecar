@@ -875,6 +875,286 @@
       "note": "No policy-eligibility census. Each complete segment had its retained winner checked by stock code and its wrong-parent control rejected."
     },
     {
+      "id": "jammy-rtx3060-12g-native-first-share-r5",
+      "status": "pass",
+      "hardware": "RTX 3060 12 GiB",
+      "scope": "Historical private Testnet2 one-share canary, carrier round trip",
+      "utc": "2026-11-30",
+      "backend": "Native SM86 B200 GPU search with external proof and private GHOST peer",
+      "source": "01261da21ef201d379e501b525e1ee18fa928cc7fe8698947e9fbd0885ee2987",
+      "wall_seconds": 30.071742161992006,
+      "average_board_w": 35.79700321292792,
+      "peak_observed_temperature_c": 42.0,
+      "system_power_w": null,
+      "settings": "Jammy, selected board at 170 W, four other cards remained in production; external proof thread count unavailable",
+      "metrics": [
+        {
+          "metric": "Private peer credited expected work / carrier round trip (one share)",
+          "value": 17434.58184683336,
+          "unit": "expected work units/s"
+        }
+      ],
+      "counts": {
+        "accepted": 1,
+        "rejected": 0,
+        "attempts": 3
+      },
+      "pending": null,
+      "peer_acknowledgment_wait_ms": 29682.326,
+      "proof_time_s": null,
+      "checked_geometry": [
+        {
+          "share_bits": "1e1fffff",
+          "count": 1,
+          "shape": [
+            16,
+            16,
+            1024
+          ],
+          "assigned_base_target": "00001fffff000000000000000000000000000000000000000000000000000000",
+          "inclusive_tile_threshold": "7ffffc0000000000000000000000000000000000000000000000000000000000",
+          "single_candidate_win_probability": 0.4999997615814209,
+          "expected_units_per_share": 524288.2500001192
+        }
+      ],
+      "board_telemetry_span_s": 30.21050677698804,
+      "board_sample_count": 89,
+      "native_search_s": 0.181631568,
+      "evidence": "164997113ca7cdc5c1b3b154caf87da0e0b2ea8aa3630179e2b9058f8ad99dc7",
+      "note": "Historical one-share point estimate. The denominator begins at the carrier request and includes the peer response. Power spans the separate short guard observation, including startup and idle samples. This run cannot establish sustained model hashrate."
+    },
+    {
+      "id": "octo-prl-a0bff17294206c0d",
+      "utc": "2026-12-06T20:29:15.360+00:00",
+      "hardware": "RTX 3060 8 GiB",
+      "scope": "Current PRL mainnet, 30-minute scored interval",
+      "backend": "SRBMiner-MULTI 3.9.3",
+      "source": "a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314",
+      "status": "pass",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 170 W existing cap, 300 s warm-up",
+      "wall_seconds": 2157.707,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 54.43671127553912,
+          "unit": "TH/s"
+        }
+      ],
+      "average_board_w": 145.8420931990943,
+      "peak_observed_temperature_c": 61.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 9,
+        "rejected": null,
+        "stale": null
+      },
+      "distinct_accepted_ack_counts_observed_in_window": 9,
+      "sampled_rate_seconds": 1780.614206790924,
+      "sampled_board_seconds": 1798.553256034851,
+      "pool_observations": {
+        "start": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        },
+        "end": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        }
+      },
+      "evidence": "ba6df45c8c3387ed838538a2988b5530965b4b7647c015d5ce1e70861771e2d3",
+      "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. The complete scored interval was reached."
+    },
+    {
+      "id": "octo-prl-c67189c3e4d689c5",
+      "utc": "2026-12-06T21:17:11.007+00:00",
+      "hardware": "RTX 3060 12 GiB",
+      "scope": "Current PRL mainnet, 30-minute scored interval",
+      "backend": "SRBMiner-MULTI 3.9.3",
+      "source": "a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314",
+      "status": "pass",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 170 W existing cap, 300 s warm-up",
+      "wall_seconds": 2157.708,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 55.23455646807659,
+          "unit": "TH/s"
+        }
+      ],
+      "average_board_w": 156.25376605574547,
+      "peak_observed_temperature_c": 72.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 7,
+        "rejected": null,
+        "stale": null
+      },
+      "distinct_accepted_ack_counts_observed_in_window": 7,
+      "sampled_rate_seconds": 1740.6117651462555,
+      "sampled_board_seconds": 1798.7648191452026,
+      "pool_observations": {
+        "start": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        },
+        "end": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        }
+      },
+      "evidence": "eb1a7b7a88877d3b8b5952966ec75ca5bf1d391d295cd5e056dad8e361048783",
+      "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. The complete scored interval was reached."
+    },
+    {
+      "id": "octo-prl-6bba3fee7b752908",
+      "utc": "2026-12-06T21:54:25.903+00:00",
+      "hardware": "RTX 3070 8 GiB",
+      "scope": "Current PRL mainnet, 30-minute scored interval",
+      "backend": "SRBMiner-MULTI 3.9.3",
+      "source": "a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314",
+      "status": "pass",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 220 W existing cap, 300 s warm-up",
+      "wall_seconds": 2157.334,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 66.74594731946416,
+          "unit": "TH/s"
+        }
+      ],
+      "average_board_w": 80.16910352168264,
+      "peak_observed_temperature_c": 52.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 13,
+        "rejected": null,
+        "stale": null
+      },
+      "distinct_accepted_ack_counts_observed_in_window": 13,
+      "sampled_rate_seconds": 1770.5370693206787,
+      "sampled_board_seconds": 1799.2135093212128,
+      "pool_observations": {
+        "start": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        },
+        "end": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        }
+      },
+      "evidence": "ba1e6618f8051efc7589d472f51696e2d22ef2c7b03859b2cc76b67305eb4e0a",
+      "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. The complete scored interval was reached."
+    },
+    {
+      "id": "octo-fp8-6cb2747e5ec4085576f175f85be16dfa",
+      "hardware": "RTX 3060 12 GiB",
+      "utc": "2026-12-06T22:30:56+00:00",
+      "scope": "Private Testnet2 V4, one-job remote GPU search canary",
+      "backend": "Jammy SM86 search, Noble four-thread stock proof and independent primary peer",
+      "source": "2ec88f14ce8a2f6544ea3af3e36ae5dbe18f3f67661bc6b5653a04bb3b96de69",
+      "settings": "Existing 170 W cap, four-attempt batches, at most 32 attempts, one lease",
+      "status": "partial",
+      "wall_seconds": 25.539792330004275,
+      "metrics": [
+        {
+          "metric": "Single-canary peer-credited expected work",
+          "value": 0.0,
+          "unit": "expected work units/s"
+        }
+      ],
+      "average_board_w": null,
+      "peak_observed_temperature_c": 33.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 0,
+        "rejected": 0,
+        "local_stale_events": 1,
+        "unresolved_sends": 0
+      },
+      "disposition": "HIT_WITHOUT_CREDIT",
+      "native_attempts": 1,
+      "search_and_return_s": 2.270184025983326,
+      "board_coverage_s": 0.0,
+      "board_samples": 1,
+      "evidence": "130321f3e74b9a16b218c27124c340668ecda807b2d2f3127f1eb05c1ba1d66c",
+      "note": "The wall runs from client start through transport and proof drain. The selected GPU power samples cover only the Jammy search child. Each canary covers one live job. Sustained throughput remains unmeasured."
+    },
+    {
+      "id": "octo-fp8-f405da705045a52c65d303ca2304cfbd",
+      "hardware": "RTX 3060 8 GiB",
+      "utc": "2026-12-06T22:32:20+00:00",
+      "scope": "Private Testnet2 V4, one-job remote GPU search canary",
+      "backend": "Jammy SM86 search, Noble four-thread stock proof and independent primary peer",
+      "source": "2ec88f14ce8a2f6544ea3af3e36ae5dbe18f3f67661bc6b5653a04bb3b96de69",
+      "settings": "Existing 170 W cap, four-attempt batches, at most 32 attempts, one lease",
+      "status": "partial",
+      "wall_seconds": 12.842190523981117,
+      "metrics": [
+        {
+          "metric": "Single-canary peer-credited expected work",
+          "value": 0.0,
+          "unit": "expected work units/s"
+        }
+      ],
+      "average_board_w": null,
+      "peak_observed_temperature_c": 32.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 0,
+        "rejected": 0,
+        "local_stale_events": 1,
+        "unresolved_sends": 0
+      },
+      "disposition": "HIT_WITHOUT_CREDIT",
+      "native_attempts": 1,
+      "search_and_return_s": 2.119470836012624,
+      "board_coverage_s": 0.0,
+      "board_samples": 1,
+      "evidence": "d9021f56715bd13bbe89a52462b0cf9d7aabf4f2600248a71185b8b41a8d1788",
+      "note": "The wall runs from client start through transport and proof drain. The selected GPU power samples cover only the Jammy search child. Each canary covers one live job. Sustained throughput remains unmeasured."
+    },
+    {
+      "id": "octo-fp8-dc1693c772810a57b65347e06944c77d",
+      "hardware": "RTX 3060 Ti 8 GiB",
+      "utc": "2026-12-06T22:33:48+00:00",
+      "scope": "Private Testnet2 V4, one-job remote GPU search canary",
+      "backend": "Jammy SM86 search, Noble four-thread stock proof and independent primary peer",
+      "source": "2ec88f14ce8a2f6544ea3af3e36ae5dbe18f3f67661bc6b5653a04bb3b96de69",
+      "settings": "Existing 200 W cap, four-attempt batches, at most 32 attempts, one lease",
+      "status": "pass",
+      "wall_seconds": 49.90846052899724,
+      "metrics": [
+        {
+          "metric": "Single-canary peer-credited expected work",
+          "value": 21010.00489469559,
+          "unit": "expected work units/s"
+        }
+      ],
+      "average_board_w": null,
+      "peak_observed_temperature_c": 30.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 1,
+        "rejected": 0,
+        "local_stale_events": 0,
+        "unresolved_sends": 0
+      },
+      "disposition": "CREDITED_ONE_SHARE",
+      "native_attempts": 1,
+      "search_and_return_s": 2.3197720010066405,
+      "board_coverage_s": 0.0,
+      "board_samples": 1,
+      "evidence": "6b122c9b111c6751002a347460e2cb0e030b361dcf5d5ab66e5398bb37429a54",
+      "note": "The wall runs from client start through transport and proof drain. The selected GPU power samples cover only the Jammy search child. Each canary covers one live job. Sustained throughput remains unmeasured."
+    },
+    {
       "id": "fp8-prefetch-20261206-a",
       "utc": "2026-12-06T21:10:41.615572+00:00",
       "hardware": "RTX 3080 10 GiB",

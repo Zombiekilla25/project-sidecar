@@ -16,15 +16,15 @@ Each arm used the same RTX 3080, four-thread stock prover, independent verifier,
 | CPU seconds | 6912.3 | 7036.9 |
 | Peak CPU temperature (°C) | 74.0 | 74.0 |
 | Peak GPU temperature (°C) | 40.0 | 41.0 |
-| Peer-accepted wires | 35 | 32 |
+| Peer-accepted wires from the scored search cohort | 35 | 32 |
 | Rejected acknowledgments | 0 | 1 |
 | Scored stale acknowledgments | 0 | 0 |
 | Accepted proof duration, median (s) | 38.774 | 39.012 |
 | Host search call time (s) | 15.84 | 23.38 |
 | Stock proof service time (s) | 1797.30 | 1836.56 |
 | Search/proof overlap (s) | 0.00 | 17.71 |
-| Lookahead completions | 0 | 50 |
-| Consumed lookahead results | 0 | 34 |
+| Ready events during scoring and drain (includes empty results) | 0 | 50 |
+| Takes during scoring and drain (includes warm-up carry-in) | 0 | 34 |
 | Peak buffered witness (bytes) | 0 | 42,553 |
 | Maximum board-sample gap (s) | 1.16 | 1.17 |
 | Peak cgroup memory, whole arm (GiB) | 8.28 | 8.27 |
