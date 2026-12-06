@@ -731,6 +731,58 @@
       },
       "evidence": "85427672d3b3af71593204ea08eb483a13bf68ef29ea82c2a00b44e591891036",
       "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. no fresh backend work/rate observation for 90s; inspect pool, network and backend"
+    },
+    {
+      "id": "jammy-three-search-cards-shared-prover-20261203",
+      "utc": "2026-12-03",
+      "hardware": "RTX 3060 12 GiB + two RTX 3070 8 GiB",
+      "scope": "Private FP8 Testnet2, shared-prover three-card run",
+      "backend": "Native SM86 search, remote stock V4 prover",
+      "source": "2ec88f14ce8a2f6544ea3af3e36ae5dbe18f3f67661bc6b5653a04bb3b96de69",
+      "status": "pass",
+      "settings": "Jammy search rig, one eight-thread stock prover shared across all three cards, 660 s exposure, fixed share target.",
+      "wall_seconds": 667.6039732650097,
+      "metrics": [
+        {
+          "metric": "Aggregate target-weighted independently accepted",
+          "value": 16491.89293490318,
+          "unit": "work units/s"
+        }
+      ],
+      "average_board_w": null,
+      "peak_observed_temperature_c": 39,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 21,
+        "rejected_at_peer": 0,
+        "stale_at_peer": 0,
+        "stale_at_gateway_before_peer": 8
+      },
+      "devices": [
+        {
+          "hardware": "RTX 3070 8 GiB (first)",
+          "accepted": 7,
+          "contribution_units_per_wall_s": 5497.297644967726,
+          "mean_board_w": 27.932966111863607,
+          "peak_c": 39
+        },
+        {
+          "hardware": "RTX 3070 8 GiB (second)",
+          "accepted": 7,
+          "contribution_units_per_wall_s": 5497.297644967726,
+          "mean_board_w": 31.884251827912557,
+          "peak_c": 34
+        },
+        {
+          "hardware": "RTX 3060 12 GiB",
+          "accepted": 7,
+          "contribution_units_per_wall_s": 5497.297644967726,
+          "mean_board_w": 35.328754618794804,
+          "peak_c": 35
+        }
+      ],
+      "evidence": "434317974b2ddc335b28d81318c97adeb37392eead1546ffed5fd5c50ad4f1c7",
+      "note": "Historical three-card run. Each device contributed seven independently accepted certificates. Each contribution uses the same shared wall through drain. The board readings cover 660.074 s. A change to the card count or prover capacity can change each contribution."
     }
   ]
 }
