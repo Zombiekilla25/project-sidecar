@@ -25,6 +25,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3080 10 GiB | Offline RegressionNet continuous search | pass | 300.06 | Completed search attempts 354.911 attempts/s | 92.42 | 63.00 |
 | RTX 3060 12 GiB | Historical private Testnet2 one-share canary, carrier round trip | pass | 30.07 | Private peer credited expected work / carrier round trip (one share) 17,434.582 expected work units/s | 35.80 | 42.00 |
 | RTX 3060 8 GiB | Current PRL mainnet, 30-minute scored interval | pass | 2,157.71 | Post-warmup miner display, time-weighted 54.437 TH/s | 145.84 | 61.00 |
+| RTX 3060 12 GiB | Current PRL mainnet, 30-minute scored interval | pass | 2,157.71 | Post-warmup miner display, time-weighted 55.235 TH/s | 156.25 | 72.00 |
 
 ## Current PRL share and sampling coverage
 
@@ -37,6 +38,7 @@ These are customer-work acknowledgments reported by SRBMiner. An em dash means t
 | RTX 3070 8 GiB | SRBMiner-MULTI 3.9.0 | 270.06 | 388.62 | 6 observed, boundary delta unknown | — | — |
 | RTX 3060 Ti 8 GiB | SRBMiner-MULTI 3.9.3 | 1,780.51 | 1,798.91 | 20 | — | — |
 | RTX 3060 8 GiB | SRBMiner-MULTI 3.9.3 | 1,780.61 | 1,798.55 | 9 | — | — |
+| RTX 3060 12 GiB | SRBMiner-MULTI 3.9.3 | 1,740.61 | 1,798.76 | 7 | — | — |
 
 ## Interpretation
 
