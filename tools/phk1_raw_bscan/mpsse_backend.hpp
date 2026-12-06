@@ -32,6 +32,7 @@ class MpsseTap {
   void synchronize_and_configure(uint32_t jtag_clock_hz,
                                  ProgressCallback progress = {});
   void reset_tap();
+  void clock_idle(unsigned clocks);  // current TAP state must be Run-Test/Idle
   uint32_t read_single_vu33p_idcode();
   ScanResult shift_ir(uint8_t instruction, size_t bits = 6);
   ScanResult shift_dr(const std::vector<uint8_t>& tdi, size_t bit_count);

@@ -1,0 +1,2 @@
+# Linux x86_64, CPython 3.12 manylinux wheel.
+blake3==1.0.8 --hash=sha256:504d1399b7fb91dfe5c25722d2807990493185faa1917456455480c36867adb5

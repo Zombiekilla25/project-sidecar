@@ -57,7 +57,7 @@ UsbCandidateIdentity candidate_identity(ftdi_context* ctx, libusb_device* dev) {
 }
 }  // namespace
 
-LibFtdiIo::LibFtdiIo(const UsbIdentity& expected, ProgressCallback phase)
+LibFtdiIo::LibFtdiIo(const UsbIdentity& expected, ProgressCallback phase, UsbAccess access)
     : phase_(std::move(phase)) {
   if (expected.vid != 0x0403 || expected.pid != 0x6010 || expected.serial.empty() ||
       expected.usb_path.empty() || expected.manufacturer.empty() ||
@@ -82,6 +82,8 @@ LibFtdiIo::LibFtdiIo(const UsbIdentity& expected, ProgressCallback phase)
     size_t selected = 0;
     try {
       for (auto* node = list.get(); node; node = node->next) {
+        if (access == UsbAccess::ExactNoDetach && device_path(node->dev) != expected.usb_path)
+          continue;
         candidates.push_back(candidate_identity(ctx_, node->dev));
         devices.push_back(node->dev);
       }
@@ -92,6 +94,8 @@ LibFtdiIo::LibFtdiIo(const UsbIdentity& expected, ProgressCallback phase)
     }
 
     // FK33's production SQRL path uses FT2232 channel A for MPSSE JTAG.
+    if (access == UsbAccess::ExactNoDetach) ctx_->module_detach_mode = DONT_DETACH_SIO_MODULE;
+
     // libftdi requires the channel selection before opening the USB handle.
     if (phase_) phase_("P07_SELECT_INTERFACE_A");
     int rc = ftdi_set_interface(ctx_, INTERFACE_A);

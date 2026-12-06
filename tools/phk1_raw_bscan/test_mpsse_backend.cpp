@@ -31,7 +31,7 @@ class MockIo final : public Io {
         uint8_t out = 0;
         for (unsigned b = 0; b < count; ++b)
           out |= uint8_t(tick((val >> b) & 1, (val >> 7) & 1) << b);
-        rx.push_back(out);
+        rx.push_back(uint8_t(out << (8 - count)));
       } else if (op == 0x39) {
         if (i + 2 > n) throw std::runtime_error("short byte shift");
         const size_t count = size_t(p[i]) + (size_t(p[i + 1]) << 8) + 1;
