@@ -1,0 +1,38 @@
+{
+  "status": "UNISSUED_COMPILE_ONLY_INTAKE",
+  "package_manifest_sha256": "23c5d09e382f3c135de6b4871df74b7d4b4f5ba011de29fab9f46e3021394b73",
+  "source_files": {
+    "fp8_tensor_probe.cu": "5348926ae896f042afa48d672b80540310cc11e5eabaaefef50680ef4edff9f8",
+    "device_test_common.cuh": "9030d9aefd6ea165f0269f7c86c0f048afd1106189210d8d0bd0cc26d9d59851"
+  },
+  "tool_observed": {
+    "nvcc": "13.5.37",
+    "target_base_advertised": "sm_120"
+  },
+  "argv": [
+    "nvcc.exe",
+    "-std=c++17",
+    "-arch=sm_120a",
+    "-cubin",
+    "fp8_tensor_probe.cu",
+    "-o",
+    "fp8-tensor-sm120a.cubin"
+  ],
+  "output": "fp8-tensor-sm120a.cubin",
+  "expected_atom_f32_words": [
+    "42810000",
+    "39000000",
+    "3f800000"
+  ],
+  "cuda_context_allowed": false,
+  "python_required": false,
+  "network_workload_allowed": false,
+  "admission": {
+    "hold_disposition": null,
+    "boot_pin": null,
+    "one_use_receipt_sha256": null,
+    "job_limits": null,
+    "approved_compiler_identity": null,
+    "thermal_evidence": null
+  }
+}
