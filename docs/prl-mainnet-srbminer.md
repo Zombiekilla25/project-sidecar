@@ -35,7 +35,9 @@ Config is under `${XDG_CONFIG_HOME:-$HOME/.config}/sidecar/prl-mainnet.json` and
 
 ## Qualification status
 
-Seventeen focused offline tests cover configuration, executable pinning, GPU mapping, contention, cleanup, reconnect and exit, console formats, and individual guard failures. The read-only CLI check verified the official executable and physical GPU without connecting to a pool. Sustained mainnet throughput and pool-side reconciliation remain open.
+The exact overlay at `d3d6182940586336065643040e996c4f60d71c7b` applied cleanly to a fresh extraction of the published archive. All **17 focused tests passed**. The extracted adapter SHA-256 was `9aaf7241e44bddf07954d4dc43cfa76be9a6d5dc165e81fcf210a6cb9b7e0fe5`, the same adapter bytes used for the completed 220 W live run recorded in [merged PR #59](https://github.com/Zombiekilla25/project-sidecar/pull/59).
+
+One RTX 3080 on Ubuntu 24.04 with SRBMiner 3.9.3 reported **108.997 TH/s** time-weighted across **1,790.186 seconds (99.45%)** of the 30-minute scored interval after five minutes of warm-up. Sidecar attributed **17 accepted, 0 rejected and 0 stale backend acknowledgments** to that interval. Independent Kryptex counters and rate were unavailable. Mean GPU-board draw was **209.66 W**, peak board temperature was **69°C**, and the original **340 W** cap was restored. Pool reconnects occurred. The rate is the separately installed miner’s measurement for current-mainnet PearlHash, not FP8 Testnet2 hashrate.
 
 Actual redacted output from the Ubuntu 24.04 read-only interface check with an RTX 3080 and the official executable. The configuration used a reserved example hostname. [Original interface capture in issue #49](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7457558595)
 
@@ -50,16 +52,16 @@ For a short diagnostic, `start --diagnostic-console` keeps bounded, redacted rep
 
 The live console canary identified the selected GPU's `#index` line and the current `Hashrate` summary. The CLI displays rolling 1-minute, 15-minute, 1-hour, and 6-hour values separately. The canary did not preserve the actual heading for the trailing counts, so those cells are omitted. Explicit backend share acknowledgments and pool-side statistics remain separate.
 
-### Partial live qualification
+### Earlier diagnostic runs
 
 | Evidence | Exact source and result |
 | --- | --- |
 | Initial live attempt | The `1112791` overlay launched the pinned SRBMiner backend on one RTX 3080. The initial parser recognized no progress and stopped at its observation deadline. [Terminal report](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458173485) |
 | Console diagnostic | The `cf7811c` diagnostic captured the selected `#0` line, the current `Hashrate` row, and one explicit backend share acknowledgment. That evidence isolated the parser mismatch. [Console finding](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458280904) |
 | Live parser fix | The `e7d35e1` overlay used adapter SHA-256 `7d1bf62bfdaec6dc912251e8021da96344c6c5a21ed79cc5fae447122a4ffcfd` under a fresh one-use allocation. The adapter ended after **142.046 s** at the combined GPU guard. The last retained valid sample was **74°C**. The failing readback was unavailable. The owned process exited and the GPU compute roster cleared. [Live measurement report](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458357744) |
-| Later source | `07fb793` labels rolling rates separately and leaves unlabeled counter columns uncredited. `4da2e43` records the individual guard predicate and available trigger readings. These changes passed offline tests and have no hardware evidence under the live receipt. [Draft PR #50](https://github.com/Zombiekilla25/project-sidecar/pull/50) |
+| Later source | `07fb793` labels rolling rates separately and leaves unlabeled counter columns uncredited. `4da2e43` records the individual guard predicate and available trigger readings. These changes were not in the earlier 142-second receipt. The subsequent 220 W run used the exact adapter hash above. [Draft PR #50](https://github.com/Zombiekilla25/project-sidecar/pull/50) |
 
-The live fix recorded 12 backend warm-up rate samples with a median of **121.665 TH/s** and a range of **120.89–123.23 TH/s**. The bounded raw console independently preserves two of those aggregate rows and all three selected-GPU accepted-share acknowledgments. These acknowledgments are backend observations. The Kryptex start and end queries both returned HTTP 200 with no matching worker or timestamped chart points. Rejected and stale counts, pool-side hashrate, and sustained throughput and efficiency remain unmeasured. [Qualification disposition](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458388976)
+The live fix recorded 12 backend warm-up rate samples with a median of **121.665 TH/s** and a range of **120.89–123.23 TH/s**. The bounded raw console independently preserves two of those aggregate rows and all three selected-GPU accepted-share acknowledgments. These acknowledgments are backend observations. The Kryptex start and end queries both returned HTTP 200 with no matching worker or timestamped chart points. This interrupted warm-up did not measure a sustained rate or efficiency. The later 220 W run is the baseline above. [Qualification disposition](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458388976)
 
 The live evidence manifest SHA-256 is `48187bdb8f457ff4dcd75d398eaf03a163738ba6cf2a5b09a466c530787711c8`. The raw logs and receipt are in the private campaign handoff.
 
