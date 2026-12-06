@@ -15,6 +15,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3080 10 GiB | Pearl V4 FP8, private Testnet2 | pass | 1,815.49 | Full-wall eligible-ticket work 21,081.402 FP8 H/s · Private-pool difficulty-equivalent estimate 21,370.208 FP8 work units/s | 13.88 | 40.00 |
 | Core i9-9900K | offline CPU proof, same Testnet2 witness | pass | 106.93 | — | — | 72.00 |
 | RTX 3070 8 GiB | Private FP8 Testnet2, single Jammy search card | pass | 664.57 | Target-weighted independently accepted 17,356.054 work units/s | 27.54 | 38.00 |
+| RTX 3060 12 GiB | Private FP8 Testnet2 first-share canary | partial | — | — | — | 42.00 |
 
 ## Interpretation
 

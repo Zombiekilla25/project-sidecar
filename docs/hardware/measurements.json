@@ -212,7 +212,7 @@
       "peak_observed_temperature_c": 39.0,
       "system_power_w": null,
       "evidence": "c520e72090566fcb35dbc2a462d493defe7fb7b68e743a41279f581f40160f24",
-      "note": "Offline fixed job. Measured wall includes bounded drain. Each proof comes from the current cycle’s GPU output. Pool share counters are inapplicable.",
+      "note": "Offline fixed job. Measured wall includes bounded drain. Each proof comes from the current cycle\u2019s GPU output. Pool share counters are inapplicable.",
       "utc": "2026-12-06T12:44:28.007352+00:00",
       "archive_sha256": "467b6f0504b514716105d3b66169000735198bf08497c3ec183e51edfbf80e00",
       "active_search_s": 26.433850453060586,
@@ -244,7 +244,7 @@
       "backend": "SRBMiner-MULTI 3.9.3",
       "source": "e7d35e1e8b5816ff76dd321d856a5e0f6c57def0",
       "status": "partial",
-      "settings": "Ubuntu 24.04, one card with 340 W cap; 75 °C guard",
+      "settings": "Ubuntu 24.04, one card with 340 W cap; 75 \u00b0C guard",
       "wall_seconds": 142.046,
       "metrics": [
         {
@@ -263,7 +263,7 @@
       "peak_observed_temperature_c": 74,
       "system_power_w": null,
       "evidence": "48187bdb8f457ff4dcd75d398eaf03a163738ba6cf2a5b09a466c530787711c8",
-      "note": "Retained 12 backend reports, 120.89–123.23 TH/s. Guard ended the run before five minutes of warm-up; trigger sample unavailable. Pool supplied no matching worker or chart. Board mean covers 138.99 seconds.",
+      "note": "Retained 12 backend reports, 120.89\u2013123.23 TH/s. Guard ended the run before five minutes of warm-up; trigger sample unavailable. Pool supplied no matching worker or chart. Board mean covers 138.99 seconds.",
       "reaped": true,
       "adapter_sha256": "7d1bf62bfdaec6dc912251e8021da96344c6c5a21ed79cc5fae447122a4ffcfd"
     },
@@ -284,7 +284,7 @@
       "peak_observed_temperature_c": 81,
       "system_power_w": null,
       "evidence": "78ae780d9d39c78f3ccb9af7d63af6c2461331a25900ad64670bd24f935c966e",
-      "note": "Package temperature rose from 65 to 81 °C at the 1.003-second runtime sample. The 75 °C guard stopped the job. No proof rate.",
+      "note": "Package temperature rose from 65 to 81 \u00b0C at the 1.003-second runtime sample. The 75 \u00b0C guard stopped the job. No proof rate.",
       "reaped": true
     },
     {
@@ -383,7 +383,7 @@
       "backend": "SRBMiner-MULTI 3.9.3",
       "source": "9aaf7241e44bddf07954d4dc43cfa76be9a6d5dc165e81fcf210a6cb9b7e0fe5",
       "status": "pass",
-      "settings": "Ubuntu 24.04, one GPU, 220 W cap, 75 °C stop, 2 CPU equivalents, 4 GiB RAM, zero cgroup swap, 128 tasks. Backend fee 2%.",
+      "settings": "Ubuntu 24.04, one GPU, 220 W cap, 75 \u00b0C stop, 2 CPU equivalents, 4 GiB RAM, zero cgroup swap, 128 tasks. Backend fee 2%.",
       "utc": "2026-12-06T15:49:03.546+00:00",
       "wall_seconds": 1800,
       "adapter_duration_s": 2160.632,
@@ -549,6 +549,28 @@
       },
       "evidence": "18c93b305b268e29636efe94ac8151d5e38fc6deb10318de8f7e4e9d7c01dd79",
       "note": "Historical singleton control. Full wall includes durable receipt drain. Mean board draw covers the 660 s exposure. Four candidates became stale at the gateway before reaching the private peer."
+    },
+    {
+      "id": "rtx3060-12g-private-first-share-r5",
+      "utc": null,
+      "hardware": "RTX 3060 12 GiB",
+      "scope": "Private FP8 Testnet2 first-share canary",
+      "backend": "Jammy native SM86 resident search and remote Gateway proof",
+      "source": "01261da21ef201d379e501b525e1ee18fa928cc7fe8698947e9fbd0885ee2987",
+      "status": "partial",
+      "settings": "One selected GPU, private endpoint; other production workers were recorded on the rig",
+      "wall_seconds": null,
+      "metrics": [],
+      "average_board_w": null,
+      "max_resource_sample_board_w": 36.49,
+      "peak_observed_temperature_c": 42.0,
+      "system_power_w": null,
+      "counts": {
+        "attempts": 3,
+        "independently_accepted": 1
+      },
+      "evidence": "b7dc0a78965a7ceca626395ff271e3af8745398e3908a03708baccb7107c481f",
+      "note": "Three attempts in 0.182 s of native search. One independently credited share establishes the submit path. No sustained full-wall rate or mean board draw."
     }
   ]
 }
