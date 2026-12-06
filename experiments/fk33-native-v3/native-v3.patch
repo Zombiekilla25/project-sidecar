@@ -1,0 +1,1085 @@
+diff --git a/canary/fk33_prl/native/README.md b/canary/fk33_prl/native/README.md
+new file mode 100644
+index 0000000..86cdca2
+--- /dev/null
++++ b/canary/fk33_prl/native/README.md
+@@ -0,0 +1,25 @@
++# FK33 native PHK digest mailbox
++
++This patch builds on `be268e8c4b7adf2bd99c1097bbe058947ba34aa3`. The new top is `phk2_fk33_v3_top`. The original PHK top and its protocol profile remain available. Simulation uses the PHK frame decoder, response encoder, asynchronous FIFO model, and a test BSCANE2 boundary with one common TCK. Use the existing FK33 board clock pins BC26/BC27 and the retained PLL design. The XDC records a proposed 5 MHz TCK ceiling for the candidate. It grants no timing exception.
++
++## Wire contract
++
++Use the standard PHK v1 header and CRC-32. The PHK header sequence is separate from the 64-bit work sequence. After preserving TAP state and giving the XPMs idle TCK edges to leave reset, the exclusive transport shifts a single full request over USER2, LSB first. It polls USER3 bit 1 and then drains precisely 70 bytes over USER1. The raw slot holds one standard response frame followed by zero padding. USER3 bit 0 indicates a pending digest, bit 2 a sticky framing error, and bit 4 ingress overrun. Faults and partial transactions retire the host exchange. The transport must enforce a real per-scan deadline and must never retry a mutating command after losing its reply.
++
++| Opcode | Request payload | Successful response |
++| --- | --- | --- |
++| `01 HELLO` | Empty | Exact V3 profile `0x0301`, 144-byte request, one outstanding digest, 56-byte result |
++| `30 OPEN` | Increasing, nonzero u64 generation and 32-byte job digest | Echo those 40 bytes and fence any preceding work |
++| `31 PUT` | 144-byte generation, sequence, key, transcript and target record | 16-byte echoed generation and work sequence |
++| `32 TAKE` | 16-byte generation and sequence | 56-byte digest result that can be retrieved once |
++| `33 CANCEL` | 16-byte generation and sequence | 16-byte echo, discard pending work and require a newer generation |
++
++All numeric record fields are little endian. A valid PHK error response has a two-byte reason code. A matching TAKE may be retried with a fresh frame sequence only after an explicit `NOT_READY` response. An unread response slot backpressures later commands. The FIFO count, sampled in the TCK domain, gates the ready indication. USER1 advances on the eighth shifted bit of each byte. A bad framing version, bad CRC or oversized frame quarantines the decoder until the card is reset under an authorized procedure.
++
++## Qualification
++
++Run `run_native.sh` with a new output directory, the prior pinned BLAKE3 oracle, the archived fixture and stock verifier, the Stage8 extractor, the .NET launcher and exact V5.3 encoder, and the retained V5.3 broker directory. The executable dependencies are hash-checked or supplied from the prior sealed package. The runner uses at most one CPU and a bounded virtual address space. It starts no service, network listener, licensed tool or device session.
++
++The complete replay uses the open Stage8 extractor and replays the exact signed operands of the archived proof. The original adjusted target misses through the simulated USER path. A separate deliberately easy fixture target reaches stock proof verification and the actual V5.3 submission encoder, parser and durable-record writer. The replay corrupts three mock acknowledgment bindings and attempts to reserve the same wire twice. It generates only `OFFLINE-ATTEMPT.json` and `OFFLINE-RECEIPT.json`. Neither file is a commissioning receipt or evidence of a backend submission.
++
++The ES1 build list is explicit in `es1_sources.tcl`. The recipe requires the AMD-confirmed exact fitted ES1 catalog part and a fresh output directory. The prior production image cannot serve as a substitute. Before a physical canary, obtain the authentic HBM ES device support and entitlement, run native vendor primitive/reset and routed timing/CDC checks, establish a receipt-controlled USER transport, and verify the exact candidate and workload-matched restore on the selected card under current custody. The recipe performs no bitstream generation or device access.
+diff --git a/canary/fk33_prl/native/es1_build.tcl b/canary/fk33_prl/native/es1_build.tcl
+new file mode 100644
+index 0000000..0b10f1c
+--- /dev/null
++++ b/canary/fk33_prl/native/es1_build.tcl
+@@ -0,0 +1,39 @@
++# Source-locked synthesis and implementation recipe for a future admitted ES1 scope.
++# No tool invocation, image generation or device operation is implied by this recipe.
++if {$argc != 3} {
++    error {expected vendor-confirmed exact ES1 part, new output directory, and synth or route}
++}
++lassign $argv requested_part output stage
++set output [file normalize $output]
++if {![regexp -nocase {^xcvu33p-[a-z0-9-]+-es1$} $requested_part] ||
++    $stage ni {synth route} || [file exists $output]} {
++    error {refused production/default part, invalid stage or existing output}
++}
++set matched [get_parts -quiet $requested_part]
++if {[llength $matched] != 1 || [get_property NAME [lindex $matched 0]] ne $requested_part} {
++    error {requested exact ES1 part is absent from the installed vendor catalog}
++}
++set native_dir [file dirname [file normalize [info script]]]
++set package_root [file normalize [file join $native_dir ../../..]]
++source [file join $native_dir es1_sources.tcl]
++file mkdir $output
++cd $package_root
++create_project -in_memory -part $requested_part
++read_verilog -sv $phk_native_rtl
++read_xdc [file join $native_dir fk33_v3.xdc]
++synth_design -top phk2_fk33_v3_top -part $requested_part
++write_checkpoint [file join $output synthesized.dcp]
++report_utilization -file [file join $output synthesized-utilization.rpt]
++if {$stage eq "route"} {
++    opt_design
++    place_design
++    phys_opt_design
++    route_design
++    write_checkpoint [file join $output routed.dcp]
++    report_route_status -file [file join $output route.rpt]
++    report_drc -file [file join $output drc.rpt]
++}
++report_timing_summary -delay_type min_max -report_unconstrained -file [file join $output timing.rpt]
++report_cdc -file [file join $output cdc.rpt]
++report_clock_interaction -file [file join $output clock-interaction.rpt]
++check_timing -verbose -file [file join $output check-timing.rpt]
+diff --git a/canary/fk33_prl/native/es1_sources.tcl b/canary/fk33_prl/native/es1_sources.tcl
+new file mode 100644
+index 0000000..a6bcf8a
+--- /dev/null
++++ b/canary/fk33_prl/native/es1_sources.tcl
+@@ -0,0 +1,13 @@
++# Exact files shared by the ES1 candidate and offline top qualification.
++set phk_native_rtl {
++    rtl/phk2_board/phk2_async_fifo.sv
++    rtl/phk2_board/phk2_protocol_decoder.sv
++    rtl/phk2_board/phk2_protocol_response_encoder.sv
++    rtl/phk2_board/phk2_fk33_clockgen.sv
++    rtl/phk2_board/phk2_pll_reset_release.sv
++    rtl/phk2_board/phk2_core/phk2_blake3_keyed_block_seq.sv
++    canary/fk33_prl/fk33_v3_digest_canary.sv
++    canary/fk33_prl/native/phk2_v3_mailbox.sv
++    canary/fk33_prl/native/phk2_v3_scan_bridge.sv
++    canary/fk33_prl/native/phk2_fk33_v3_top.sv
++}
+diff --git a/canary/fk33_prl/native/fk33_v3.xdc b/canary/fk33_prl/native/fk33_v3.xdc
+new file mode 100644
+index 0000000..38facb3
+--- /dev/null
++++ b/canary/fk33_prl/native/fk33_v3.xdc
+@@ -0,0 +1,6 @@
++set_property PACKAGE_PIN BC26 [get_ports clk_p]
++set_property PACKAGE_PIN BC27 [get_ports clk_n]
++set_property IOSTANDARD LVDS [get_ports {clk_p clk_n}]
++create_clock -name fk33_ref_200 -period 5.000 [get_ports clk_p]
++# Review bound for the trial's supported TCK ceiling; no clock-group/false-path waiver.
++create_clock -name phk_tck_5 -period 200.000 [get_pins user1/TCK]
+diff --git a/canary/fk33_prl/native/native_client.py b/canary/fk33_prl/native/native_client.py
+new file mode 100644
+index 0000000..88adc7d
+--- /dev/null
++++ b/canary/fk33_prl/native/native_client.py
+@@ -0,0 +1,140 @@
++"""PHK USER1/2/3 binding over a supplied, exclusively owned scan transport."""
++import struct
++
++from board_protocol import CRC, HEADER, ErrorCode, Frame, ProtocolError, request
++from canary import MAX_ID, REQUEST, RESPONSE, Session
++
++OPEN, PUT, TAKE, CANCEL = 0x30, 0x31, 0x32, 0x33
++HELLO = 1
++HELLO_PROFILE = struct.pack("<BBHHHHI", 1, 0, 0x0301, 144, 1, 56, 0x100)
++JOB = struct.Struct("<Q32s")
++IDENTITY = struct.Struct("<QQ")
++SLOT_BYTES = HEADER.size + RESPONSE.size + CRC.size
++
++
++class PhkMailbox:
++    """Serial transaction owner. The injected scan function opens no device here."""
++
++    def __init__(self, scan, polls=64):
++        if type(polls) is not int or not 1 <= polls <= 128:
++            raise ValueError("invalid USER3 poll cap")
++        self.scan = scan
++        self.polls = polls
++        self.seq = 0
++        self.failed = False
++
++    def status(self):
++        raw = self.scan(3, bytes(4))
++        if type(raw) is not bytes or len(raw) != 4:
++            raise RuntimeError("invalid USER3 status size")
++        status = int.from_bytes(raw, "little")
++        if status & ~3:
++            raise RuntimeError("native USER3 reported a transport fault or unknown status")
++        return status
++
++    def read_slot(self):
++        for _ in range(self.polls):
++            if self.status() & 2:
++                slot = self.scan(1, bytes(SLOT_BYTES))
++                if type(slot) is not bytes or len(slot) != SLOT_BYTES:
++                    raise RuntimeError("incomplete USER1 slot")
++                payload_size = HEADER.unpack_from(slot)[-1]
++                end = HEADER.size + payload_size + CRC.size
++                if end > SLOT_BYTES or any(slot[end:]):
++                    raise RuntimeError("invalid USER1 frame size or padding")
++                return Frame.decode(slot[:end])
++        raise TimeoutError("USER1 reply did not commit within the USER3 poll budget")
++
++    def request(self, opcode, payload=b""):
++        if self.failed or self.seq == 0xffff:
++            raise RuntimeError("retired or exhausted native wire session")
++        if type(payload) is not bytes or len(payload) > REQUEST.size:
++            raise ValueError("invalid USER2 request length")
++        self.seq += 1
++        try:
++            if self.status() & 2:
++                raise RuntimeError("undrained USER1 response before request")
++            raw = request(opcode, self.seq, payload)
++            echo = self.scan(2, raw)
++            if type(echo) is not bytes or len(echo) != len(raw) or any(echo):
++                raise RuntimeError("invalid USER2 scan acknowledgment")
++            reply = self.read_slot()
++            if reply.opcode != opcode | 0x80 or reply.sequence != self.seq or reply.flags not in (1, 3):
++                raise RuntimeError("native reply opcode, flags or sequence mismatch")
++            if reply.flags == 3:
++                if len(reply.payload) != 2:
++                    raise RuntimeError("invalid native error length")
++                code = ErrorCode(int.from_bytes(reply.payload, "little"))
++                return code, b""
++            return None, reply.payload
++        except BaseException:
++            self.failed = True
++            raise
++
++    def exchange(self, opcode, payload=b""):
++        code, data = self.request(opcode, payload)
++        if code is not None:
++            raise ProtocolError(code, f"card declined opcode {opcode:#x}")
++        return data
++
++
++class NativeCanary:
++    """One retained producer witness and one card result per submitted ticket."""
++
++    def __init__(self, mailbox, keyed_hash):
++        self.mailbox = mailbox
++        self.host = Session(keyed_hash)
++        self.job_digest = None
++        if mailbox.exchange(HELLO) != HELLO_PROFILE:
++            mailbox.failed = True
++            raise RuntimeError("wrong PHK native digest profile")
++
++    def _exact_echo(self, opcode, data):
++        if self.mailbox.exchange(opcode, data) != data:
++            self.mailbox.failed = True
++            raise RuntimeError("native echoed identity mismatch")
++
++    def open_job(self, generation, job_digest):
++        if type(generation) is not int or not self.host.generation < generation <= MAX_ID:
++            raise ValueError("generation must strictly increase")
++        if type(job_digest) is not bytes or len(job_digest) != 32 or not any(job_digest):
++            raise ValueError("expected a nonzero SHA-256 job identity")
++        self._exact_echo(OPEN, JOB.pack(generation, job_digest))
++        self.host.install(generation)
++        self.job_digest = job_digest
++
++    def put(self, work):
++        native = self.host.request(work)
++        try:
++            if self.mailbox.exchange(PUT, native) != native[:IDENTITY.size]:
++                self.mailbox.failed = True
++                raise RuntimeError("native PUT identity mismatch")
++        except BaseException:
++            self.host.cancel()
++            raise
++
++    def cancel(self):
++        if self.host.pending is None:
++            raise ValueError("no digest to cancel")
++        identity = IDENTITY.pack(self.host.generation, self.host.sequence)
++        self.host.cancel()
++        self.job_digest = None
++        self._exact_echo(CANCEL, identity)
++
++    def take(self, attempts=4):
++        if type(attempts) is not int or not 1 <= attempts <= 8 or self.host.pending is None:
++            raise ValueError("no digest pending or invalid TAKE limit")
++        identity = IDENTITY.pack(self.host.generation, self.host.sequence)
++        try:
++            for _ in range(attempts):
++                code, raw = self.mailbox.request(TAKE, identity)
++                if code == ErrorCode.NOT_READY:
++                    continue
++                if code is not None:
++                    raise ProtocolError(code, "native TAKE refused")
++                return self.host.verify(raw)
++            self.mailbox.failed = True
++            raise TimeoutError("digest remained unavailable across bounded TAKE requests")
++        except BaseException:
++            self.host.cancel()
++            raise
+diff --git a/canary/fk33_prl/native/phk2_fk33_v3_top.sv b/canary/fk33_prl/native/phk2_fk33_v3_top.sv
+new file mode 100644
+index 0000000..50f090c
+--- /dev/null
++++ b/canary/fk33_prl/native/phk2_fk33_v3_top.sv
+@@ -0,0 +1,36 @@
++`timescale 1ns/1ps
++// Dedicated native canary image. The legacy PHK board top is unchanged.
++module phk2_fk33_v3_top(input wire clk_p, clk_n);
++    wire core_clk, core_rst;
++`ifdef PHK2_SIM
++    reg [3:0] release_pipe = 0;
++    always @(posedge clk_p) release_pipe <= {release_pipe[2:0], 1'b1};
++    assign core_clk = clk_p;
++    assign core_rst = !release_pipe[3];
++`else
++    phk2_fk33_clockgen clockgen(.clk_p(clk_p), .clk_n(clk_n), .core_clk(core_clk), .core_rst(core_rst));
++`endif
++    wire tck, tdi2, tdo1, tdo3;
++    wire cap_raw1, sh_raw1, sel1;
++    wire cap_raw2, sh_raw2, sel2;
++    wire cap_raw3, sh_raw3, sel3;
++    BSCANE2 #(.JTAG_CHAIN(1)) user1 (
++        .CAPTURE(cap_raw1), .DRCK(), .RESET(), .RUNTEST(), .SEL(sel1), .SHIFT(sh_raw1),
++        .TCK(tck), .TDI(), .TMS(), .UPDATE(), .TDO(tdo1)
++    );
++    BSCANE2 #(.JTAG_CHAIN(2)) user2 (
++        .CAPTURE(cap_raw2), .DRCK(), .RESET(), .RUNTEST(), .SEL(sel2), .SHIFT(sh_raw2),
++        .TCK(), .TDI(tdi2), .TMS(), .UPDATE(), .TDO(1'b0)
++    );
++    BSCANE2 #(.JTAG_CHAIN(3)) user3 (
++        .CAPTURE(cap_raw3), .DRCK(), .RESET(), .RUNTEST(), .SEL(sel3), .SHIFT(sh_raw3),
++        .TCK(), .TDI(), .TMS(), .UPDATE(), .TDO(tdo3)
++    );
++    wire cap1 = sel1 && cap_raw1;
++    wire sh1 = sel1 && sh_raw1;
++    wire cap2 = sel2 && cap_raw2;
++    wire sh2 = sel2 && sh_raw2;
++    wire cap3 = sel3 && cap_raw3;
++    wire sh3 = sel3 && sh_raw3;
++    phk2_v3_scan_bridge bridge (.*);
++endmodule
+diff --git a/canary/fk33_prl/native/phk2_v3_mailbox.sv b/canary/fk33_prl/native/phk2_v3_mailbox.sv
+new file mode 100644
+index 0000000..12dd8de
+--- /dev/null
++++ b/canary/fk33_prl/native/phk2_v3_mailbox.sv
+@@ -0,0 +1,131 @@
++`timescale 1ns/1ps
++// Dedicated PHK profile. A command always replies before the host sends the next.
++module phk2_v3_mailbox (
++    input wire clk, rst,
++    input wire cmd_valid, output wire cmd_ready,
++    input wire [7:0] cmd_opcode,
++    input wire [15:0] cmd_sequence, cmd_length,
++    input wire [1151:0] cmd_payload,
++    output wire tx_valid, input wire tx_ready, output wire [7:0] tx_data,
++    output wire frame_done, output wire digest_pending
++);
++    localparam [7:0] HELLO=8'h01, OPEN=8'h30, PUT=8'h31, TAKE=8'h32, CANCEL=8'h33;
++    localparam [15:0] BAD_OP=1, BAD_LEN=2, STALE=4, BUSY=5, DUPLICATE=8, NOT_READY=9;
++    localparam [1:0] COMMAND=0, START_FRAME=1, SEND_FRAME=2;
++    reg [1:0] state;
++    reg [7:0] reply_opcode;
++    reg [15:0] reply_sequence, reply_length;
++    reg [447:0] reply;
++    reg reply_error;
++    reg [63:0] generation, last_sequence;
++    reg pending, armed;
++
++    wire [63:0] requested_gen = cmd_payload[0+:64];
++    wire [63:0] requested_seq = cmd_payload[64+:64];
++    wire accept = cmd_valid && cmd_ready;
++    wire generation_matches = armed && requested_gen == generation;
++    wire same_slot = generation_matches && requested_seq != 0 && requested_seq == last_sequence;
++    wire open_generation = accept && cmd_opcode == OPEN && cmd_length == 40 &&
++                           requested_gen > generation && cmd_payload[64+:256] != 0;
++    wire cancel_slot = accept && cmd_opcode == CANCEL && cmd_length == 16 && same_slot && pending;
++    wire put_valid = accept && cmd_opcode == PUT && cmd_length == 144 &&
++                     generation_matches && !pending && requested_seq > last_sequence;
++    wire req_ready, rsp_valid;
++    wire [447:0] rsp;
++    wire take_slot = accept && cmd_opcode == TAKE && cmd_length == 16 && same_slot && pending && rsp_valid;
++
++    assign cmd_ready = state == COMMAND && !rst;
++    assign digest_pending = pending;
++    fk33_v3_digest_canary digest (
++        .clk(clk), .rst(rst), .cancel(open_generation || cancel_slot),
++        .active_generation(generation), .req_valid(put_valid), .req_ready(req_ready), .req(cmd_payload),
++        .rsp_valid(rsp_valid), .rsp_ready(take_slot), .rsp(rsp)
++    );
++
++    wire enc_ready;
++    phk2_protocol_response_encoder #(.MAX_PAYLOAD(56)) frame (
++        .clk(clk), .rst(rst), .start(state == START_FRAME), .ready(enc_ready),
++        .request_opcode(reply_opcode), .error_response(reply_error),
++        .sequence_id(reply_sequence), .payload_length(reply_length), .payload(reply),
++        .tx_valid(tx_valid), .tx_ready(tx_ready), .tx_data(tx_data),
++        .busy(), .done(frame_done), .length_error()
++    );
++
++    task automatic refuse(input [15:0] reason);
++        begin
++            reply_error <= 1;
++            reply_length <= 2;
++            reply <= {432'b0, reason};
++        end
++    endtask
++
++    always @(posedge clk) begin
++        if (rst) begin
++            generation <= 0;
++            last_sequence <= 0;
++            pending <= 0;
++            armed <= 0;
++            state <= COMMAND;
++            reply_opcode <= 0;
++            reply_sequence <= 0;
++            reply_length <= 0;
++            reply <= 0;
++            reply_error <= 0;
++        end else begin
++            if (state == START_FRAME && enc_ready) state <= SEND_FRAME;
++            if (state == SEND_FRAME && frame_done) state <= COMMAND;
++            if (accept) begin
++                state <= START_FRAME;
++                reply_opcode <= cmd_opcode;
++                reply_sequence <= cmd_sequence;
++                reply_length <= 0;
++                reply <= 0;
++                reply_error <= 0;
++                case (cmd_opcode)
++                    HELLO: if (cmd_length != 0) refuse(BAD_LEN);
++                        else begin
++                            reply_length <= 14;
++                            reply[111:0] <= {32'h00000100, 16'd56, 16'd1, 16'd144, 16'h0301, 8'd0, 8'd1};
++                        end
++                    OPEN: if (cmd_length != 40) refuse(BAD_LEN);
++                        else if (!open_generation) refuse(STALE);
++                        else begin
++                            generation <= requested_gen;
++                            armed <= 1;
++                            last_sequence <= 0;
++                            pending <= 0;
++                            reply_length <= 40;
++                            reply[319:0] <= cmd_payload[319:0];
++                        end
++                    PUT: if (cmd_length != 144) refuse(BAD_LEN);
++                        else if (!generation_matches) refuse(STALE);
++                        else if (requested_seq <= last_sequence) refuse(DUPLICATE);
++                        else if (pending || !req_ready) refuse(BUSY);
++                        else begin
++                            last_sequence <= requested_seq;
++                            pending <= 1;
++                            reply_length <= 16;
++                            reply[127:0] <= cmd_payload[127:0];
++                        end
++                    TAKE: if (cmd_length != 16) refuse(BAD_LEN);
++                        else if (!same_slot) refuse(STALE);
++                        else if (!pending || !rsp_valid) refuse(NOT_READY);
++                        else begin
++                            pending <= 0;
++                            reply_length <= 56;
++                            reply <= rsp;
++                        end
++                    CANCEL: if (cmd_length != 16) refuse(BAD_LEN);
++                        else if (!same_slot || !pending) refuse(STALE);
++                        else begin
++                            pending <= 0;
++                            armed <= 0;
++                            reply_length <= 16;
++                            reply[127:0] <= cmd_payload[127:0];
++                        end
++                    default: refuse(BAD_OP);
++                endcase
++            end
++        end
++    end
++endmodule
+diff --git a/canary/fk33_prl/native/phk2_v3_scan_bridge.sv b/canary/fk33_prl/native/phk2_v3_scan_bridge.sv
+new file mode 100644
+index 0000000..720cc78
+--- /dev/null
++++ b/canary/fk33_prl/native/phk2_v3_scan_bridge.sv
+@@ -0,0 +1,122 @@
++`timescale 1ns/1ps
++module phk2_v3_scan_bridge #(
++    parameter integer FIFO_BITS = 9
++) (
++    input wire core_clk, core_rst, tck,
++    input wire cap1, sh1, cap2, sh2, cap3, sh3, tdi2,
++    output wire tdo1, tdo3
++);
++    // USER2 sends one complete PHK frame LSB first. USER1 always shifts 70 bytes:
++    // a PHK response followed by zeros. USER3 bit 1 exposes a complete slot.
++    localparam [6:0] SLOT_BYTES = 70;
++    (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [1:0] scan_rst = 2'b11;
++    always @(posedge tck or posedge core_rst)
++        if (core_rst) scan_rst <= 2'b11;
++        else scan_rst <= {scan_rst[0], 1'b0};
++
++    reg [6:0] rx_shift = 0;
++    reg [2:0] rx_bits = 0, tx_bits = 0;
++    reg overrun = 0;
++    wire rx_full, rx_empty, tx_full, tx_empty;
++    wire [7:0] rx_data, tx_data;
++    wire [FIFO_BITS:0] tx_read_count, tx_write_count;
++    wire rx_byte = sh2 && !cap2 && rx_bits == 7;
++    wire tx_byte = sh1 && !cap1 && tx_bits == 7 && !tx_empty;
++
++    always @(posedge tck) begin
++        if (scan_rst[1]) begin
++            rx_bits <= 0;
++            rx_shift <= 0;
++            tx_bits <= 0;
++            overrun <= 0;
++        end else begin
++            if (cap2) rx_bits <= 0;
++            else if (sh2) begin
++                rx_bits <= rx_bits + 1'b1;
++                rx_shift <= {tdi2, rx_shift[6:1]};
++                if (rx_byte && rx_full) overrun <= 1;
++            end
++            if (cap1) tx_bits <= 0;
++            else if (sh1) tx_bits <= tx_bits + 1'b1;
++        end
++    end
++    // FWFT stays on the current byte until bit 7 is shifted. Capture never
++    // pops a byte. In particular there is no speculative next-byte consumption.
++    assign tdo1 = !tx_empty && !scan_rst[1] ? tx_data[tx_bits] : 1'b0;
++
++    wire decoder_ready, decoder_fault;
++    wire cmd_valid, cmd_ready, endpoint_ready;
++    wire [7:0] opcode;
++    wire [15:0] sequence_id, length;
++    wire [1151:0] payload;
++    phk2_async_fifo #(.WIDTH(8), .ADDR_BITS(FIFO_BITS), .GUARD_XPM_RESET(1)) input_fifo (
++        .wr_clk(tck), .wr_arst(scan_rst[1]), .wr_en(rx_byte && !scan_rst[1] && !rx_full),
++        .wr_data({tdi2, rx_shift}), .wr_full(rx_full), .wr_count(),
++        .rd_clk(core_clk), .rd_arst(core_rst), .rd_en(!rx_empty && decoder_ready),
++        .rd_data(rx_data), .rd_empty(rx_empty), .rd_count()
++    );
++    phk2_protocol_decoder #(.MAX_PAYLOAD(144)) decoder (
++        .clk(core_clk), .rst(core_rst), .byte_valid(!rx_empty), .byte_ready(decoder_ready), .byte_data(rx_data),
++        .cmd_valid(cmd_valid), .cmd_ready(cmd_ready), .cmd_opcode(opcode), .cmd_sequence(sequence_id),
++        .cmd_length(length), .cmd_payload(payload), .sticky_error(decoder_fault), .error_code()
++    );
++
++    wire frame_done, digest_pending, wire_valid;
++    wire [7:0] wire_data;
++    reg [6:0] stored_bytes;
++    reg padding;
++    wire write_byte = !tx_full && (padding || wire_valid);
++
++    (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [1:0] overrun_core = 0;
++    always @(posedge core_clk)
++        if (core_rst) overrun_core <= 0;
++        else overrun_core <= {overrun_core[0], overrun};
++
++    wire link_ready = tx_write_count == 0 && !padding && !decoder_fault && !overrun_core[1];
++    assign cmd_ready = endpoint_ready && link_ready;
++    phk2_v3_mailbox endpoint (
++        .clk(core_clk), .rst(core_rst), .cmd_valid(cmd_valid && link_ready),
++        .cmd_ready(endpoint_ready), .cmd_opcode(opcode), .cmd_sequence(sequence_id),
++        .cmd_length(length), .cmd_payload(payload), .tx_valid(wire_valid),
++        .tx_ready(!tx_full && !padding), .tx_data(wire_data),
++        .frame_done(frame_done), .digest_pending(digest_pending)
++    );
++    always @(posedge core_clk) begin
++        if (core_rst) begin
++            stored_bytes <= 0;
++            padding <= 0;
++        end else if (frame_done) begin
++            padding <= stored_bytes < SLOT_BYTES;
++            if (stored_bytes == SLOT_BYTES) stored_bytes <= 0;
++        end else if (write_byte) begin
++            if (padding && stored_bytes == SLOT_BYTES - 1'b1) begin
++                stored_bytes <= 0;
++                padding <= 0;
++            end else stored_bytes <= stored_bytes + 1'b1;
++        end
++    end
++
++    phk2_async_fifo #(.WIDTH(8), .ADDR_BITS(FIFO_BITS), .GUARD_XPM_RESET(1)) output_fifo (
++        .wr_clk(core_clk), .wr_arst(core_rst), .wr_en(write_byte), .wr_data(padding ? 8'b0 : wire_data),
++        .wr_full(tx_full), .wr_count(tx_write_count),
++        .rd_clk(tck), .rd_arst(scan_rst[1]), .rd_en(tx_byte && !scan_rst[1]),
++        .rd_data(tx_data), .rd_empty(tx_empty), .rd_count(tx_read_count)
++    );
++    // Async levels only. The complete-slot check uses the local read count.
++    (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [1:0] status_meta = 0, status_sync = 0;
++    reg [31:0] status_shift = 0;
++    always @(posedge tck) begin
++        if (scan_rst[1]) begin
++            status_meta <= 0;
++            status_sync <= 0;
++            status_shift <= 0;
++        end else begin
++            status_meta <= {decoder_fault, digest_pending};
++            status_sync <= status_meta;
++            if (cap3) status_shift <= {27'b0, overrun, 1'b0, status_sync[1],
++                                        (!tx_empty && tx_read_count == SLOT_BYTES), status_sync[0]};
++            else if (sh3) status_shift <= {1'b0, status_shift[31:1]};
++        end
++    end
++    assign tdo3 = status_shift[0];
++endmodule
+diff --git a/canary/fk33_prl/native/replay.py b/canary/fk33_prl/native/replay.py
+new file mode 100644
+index 0000000..97a1432
+--- /dev/null
++++ b/canary/fk33_prl/native/replay.py
+@@ -0,0 +1,161 @@
++"""Replay an open Stage8 producer through native RTL and the V5.3 wire codec.
++
++No pool connection or device access is available here. The recorded reply is a
++local fixture and never becomes a LIVE or REAL_POOL_HIT receipt.
++"""
++import argparse
++import hashlib
++import importlib.util
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++from test_native import sim, demand
++from archived_proof import ArchivedProof
++from canary import Work, uint256
++from native_client import NativeCanary, PhkMailbox
++from qualify import oracle
++
++EXTRACTOR = "d744fd2a1302c29eece9ad61cf3d13dd7f1f111d9501e9928f7d21bfe3fae830"
++DOTNET = "01d89e0a0191052bfea616cd4ce624c8faf13b05bbddf7f64499c23e2a9d9269"
++ENCODER = "c06f342ce8b8968bb0324eeefeece8e9b72542972bdf0269c5a4cd9375550cda"
++BROKER = {
++    "broker.py": "7cbba9515b80946d631d0b387e18470cd6a0ea11c9e40d97880ea856a0f262ba",
++    "common.py": "0c5ba087d2a890c92d4a7dc8baaf3db29bf5bc08f6646b97f1f29c4fb629d9c7",
++    "upstream/broker.py": "31314de682fce41ae9e7b4cfb6c2d2a1e24fe94b90389d1c4d628f01e7ce083e",
++}
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def require_pin(path, digest):
++    demand(sha(path.read_bytes()) == digest, f"input pin mismatch: {path.name}")
++
++
++def encode_job(job):
++    return hashlib.sha256(json.dumps(job, sort_keys=True, separators=(",", ":")).encode()).digest()
++
++
++def extract_again(exe, fixture, output):
++    require_pin(exe, EXTRACTOR)
++    meta = json.loads((fixture / "case.json").read_text())
++    target = meta["adjusted_target_hex"]
++    proof = fixture / "plainproof.bin"
++    trace = subprocess.run(
++        [exe, proof, meta["header"], meta["config_hex"], target, meta["a_root"], meta["bt_root"]],
++        cwd=output, capture_output=True, text=True, timeout=8, check=True,
++    )
++    (output / "open-extractor.log").write_text(trace.stdout + trace.stderr)
++    demand((output / "operands.hex").read_bytes() == (fixture / "operands.hex").read_bytes(),
++           "pinned open producer emitted different operands")
++    context = dict(line.split("=", 1) for line in (output / "stage8-context.txt").read_text().splitlines())
++    for field in ("a_root", "bt_root", "a_seed", "jackpot_hash", "pool_hit"):
++        demand(context[field] == meta[field], f"open producer changed {field}")
++    return meta
++
++
++def load_broker(root):
++    for name, digest in BROKER.items():
++        require_pin(root / name, digest)
++    sys.path.insert(0, str(root))
++    try:
++        spec = importlib.util.spec_from_file_location("retained_v53_broker", root / "broker.py")
++        module = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(module)
++        return module
++    finally:
++        sys.path.pop(0)
++
++
++def match_ack(ack, request_id, wire_digest):
++    demand(ack.get("scope") == "offline-only" and type(ack.get("id")) is int
++           and ack["id"] == request_id and ack.get("wire_sha256") == wire_digest
++           and ack.get("result") is True and ack.get("error") is None,
++           "offline submit acknowledgment did not match the reserved wire")
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    for name in ("sim", "oracle", "fixture", "stock", "extractor", "dotnet", "encoder", "broker", "output"):
++        parser.add_argument(name, type=lambda s: Path(s).resolve())
++    args = parser.parse_args()
++    args.output.mkdir(mode=0o700)
++    for binary, digest in ((args.dotnet, DOTNET), (args.encoder, ENCODER)):
++        require_pin(binary, digest)
++    archived = ArchivedProof(args.fixture, args.stock)
++    meta = extract_again(args.extractor, args.fixture, args.output)
++    source = archived.actual_work
++    digest, = oracle(args.oracle, [(source.key, source.transcript)])
++    demand(digest == archived.digest and uint256(digest) > uint256(source.target), "archived result is not a miss")
++
++    v53 = load_broker(args.broker)
++    base = int(meta["adjusted_target_hex"], 16) // 65536
++    original = dict(job_id="offline-archived-target", cert_version=3, height=meta["height"],
++                    header=meta["header"], target=f"{base:064x}")
++    synthetic = dict(original, job_id="offline-easy-target", target=f"{((1 << 240) - 1):064x}")
++    original_snapshot = v53.derive_job(original)
++    snapshot = v53.derive_job(synthetic)
++    demand(original_snapshot["adjusted_target_hex"] == meta["adjusted_target_hex"]
++           and snapshot["config_hex"] == meta["config_hex"], "retained V5.3 target/profile mismatch")
++    forced = Work(source.key, source.transcript, bytes.fromhex(snapshot["adjusted_target_hex"])[::-1])
++
++    with sim(args.sim, "open-producer") as run:
++        ng = NativeCanary(PhkMailbox(run.scan), lambda key, msg: oracle(args.oracle, [(key, msg)])[0])
++        ng.open_job(11, encode_job(original))
++        ng.put(source)
++        demand(ng.take() is None, "original target falsely won")
++        ng.open_job(12, encode_job(synthetic))
++        ng.put(forced)
++        hit = ng.take()
++        demand(hit is not None and hit.digest == digest and hit.generation == 12,
++               "synthetic native share did not match the exact extracted proof")
++        valid, _ = archived.stock.verify_plain_proof_v3(archived.header, archived.plain, 0x207fffff)
++        demand(valid and ng.job_digest == encode_job(synthetic), "wrong proof or job generation before encode")
++        proof = ng.host.prepare_proof(hit, archived.proof, lambda raw: forced if raw == archived.proof else None)
++
++    proof_file = args.output / "replay-plainproof.bin"
++    proof_file.write_bytes(proof)
++    wire_file = args.output / "offline-submit.raw"
++    encoded = subprocess.run(
++        [args.dotnet, args.encoder, "4", synthetic["job_id"], proof_file, wire_file],
++        cwd=args.output, capture_output=True, text=True, timeout=8, check=True,
++        env={**os.environ, "DOTNET_CLI_HOME": str(args.output / "dotnet-home"),
++             "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1", "DOTNET_CLI_TELEMETRY_OPTOUT": "1"},
++    )
++    (args.output / "encoder.log").write_text(encoded.stdout + encoded.stderr)
++    raw = wire_file.read_bytes()
++    wire = v53.outbound_request({"raw_request": raw, "request_id": 4})
++    peer = v53.original.parse_submit_raw(wire)
++    demand(peer["proof"] == proof and peer["request_id"] == 4 and peer["job_id"] == synthetic["job_id"]
++           and v53.target_hit(digest.hex(), synthetic) and not v53.target_hit(digest.hex(), original),
++           "wire codec or V5.3 share target mismatch")
++    wire_digest = sha(wire)
++    attempt = dict(scope="offline-only", job_sha256=encode_job(synthetic).hex(),
++                   generation=hit.generation, sequence=hit.sequence, request_id=4,
++                   proof_sha256=sha(proof), digest=digest.hex(), wire_sha256=wire_digest)
++    v53.durable_json(args.output / "OFFLINE-ATTEMPT.json", attempt, exclusive=True)
++    ack = dict(scope="offline-only", id=4, wire_sha256=wire_digest, result=True, error=None)
++    for field, value in (("id", 3), ("wire_sha256", "0" * 64), ("scope", "live")):
++        try:
++            match_ack(dict(ack, **{field: value}), 4, wire_digest)
++        except ValueError:
++            continue
++        raise ValueError(f"unexpected acceptance of corrupted acknowledgment {field}")
++    match_ack(ack, 4, wire_digest)
++    try:
++        v53.durable_json(args.output / "OFFLINE-ATTEMPT.json", attempt, exclusive=True)
++    except FileExistsError:
++        pass
++    else:
++        raise ValueError("duplicate offline reservation succeeded")
++    v53.durable_json(args.output / "OFFLINE-RECEIPT.json",
++                     dict(attempt, replay_ack=ack, submitted_to_pool=False), exclusive=True)
++    print("PEARL_V3_OPEN_REPLAY_PASS native=2 original=MISS fixture=HIT ack_controls=3 duplicate=REFUSED live_submit=0")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/canary/fk33_prl/native/run_native.sh b/canary/fk33_prl/native/run_native.sh
+new file mode 100755
+index 0000000..67ece9e
+--- /dev/null
++++ b/canary/fk33_prl/native/run_native.sh
+@@ -0,0 +1,31 @@
++#!/usr/bin/env bash
++set -euo pipefail
++if [[ $# != 8 ]]; then
++    echo "usage: $0 NEW_OUTPUT ORACLE ARCHIVED_FIXTURE STOCK_LIBRARY EXTRACTOR DOTNET ENCODER V53_DIRECTORY" >&2
++    exit 2
++fi
++d="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
++root="$(cd -- "$d/../../.." && pwd)"
++out="$(realpath -m -- "$1")"
++umask 077
++mkdir -- "$out"
++cpu="$(python3 -c 'import os; print(min(os.sched_getaffinity(0)))')"
++timeout --kill-after=3s 55s taskset -c "$cpu" nice -n 12 bash -ec '
++    ulimit -v 2097152
++    root="$1"; d="$2"; out="$3"; shift 3
++    # .NET reserves a large virtual arena even for the tiny encoder.
++    export DOTNET_GCHeapHardLimit=0x10000000 DOTNET_gcServer=0 DOTNET_GCConserveMemory=9
++    cd -- "$root"
++    mapfile -t sources < <(tclsh <<TCL
++source [file join [pwd] canary/fk33_prl/native/es1_sources.tcl]
++foreach item \$phk_native_rtl {puts \$item}
++TCL
++    )
++    [[ ${#sources[@]} == 10 ]]
++    iverilog -g2012 -DPHK2_SIM -s tb_native -o "$out/native.vvp" "${sources[@]}" "$d/tb_native.sv"
++    iverilog -g2012 -DSYNTHESIS -s tb_xpm_reset_guard -o "$out/xpm-guard.vvp" \
++        rtl/phk2_board/phk2_async_fifo.sv "$d/tb_xpm_reset_guard.sv"
++    vvp "$out/xpm-guard.vvp"
++    python3 -B "$d/test_native.py" "$out/native.vvp" fixtures/phk2-host-runtime/authoritative-vector-001 "$1"
++    python3 -B "$d/replay.py" "$out/native.vvp" "$@" "$out/open-replay"
++' sidecar "$root" "$d" "$out" "${@:2}" 2>&1 | tee "$out/run.log"
+diff --git a/canary/fk33_prl/native/tb_native.sv b/canary/fk33_prl/native/tb_native.sv
+new file mode 100644
+index 0000000..072d378
+--- /dev/null
++++ b/canary/fk33_prl/native/tb_native.sv
+@@ -0,0 +1,63 @@
++`timescale 1ns/1ps
++module BSCANE2 #(parameter integer JTAG_CHAIN=1)(
++    output wire CAPTURE, DRCK, RESET, RUNTEST, SEL, SHIFT, TCK, TDI, TMS, UPDATE,
++    input wire TDO
++);
++    assign {RESET, RUNTEST, TMS, UPDATE} = 0;
++    assign TCK = tb_native.tck;
++    assign CAPTURE = tb_native.capture;
++    assign SHIFT = tb_native.shift;
++    assign SEL = tb_native.chain == JTAG_CHAIN;
++    assign DRCK = TCK && SEL;
++    assign TDI = tb_native.tdi;
++    assign tb_native.tdo[JTAG_CHAIN] = TDO;
++endmodule
++
++module tb_native;
++    reg core_clk = 0;
++    always #3 core_clk = !core_clk;
++    reg tck = 0, capture = 0, shift = 0, tdi = 0;
++    wire [3:1] tdo;
++    integer chain = 0;
++    phk2_fk33_v3_top dut (.clk_p(core_clk), .clk_n(!core_clk));
++    reg [1263:0] tx, rx;
++    integer commands, count, parsed, i;
++    reg [8191:0] line;
++    task automatic tick;
++        begin
++            #4 tck = 1;
++            #4 tck = 0;
++        end
++    endtask
++    initial begin
++        repeat (20) tick();
++        commands = 0;
++        while ($fgets(line, 32'h80000000) != 0) begin
++            parsed = $sscanf(line, "%d %d %h", chain, count, tx);
++            if (parsed == 1 && chain == 0) begin
++                $display("SCAN_TERMINAL commands=%0d", commands);
++                $finish;
++            end
++            if (parsed != 3 || chain < 1 || chain > 3 || count < 1 || count > 158)
++                $fatal(1, "invalid simulation scan command");
++            rx = 0;
++            capture = 1;
++            tick();
++            capture = 0;
++            shift = 1;
++            for (i = 0; i < 8*count; i = i + 1) begin
++                tdi = tx[i];
++                #1;
++                rx[i] = tdo[chain];
++                tick();
++            end
++            shift = 0;
++            chain = 0;
++            repeat (4) tick();
++            commands = commands + 1;
++            $display("SCAN_REPLY %h", rx);
++            $fflush();
++        end
++        $fatal(1, "missing terminal command");
++    end
++endmodule
+diff --git a/canary/fk33_prl/native/tb_xpm_reset_guard.sv b/canary/fk33_prl/native/tb_xpm_reset_guard.sv
+new file mode 100644
+index 0000000..43032b3
+--- /dev/null
++++ b/canary/fk33_prl/native/tb_xpm_reset_guard.sv
+@@ -0,0 +1,48 @@
++// Compile with SYNTHESIS. This stub tests wrapper gating only.
++module xpm_fifo_async #(
++    parameter CDC_SYNC_STAGES=2, DOUT_RESET_VALUE="0", ECC_MODE="no_ecc", FIFO_MEMORY_TYPE="auto",
++    FIFO_READ_LATENCY=0, FIFO_WRITE_DEPTH=512, FULL_RESET_VALUE=0, PROG_EMPTY_THRESH=5,
++    PROG_FULL_THRESH=507, RD_DATA_COUNT_WIDTH=10, READ_DATA_WIDTH=8, READ_MODE="fwft",
++    RELATED_CLOCKS=0, SIM_ASSERT_CHK=1, USE_ADV_FEATURES="0707", WAKEUP_TIME=0,
++    WRITE_DATA_WIDTH=8, WR_DATA_COUNT_WIDTH=10
++) (
++    output dbiterr, empty, full, overflow, prog_empty, prog_full, almost_empty, almost_full,
++    output data_valid, rd_rst_busy, wr_rst_busy, sbiterr, underflow, wr_ack,
++    output [READ_DATA_WIDTH-1:0] dout, output [RD_DATA_COUNT_WIDTH-1:0] rd_data_count,
++    output [WR_DATA_COUNT_WIDTH-1:0] wr_data_count,
++    input [WRITE_DATA_WIDTH-1:0] din, input injectdbiterr, injectsbiterr,
++    input rd_clk, rd_en, rst, sleep, wr_clk, wr_en
++);
++    assign {dbiterr, empty, full, overflow, prog_empty, prog_full, almost_empty, almost_full,
++            data_valid, sbiterr, underflow, wr_ack} = 0;
++    assign dout = 0;
++    assign rd_data_count = 0;
++    assign wr_data_count = 0;
++    assign rd_rst_busy = rst;
++    assign wr_rst_busy = rst;
++endmodule
++
++module tb_xpm_reset_guard;
++    reg rst = 1;
++    wire full, empty, legacy_full, legacy_empty;
++    phk2_async_fifo #(.GUARD_XPM_RESET(1)) candidate (
++        .wr_clk(1'b0), .wr_arst(rst), .wr_en(1'b1), .wr_data(8'b0), .wr_full(full), .wr_count(),
++        .rd_clk(1'b0), .rd_arst(rst), .rd_en(1'b1), .rd_data(), .rd_empty(empty), .rd_count()
++    );
++    phk2_async_fifo legacy (
++        .wr_clk(1'b0), .wr_arst(rst), .wr_en(1'b1), .wr_data(8'b0), .wr_full(legacy_full), .wr_count(),
++        .rd_clk(1'b0), .rd_arst(rst), .rd_en(1'b1), .rd_data(), .rd_empty(legacy_empty), .rd_count()
++    );
++    initial begin
++        #1;
++        if ({full,empty,candidate.fifo_i.wr_en,candidate.fifo_i.rd_en} !== 4'b1100 ||
++            {legacy_full,legacy_empty,legacy.fifo_i.wr_en,legacy.fifo_i.rd_en} !== 4'b0011)
++            $fatal(1, "guarded or legacy reset strobes differ");
++        rst=0;
++        #1;
++        if ({full,empty,candidate.fifo_i.wr_en,candidate.fifo_i.rd_en} !== 4'b0011)
++            $fatal(1, "XPM reset-busy guard failed to release");
++        $display("XPM_RESET_GUARD_STUB_PASS candidate_hold legacy_unchanged release");
++        $finish;
++    end
++endmodule
+diff --git a/canary/fk33_prl/native/test_native.py b/canary/fk33_prl/native/test_native.py
+new file mode 100644
+index 0000000..8508e4f
+--- /dev/null
++++ b/canary/fk33_prl/native/test_native.py
+@@ -0,0 +1,166 @@
++"""Run the host against the real PHK board RTL and its simulated USER scans."""
++import argparse
++from collections import Counter
++from contextlib import contextmanager
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++HERE = Path(__file__).resolve().parent
++sys.path[:0] = [str(HERE.parent), str(HERE.parents[2] / "tools/phk2_host")]
++from board_protocol import ErrorCode, request
++from native_client import CANCEL, HELLO, JOB, OPEN, PUT, TAKE, NativeCanary, PhkMailbox
++from qualify import captured_work, oracle
++from canary import REQUEST, Work, uint256
++
++
++class Simulation:
++    def __init__(self, image, log):
++        self.log = log
++        self.proc = subprocess.Popen(["vvp", image], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
++        self.counts = Counter()
++
++    def scan(self, chain, data):
++        self.proc.stdin.write(f"{chain} {len(data)} {data[::-1].hex()}\n")
++        self.proc.stdin.flush()
++        line = self.proc.stdout.readline()
++        if not line.startswith("SCAN_REPLY "):
++            raise RuntimeError(f"simulator failed during USER{chain}: {line!r}")
++        self.counts[chain] += 1
++        return int(line[11:], 16).to_bytes(158, "little")[:len(data)]
++
++    def finish(self):
++        self.proc.stdin.write("0\n")
++        self.proc.stdin.flush()
++        line = self.proc.stdout.readline()
++        expected = f"SCAN_TERMINAL commands={sum(self.counts.values())}"
++        if line.strip() != expected or self.proc.wait(timeout=2) != 0:
++            raise ValueError("missing exact VVP terminal")
++        print(self.log, expected, dict(self.counts), flush=True)
++
++
++@contextmanager
++def sim(image, name):
++    run = Simulation(image, name)
++    try:
++        yield run
++        run.finish()
++    finally:
++        if run.proc.poll() is None:
++            run.proc.kill()
++            run.proc.wait(timeout=2)
++        run.proc.stdin.close()
++        run.proc.stdout.close()
++
++
++def demand(condition, detail):
++    if not condition:
++        raise ValueError(detail)
++
++
++def verdict(control, detail):
++    try:
++        control()
++    except RuntimeError as exc:
++        demand(detail in str(exc), "wrong refusal")
++        return
++    raise ValueError("negative control did not refuse")
++
++
++def frame_controls(image, data, expected):
++    with sim(image, "backpressure") as run:
++        mailbox = PhkMailbox(run.scan)
++        job = JOB.pack(4, hashlib.sha256(b"profile-test").digest())
++        demand(mailbox.exchange(OPEN, job) == job, "bad OPEN")
++        run.scan(2, request(PUT, 500, data))
++        for _ in range(mailbox.polls):
++            if mailbox.status() == 3:
++                break
++        else:
++            raise ValueError("PUT reply did not commit")
++        # Deliberately queue a CANCEL while the PUT ACK holds the output slot.
++        run.scan(2, request(CANCEL, 501, data[:16]))
++        demand(mailbox.status() == 3, "CANCEL overtook blocked reply")
++        first = mailbox.read_slot()
++        demand(first.sequence == 500 and first.payload == data[:16], "PUT ack lost under pressure")
++        second = mailbox.read_slot()
++        demand(second.sequence == 501 and second.payload == data[:16], "CANCEL not admitted after drain")
++        demand(mailbox.request(TAKE, data[:16])[0] == ErrorCode.STALE_JOB, "canceled result escaped")
++
++        new_job = JOB.pack(5, hashlib.sha256(b"fresh-profile-test").digest())
++        demand(mailbox.exchange(OPEN, new_job) == new_job, "new generation refused")
++        new_data = (5).to_bytes(8, "little") + data[8:]
++        demand(mailbox.exchange(PUT, new_data) == new_data[:16], "replacement PUT")
++        newer = (6).to_bytes(8, "little") + new_data[8:]
++        demand(mailbox.request(PUT, newer)[0] == ErrorCode.STALE_JOB, "future generation accepted before OPEN")
++        seq2 = (2).to_bytes(8, "little")
++        demand(mailbox.request(PUT, new_data[:8] + seq2 + new_data[16:])[0] == ErrorCode.BUSY, "pending slot overwritten")
++        demand(mailbox.request(PUT, new_data)[0] == ErrorCode.DUPLICATE_START, "duplicate work admitted")
++        demand(mailbox.request(CANCEL, new_data[:8] + seq2)[0] == ErrorCode.STALE_JOB, "wrong cookie canceled current work")
++        demand(mailbox.request(CANCEL, new_data[:15])[0] == ErrorCode.BAD_LENGTH, "short CANCEL accepted")
++        demand(mailbox.request(OPEN, job)[0] == ErrorCode.STALE_JOB, "old generation reopened")
++        got = mailbox.exchange(TAKE, new_data[:16])
++        demand(got[16:48] == expected, "result changed under stale/cancel/busy traffic")
++        demand(mailbox.request(TAKE, new_data[:16])[0] == ErrorCode.NOT_READY, "reply replayed")
++
++        new_data = new_data[:8] + seq2 + new_data[16:]
++        mailbox.exchange(PUT, new_data)
++        next_job = JOB.pack(6, job[8:])
++        mailbox.exchange(OPEN, next_job)
++        demand(mailbox.request(TAKE, new_data[:16])[0] == ErrorCode.STALE_JOB, "retired generation escaped")
++        demand(mailbox.request(PUT, next_job[:8] + new_data[8:-1])[0] == ErrorCode.BAD_LENGTH, "143-byte request accepted")
++        demand(mailbox.exchange(PUT, newer) == newer[:16], "fresh generation failed after retirement")
++        demand(mailbox.exchange(TAKE, newer[:16])[16:48] == expected, "reuse digest mismatch")
++
++    basic = request(HELLO, 1)
++    for name, broken in (
++        ("bad_version", basic[:2] + b"\x02" + basic[3:]),
++        ("bad_crc", basic[:-1] + bytes([basic[-1] ^ 1])),
++        ("overlength", request(PUT, 1, bytes(145))[:10]),
++    ):
++        with sim(image, name) as run:
++            mailbox = PhkMailbox(run.scan)
++            run.scan(2, broken)
++            status = run.scan(3, bytes(4))
++            demand(status[0] == 4, f"{name} did not latch exclusively a framing error")
++            verdict(lambda: mailbox.exchange(HELLO), "transport fault")
++            demand(mailbox.failed, "host did not retire malformed transport")
++
++
++def main():
++    p = argparse.ArgumentParser()
++    p.add_argument("image", type=Path)
++    p.add_argument("fixture", type=Path)
++    p.add_argument("oracle", type=Path)
++    args = p.parse_args()
++    key, blocks, prior = captured_work(args.fixture)
++    inputs = [(key, block) for block in blocks]
++    digests = oracle(args.oracle, inputs)
++    demand(b"".join(digests) == prior, "independent digest oracle mismatch")
++    lookup = dict(zip(inputs, digests, strict=True))
++    cases = []
++    for block, digest in zip(blocks, digests, strict=True):
++        for delta in (-1, 0, 1):
++            work = Work(key, block, (uint256(digest) + delta).to_bytes(32, "little"))
++            cases.append((work, delta >= 0))
++    with sim(args.image, "main") as run:
++        host = NativeCanary(PhkMailbox(run.scan), lambda key, block: lookup[key, block])
++        host.open_job(4, hashlib.sha256(b"historical-PHK-capture").digest())
++        hits = 0
++        for work, hit in cases:
++            host.put(work)
++            got = host.take()
++            demand((got is not None) == hit, "unexpected native hit verdict")
++            hits += got is not None
++        demand((len(cases), hits) == (60, 40), "wrong native census")
++    first = cases[0][0]
++    frame_controls(args.image, REQUEST.pack(4, 1, first.key, first.transcript, first.target), digests[0])
++    print(json.dumps({"state": "NATIVE_RTL_PASS", "verified_replies": 60, "hits": 40,
++                      "misses": 20, "independently_reconstructed_transcripts": 20},
++                     sort_keys=True))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/rtl/phk2_board/phk2_async_fifo.sv b/rtl/phk2_board/phk2_async_fifo.sv
+index 510655f..2a87427 100644
+--- a/rtl/phk2_board/phk2_async_fifo.sv
++++ b/rtl/phk2_board/phk2_async_fifo.sv
+@@ -1,14 +1,18 @@
+ `timescale 1ns/1ps
+ // PHK2 async FIFO wrapper: XPM in FPGA builds, Gray-pointer model in RTL sim.
+-module phk2_async_fifo #(parameter integer WIDTH=8, parameter integer ADDR_BITS=9)(
++module phk2_async_fifo #(parameter integer WIDTH=8, parameter integer ADDR_BITS=9, parameter integer GUARD_XPM_RESET=0)(
+  input wire wr_clk,input wire wr_arst,input wire wr_en,input wire [WIDTH-1:0] wr_data,output wire wr_full,output wire [ADDR_BITS:0] wr_count,
+  input wire rd_clk,input wire rd_arst,input wire rd_en,output wire [WIDTH-1:0] rd_data,output wire rd_empty,output wire [ADDR_BITS:0] rd_count);
+  localparam integer DEPTH=(1<<ADDR_BITS);
+ `ifdef SYNTHESIS
+- wire [WIDTH-1:0] dout; wire [ADDR_BITS:0] wc,rc; wire unused_wr_busy,unused_rd_busy;
++ wire [WIDTH-1:0] dout; wire [ADDR_BITS:0] wc,rc; wire xpm_full, xpm_empty, xpm_wr_busy, xpm_rd_busy;
++ wire wr_enabled = wr_en && !(GUARD_XPM_RESET && xpm_wr_busy);
++ wire rd_enabled = rd_en && !(GUARD_XPM_RESET && xpm_rd_busy);
++ assign wr_full = xpm_full || (GUARD_XPM_RESET && xpm_wr_busy);
++ assign rd_empty = xpm_empty || (GUARD_XPM_RESET && xpm_rd_busy);
+  // XPM requires PROG_FULL_THRESH <= DEPTH-5 (507 for the 512-byte FIFOs).
+  xpm_fifo_async #(.CDC_SYNC_STAGES(2),.DOUT_RESET_VALUE("0"),.ECC_MODE("no_ecc"),.FIFO_MEMORY_TYPE("auto"),.FIFO_READ_LATENCY(0),.FIFO_WRITE_DEPTH(DEPTH),.FULL_RESET_VALUE(0),.PROG_EMPTY_THRESH(5),.PROG_FULL_THRESH(DEPTH-5),.RD_DATA_COUNT_WIDTH(ADDR_BITS+1),.READ_DATA_WIDTH(WIDTH),.READ_MODE("fwft"),.RELATED_CLOCKS(0),.SIM_ASSERT_CHK(1),.USE_ADV_FEATURES("0707"),.WAKEUP_TIME(0),.WRITE_DATA_WIDTH(WIDTH),.WR_DATA_COUNT_WIDTH(ADDR_BITS+1)) fifo_i(
+- .almost_empty(),.almost_full(),.data_valid(),.dbiterr(),.dout(dout),.empty(rd_empty),.full(wr_full),.overflow(),.prog_empty(),.prog_full(),.rd_data_count(rc),.rd_rst_busy(unused_rd_busy),.sbiterr(),.underflow(),.wr_ack(),.wr_data_count(wc),.wr_rst_busy(unused_wr_busy),.din(wr_data),.injectdbiterr(1'b0),.injectsbiterr(1'b0),.rd_clk(rd_clk),.rd_en(rd_en),.rst(wr_arst|rd_arst),.sleep(1'b0),.wr_clk(wr_clk),.wr_en(wr_en));
++ .almost_empty(),.almost_full(),.data_valid(),.dbiterr(),.dout(dout),.empty(xpm_empty),.full(xpm_full),.overflow(),.prog_empty(),.prog_full(),.rd_data_count(rc),.rd_rst_busy(xpm_rd_busy),.sbiterr(),.underflow(),.wr_ack(),.wr_data_count(wc),.wr_rst_busy(xpm_wr_busy),.din(wr_data),.injectdbiterr(1'b0),.injectsbiterr(1'b0),.rd_clk(rd_clk),.rd_en(rd_enabled),.rst(wr_arst|rd_arst),.sleep(1'b0),.wr_clk(wr_clk),.wr_en(wr_enabled));
+  assign rd_data=dout; assign wr_count=wc; assign rd_count=rc;
+ `else
+  reg [WIDTH-1:0] mem[0:DEPTH-1]; reg [ADDR_BITS:0] wbin=0,wgray=0,rbin=0,rgray=0;
