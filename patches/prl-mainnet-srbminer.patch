@@ -711,7 +711,7 @@ new file mode 100644
 +    def test_cuda_id_from_bdf_only(self):
 +        line = 'GPU3 [CUDA][0] [0000:27:00.0]'
 +        self.assertEqual(prl.gpu_id(line, PCI), '3')
-+        for text in ['', line+'\n'+line, line.replace('02:00','03:00')]:
++        for text in ['', line+'\n'+line, line.replace('27:00','28:00')]:
 +            with self.assertRaises(ValueError):
 +                prl.gpu_id(text, PCI)
 +
