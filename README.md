@@ -71,6 +71,7 @@ The homepage summarizes current readiness. Detailed measurements, earlier candid
 - [December 5 — clean-user build reproducibility diagnosis](docs/run-logs/2026-12-05-linux-beta-reproducibility.md)
 - [December 4 homepage snapshot and earlier engineering milestones](docs/milestones/2026-12-04-readme-history.md)
 - [Earlier November development history](docs/milestones/2026-11-28-readme-history.md)
+- [Performance measurements and hashrate methodology](docs/benchmarks.md)
 - [Changelog](CHANGELOG.md)
 - [Public logging and evidence policy](docs/logging.md)
 

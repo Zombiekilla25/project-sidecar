@@ -4,6 +4,8 @@ Project changes are recorded here when prepared for public release. This file do
 
 ## Unreleased — 2026-12-05
 
+- Add the [retained RTX 3080 performance baseline and hashrate methodology](docs/benchmarks.md), clearly separating historical observations, validated unit definitions and the pending corrected-beta measurement.
+
 - Record the [completed clean-user build diagnostic](docs/run-logs/2026-12-05-linux-beta-reproducibility.md): Cargo-directory path dependence affects Rust outputs; the targeted correction and corrected-package qualification remain open.
 - Put current Linux beta readiness and the six development workstreams at the top of the README, with precise GPU/CPU and platform scope.
 - Preserve the [previous homepage and dated measurements](docs/milestones/2026-12-04-readme-history.md) as historical evidence rather than mixing old candidate checklists with current release status.
