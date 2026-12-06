@@ -30,7 +30,7 @@ The observed search rate is for a 200-attempt fixture, not a sustained mining in
 
 ## Release state and remaining gates
 
-The package remains internal and unavailable as a public download. The remaining release work includes public-asset sanitization, exact-archive maintainer decisions and required attestations/release index, authorized production signing, full release verification, and owner publication approval. These R4 results do not qualify the separate test-only sanitization successor. No signature or publication is implied by these test results.
+The package remains internal and unavailable as a public download. Public-asset sanitization implementation and focused affected-behavior/source checks have passed on separate test-only successor `6db8ec9d…`. This does not transfer R4 native-build, installation, or physical RTX 3080 receipts: those remain bound to the exact R4 archive, and no native-build or physical receipt is bound to the successor. Remaining gates are exact-artifact technical review, rights assertions and required maintainer attestations/release index, authorized production signing, full release verification, and owner publication approval. No signature or publication is implied by these results.
 
 ## Public-data handling
 
