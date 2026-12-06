@@ -19,6 +19,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3060 12 GiB | Current PRL mainnet, incomplete 30-minute interval | partial | 689.50 | Post-warmup miner display, time-weighted 55.100 TH/s | 159.55 | 73.00 |
 | RTX 3080 10 GiB + Core i9-9900K | Private FP8 Testnet2, immediate cancellation | pass | 1,800.03 | Completed eligible work 28,544.105 FP8 H/s · Target-weighted independently accepted 20,388.666 work units/s | 13.42 | 40.00 |
 | RTX 3080 10 GiB + Core i9-9900K | Private FP8 Testnet2, bounded discard | pass | 1,819.58 | Completed eligible work 26,652.703 FP8 H/s · Target-weighted independently accepted 20,169.632 work units/s | 14.13 | 40.00 |
+| RTX 3070 8 GiB | Current PRL mainnet, incomplete 30-minute interval | partial | 689.01 | Post-warmup miner display, time-weighted 66.800 TH/s | 79.86 | 52.00 |
 
 ## Interpretation
 
