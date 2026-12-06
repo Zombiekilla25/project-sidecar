@@ -23,6 +23,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3060 12 GiB + two RTX 3070 8 GiB | Private FP8 Testnet2, shared-prover three-card run | pass | 667.60 | Aggregate target-weighted independently accepted 16,491.893 work units/s | — | 39.00 |
 | RTX 3060 Ti 8 GiB | Current PRL mainnet, 30-minute scored interval | pass | 2,157.66 | Post-warmup miner display, time-weighted 72.518 TH/s | 183.69 | 70.00 |
 | RTX 3080 10 GiB | Offline RegressionNet continuous search | pass | 300.06 | Completed search attempts 354.911 attempts/s | 92.42 | 63.00 |
+| RTX 3060 12 GiB | Historical private Testnet2 one-share canary, carrier round trip | pass | 30.07 | Private peer credited expected work / carrier round trip (one share) 17,434.582 expected work units/s | 35.80 | 42.00 |
 
 ## Current PRL share and sampling coverage
 

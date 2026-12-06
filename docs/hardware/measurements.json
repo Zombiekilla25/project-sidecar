@@ -873,6 +873,55 @@
       },
       "evidence": "aca006a61a0d6b447282fac6613912a05f325bebb7ded0fb2f516b2c3a02dba7",
       "note": "No policy-eligibility census. Each complete segment had its retained winner checked by stock code and its wrong-parent control rejected."
+    },
+    {
+      "id": "jammy-rtx3060-12g-native-first-share-r5",
+      "status": "pass",
+      "hardware": "RTX 3060 12 GiB",
+      "scope": "Historical private Testnet2 one-share canary, carrier round trip",
+      "utc": "2026-11-30",
+      "backend": "Native SM86 B200 GPU search with external proof and private GHOST peer",
+      "source": "01261da21ef201d379e501b525e1ee18fa928cc7fe8698947e9fbd0885ee2987",
+      "wall_seconds": 30.071742161992006,
+      "average_board_w": 35.79700321292792,
+      "peak_observed_temperature_c": 42.0,
+      "system_power_w": null,
+      "settings": "Jammy, selected board at 170 W, four other cards remained in production; external proof thread count unavailable",
+      "metrics": [
+        {
+          "metric": "Private peer credited expected work / carrier round trip (one share)",
+          "value": 17434.58184683336,
+          "unit": "expected work units/s"
+        }
+      ],
+      "counts": {
+        "accepted": 1,
+        "rejected": 0,
+        "attempts": 3
+      },
+      "pending": null,
+      "peer_acknowledgment_wait_ms": 29682.326,
+      "proof_time_s": null,
+      "checked_geometry": [
+        {
+          "share_bits": "1e1fffff",
+          "count": 1,
+          "shape": [
+            16,
+            16,
+            1024
+          ],
+          "assigned_base_target": "00001fffff000000000000000000000000000000000000000000000000000000",
+          "inclusive_tile_threshold": "7ffffc0000000000000000000000000000000000000000000000000000000000",
+          "single_candidate_win_probability": 0.4999997615814209,
+          "expected_units_per_share": 524288.2500001192
+        }
+      ],
+      "board_telemetry_span_s": 30.21050677698804,
+      "board_sample_count": 89,
+      "native_search_s": 0.181631568,
+      "evidence": "164997113ca7cdc5c1b3b154caf87da0e0b2ea8aa3630179e2b9058f8ad99dc7",
+      "note": "Historical one-share point estimate. The denominator begins at the carrier request and includes the peer response. Power spans the separate short guard observation, including startup and idle samples. This run cannot establish sustained model hashrate."
     }
   ]
 }
