@@ -46,6 +46,16 @@ A different fixed-work RTX 3080 fixture completed **2,048 M64×N64×K1024 attemp
 
 This fixture submitted no mining shares. Its rate is not a measured improvement over the private-mining run above. [Original fixed-work result](https://github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7356914287)
 
+## Current PearlHash mainnet — external backend diagnostic, December 6, 2026
+
+Draft [PR #50](https://github.com/Zombiekilla25/project-sidecar/pull/50) adds a separate SRBMiner-MULTI 3.9.3 backend to the published Linux source CLI (base archive SHA-256 `6db8ec9d887ac5e9f7bd629e406c9f630350b0475da6c0044c1b010177d5879b`). This mode is not in the published beta. It is distinct from the native FP8 engine.
+
+The first guarded live attempt on one RTX 3080 / Ubuntu 24.04 stopped at the 90-second observation deadline before warm-up; the service ran 102.460 s. Its 80 owned GPU-board samples peaked at 72 °C and 296.28 W. Both pool-side boundary requests succeeded at HTTP level but did not return the worker or timestamped chart points; no zero-share inference is justified. Cleanup released the process and GPU. [First attempt](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458173485)
+
+A subsequent bounded console diagnostic on the same GPU model and backend connected to Kryptex, displayed 123.56 TH/s and logged one accepted-share acknowledgement from the backend. The initial parser missed the actual output labels, causing the observation stop. The corrected adapter at commit [`e7d35e1`](https://github.com/Zombiekilla25/project-sidecar/commit/e7d35e1e8b5816ff76dd321d856a5e0f6c57def0) passed 16 focused tests. A separate five-minute warm-up plus 30-minute measurement was staged. [Diagnostic and correction](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7458280904)
+
+The short console observation is not a sustained mean, a pool-observed rate, a reconciled share count, an efficiency score, or a native FP8 measurement. It does not support a like-for-like replacement of the historical private Testnet2 scaling graphic.
+
 ## Reporting Pearl FP8 hashrate
 
 The official FP8 implementation defines a work-accounting convention: a complete eligible dense launch receives `m × n × k` effective work units, derived from the committed lottery tiles. A rate can then be calculated as:
