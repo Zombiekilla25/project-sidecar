@@ -2,13 +2,13 @@
   "schema_version": 1,
   "records": [
     {
-      "id": "octo-sm86-slot0-20261206",
+      "id": "rtx3070-arithmetic-20261206",
       "hardware": "RTX 3070 8 GiB",
       "scope": "offline arithmetic",
       "backend": "Native matrix + stock FP32 oracle",
       "source": "521e90ff2c385f5b4649ad2739e1f19c7f03df9507f2e6e113e0c32f2b2a3cf9",
       "status": "pass",
-      "settings": "Ubuntu 22.04, NVIDIA 550.142, Pentium G4400; one card at 220 W; batches 1/2/8/16/32/64",
+      "settings": "Ubuntu 22.04, NVIDIA 550.142, Pentium G4400; one card with 220 W cap; batches 1/2/8/16/32/64",
       "wall_seconds": 3.9867630004882812,
       "metrics": [
         {
@@ -87,13 +87,13 @@
       "reaped": true
     },
     {
-      "id": "octo-sm86-slot1-20261206",
+      "id": "rtx3060-arithmetic-20261206",
       "hardware": "RTX 3060 12 GiB",
       "scope": "offline arithmetic",
       "backend": "Native matrix + stock FP32 oracle",
       "source": "521e90ff2c385f5b4649ad2739e1f19c7f03df9507f2e6e113e0c32f2b2a3cf9",
       "status": "pass",
-      "settings": "Ubuntu 22.04, NVIDIA 550.142, Pentium G4400; one card at 170 W; batches 1/2/8/16/32/64",
+      "settings": "Ubuntu 22.04, NVIDIA 550.142, Pentium G4400; one card with 170 W cap; batches 1/2/8/16/32/64",
       "wall_seconds": 4.989781618118286,
       "metrics": [
         {
@@ -172,7 +172,7 @@
       "reaped": true
     },
     {
-      "id": "rgb-cold-20261206",
+      "id": "rtx3080-native-20261206",
       "hardware": "RTX 3080 10 GiB + Core i9-9900K",
       "scope": "offline FP8, fresh producer",
       "backend": "Sidecar native FP8 + fresh stock peer",
@@ -238,13 +238,13 @@
       "reaped": true
     },
     {
-      "id": "rgb-prl-warmup-20261206",
+      "id": "rtx3080-prl-warmup-20261206",
       "hardware": "RTX 3080 10 GiB",
       "scope": "mainnet PRL, incomplete warm-up",
       "backend": "SRBMiner-MULTI 3.9.3",
       "source": "e7d35e1",
       "status": "partial",
-      "settings": "Ubuntu 24.04, one card at 340 W; 75 \u00b0C guard",
+      "settings": "Ubuntu 24.04, one card with 340 W cap; 75 \u00b0C guard",
       "wall_seconds": 142.046,
       "metrics": [
         {
