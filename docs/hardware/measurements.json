@@ -873,6 +873,102 @@
       },
       "evidence": "aca006a61a0d6b447282fac6613912a05f325bebb7ded0fb2f516b2c3a02dba7",
       "note": "No policy-eligibility census. Each complete segment had its retained winner checked by stock code and its wrong-parent control rejected."
+    },
+    {
+      "id": "fp8-prefetch-20261206-a",
+      "utc": "2026-12-06T21:10:41.615572+00:00",
+      "hardware": "RTX 3080 10 GiB",
+      "scope": "Private Testnet2 V4, serial control",
+      "backend": "Native packed-warp SM86, one stock four-thread prover",
+      "source": "68c6d14eb2cd146a56708b025f9a8177f060eb2550145406ae99a5bba40387f5",
+      "settings": "Ubuntu 24.04, 340 W existing cap, four CPU equivalents, 14 GiB cgroup, fixed 16×16×1024 tile, 5-minute warm-up and 30-minute admission window with drain",
+      "status": "pass",
+      "wall_seconds": 1822.3849871020066,
+      "metrics": [
+        {
+          "metric": "Eligible normalized work",
+          "value": 21864.692851406628,
+          "unit": "work units/s"
+        },
+        {
+          "metric": "Independently credited expected work",
+          "value": 20138.552095073373,
+          "unit": "expected work units/s"
+        }
+      ],
+      "average_board_w": 13.97742405294174,
+      "peak_observed_temperature_c": 40.0,
+      "system_power_w": null,
+      "search_worker_sha256": "44f8b7dd35435a644f2a139168a26be42a534e0a6783149072d5f76ae0c2ffde",
+      "runtime_sha256": "8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420",
+      "stock_extension_sha256": "4b80ba1e09fdf319210608c3866ef283cbd6c1fa6915d60d93cf4160529c33bc",
+      "counts": {
+        "accepted": 35,
+        "rejected": 0,
+        "stale_acknowledgments": 0,
+        "unknown_acknowledgments": 0,
+        "pending_at_close": 0,
+        "eligible_tickets": 152
+      },
+      "overlap_s": 0,
+      "proof_ms_for_accepted": {
+        "min": 37860,
+        "median": 38774,
+        "max": 48153
+      },
+      "board_coverage_s": 1822.3849871020066,
+      "largest_board_gap_s": 1.1606537959887646,
+      "cgroup_peak_bytes": 8890793984,
+      "evidence": "e465bbf94e3cd0ce6752a400baef827840622d4679de7ec315923ce42054112f",
+      "note": "Counts and credited rate follow the originating search cohort. Pending and unknown outcomes are reported separately. GPU board power excludes system and remote peer draw."
+    },
+    {
+      "id": "fp8-prefetch-20261206-b",
+      "utc": "2026-12-06T21:46:22.474257+00:00",
+      "hardware": "RTX 3080 10 GiB",
+      "scope": "Private Testnet2 V4, one-candidate GPU lookahead",
+      "backend": "Native packed-warp SM86, one stock four-thread prover",
+      "source": "68c6d14eb2cd146a56708b025f9a8177f060eb2550145406ae99a5bba40387f5",
+      "settings": "Ubuntu 24.04, 340 W existing cap, four CPU equivalents, 14 GiB cgroup, fixed 16×16×1024 tile, 5-minute warm-up and 30-minute admission window with drain",
+      "status": "pass",
+      "wall_seconds": 1850.6911987760104,
+      "metrics": [
+        {
+          "metric": "Eligible normalized work",
+          "value": 41360.78890450507,
+          "unit": "work units/s"
+        },
+        {
+          "metric": "Independently credited expected work",
+          "value": 18130.774070910586,
+          "unit": "expected work units/s"
+        }
+      ],
+      "average_board_w": 14.004894274538485,
+      "peak_observed_temperature_c": 41.0,
+      "system_power_w": null,
+      "search_worker_sha256": "44f8b7dd35435a644f2a139168a26be42a534e0a6783149072d5f76ae0c2ffde",
+      "runtime_sha256": "8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420",
+      "stock_extension_sha256": "4b80ba1e09fdf319210608c3866ef283cbd6c1fa6915d60d93cf4160529c33bc",
+      "counts": {
+        "accepted": 32,
+        "rejected": 1,
+        "stale_acknowledgments": 0,
+        "unknown_acknowledgments": 0,
+        "pending_at_close": 0,
+        "eligible_tickets": 292
+      },
+      "overlap_s": 17.70888024615124,
+      "proof_ms_for_accepted": {
+        "min": 38166,
+        "median": 39012.0,
+        "max": 48523
+      },
+      "board_coverage_s": 1850.6911987760104,
+      "largest_board_gap_s": 1.1700341330142692,
+      "cgroup_peak_bytes": 8879603712,
+      "evidence": "a70d5d31b8e465e756fc161266f2b798a28c85b120406515c1f7d66a971f9641",
+      "note": "Counts and credited rate follow the originating search cohort. Pending and unknown outcomes are reported separately. GPU board power excludes system and remote peer draw."
     }
   ]
 }
