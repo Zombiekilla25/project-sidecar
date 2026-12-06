@@ -14,6 +14,8 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3080 10 GiB | Current PRL mainnet, 220 W | pass | 1,800.00 | Miner time-weighted 108.997 TH/s | 209.66 | 69.00 |
 | RTX 3080 10 GiB | Pearl V4 FP8, private Testnet2 | pass | 1,815.49 | Full-wall eligible-ticket work 21,081.402 FP8 H/s · Private-pool difficulty-equivalent estimate 21,370.208 FP8 work units/s | 13.88 | 40.00 |
 | Core i9-9900K | offline CPU proof, same Testnet2 witness | pass | 106.93 | — | — | 72.00 |
+| RTX 3080 10 GiB + Core i9-9900K | Private Testnet2, hard cancel | pass | 1,800.03 | Full-wall eligible-ticket work 28,544.105 FP8 H/s · Private-pool difficulty-equivalent estimate 20,388.666 FP8 work units/s | 13.42 | 40.00 |
+| RTX 3080 10 GiB + Core i9-9900K | Private Testnet2, bounded discard | pass | 1,819.58 | Full-wall eligible-ticket work 26,652.703 FP8 H/s · Private-pool difficulty-equivalent estimate 20,169.632 FP8 work units/s | 14.13 | 40.00 |
 
 ## Interpretation
 

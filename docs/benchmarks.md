@@ -18,6 +18,8 @@ On the same RTX 3080 and four CPU threads, the experimental resident producer co
 
 The [hardware benchmark ledger](hardware/README.md) records individual hardware runs, timing windows, power observations and interrupted attempts.
 
+The [Live worker-retirement A/B](milestones/2026-12-06-testnet2-retirement-ab.md) measured 28,544.10 and 26,652.70 full-wall effective FP8 H/s for hard cancellation and bounded discard. Keep hard cancellation as the default. This candidate did not improve both primary live metrics in the controlled pair.
+
 ## Expanded hardware coverage — December 6, 2026
 
 The ledger records measured runs, not a claim of support for every inventoried card. The RTX 3070 8 GiB and RTX 3060 12 GiB each passed 72 raw arithmetic blocks (36 scored policy/batch cells) on Ubuntu 22.04. Matched full-reload to persistent-compact fixture evaluation rates improved by 25.62% and 102.96%, respectively; these short timed blocks do not measure mining throughput or sustained efficiency. An off-host CPU proof attempt stopped at the existing thermal guard before producing a proof. See the [ledger and exact inputs](hardware/README.md).
