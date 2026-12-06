@@ -33,6 +33,21 @@ Across the **whole run**, the client accumulated 2,087.728 s in its proof timer.
 
 The stock worker preloads the interpreter and imports at start. It constructs the device-specific prover lazily on its first proof and keeps it for subsequent proofs. This makes setup after retirement the first controlled comparison. Full-wall eligible H/s and separately credited expected work/s remain the metrics for any change evaluated on a live interval.
 
+## Matched offline proof measurement on the RGB CPU
+
+We replayed the first scored, durably accepted witness twice with the same stock native extension, proof inputs, device profile and four Rayon threads. The first call built the B200 prover. The second reused that instance. Each output was checked by a fresh stock peer-verifier process at the original share target.
+
+| Same witness, one observation per arm | Cold worker | Resident worker |
+| --- | ---: | ---: |
+| Proof call wall | 47.820 s | 39.149 s |
+| Timed native setup within proof call | 8.943 s | 0 s |
+| Independent peer process wall, including startup and controls | 9.392 s | 9.234 s |
+| Share-target validation / corrupt-proof rejection | pass / pass | pass / pass |
+
+The native setup call accounted for 8.943 s. The observed difference between the two proof calls was 8.671 s. Public inputs matched the original certificate, and both freshly generated proofs verified. This sequential pair isolates a concrete setup cost. It does not measure new tickets, a pool rate, or the net benefit of retaining a worker when a job retires. That comparison must still charge cancellation, time until useful work resumes, and full-wall accepted work.
+
+The guarded task completed in 106.929 s on the i9-9900K with a four-CPU quota, 14 GiB memory limit and zero cgroup swap. Peak CPU temperature was 72 °C and peak cgroup memory was 8.01 GiB. It made zero pool submissions. The unit exited successfully, its cgroup disappeared, and the compute roster was empty at release. Evidence manifest SHA-256 `38d112efe62ce625f400b1361864dcb7ea5428cbd80d89891d9b901ee240d25b`.
+
 ## Reproduction
 
 Use the sealed run directory and the qualified V4 decoder with SHA-256 `ddd5f0340bab4106b35c0d209fc6ee0d30ab8393ffd389dd2c0e95ff9856b534`. Supply a new output directory. Recorded peer snapshots, credentials and raw hardware logs stay private.
