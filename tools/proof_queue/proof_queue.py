@@ -5,6 +5,8 @@ from collections import deque
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
+import fcntl
+from contextlib import contextmanager
 import math
 import os
 import secrets
@@ -82,11 +84,21 @@ class Stage:
     artifact_sha256: str
     args: tuple[str, ...] = ()
 
-    def argv(self):
-        if (not Path(self.python).is_absolute() or not Path(self.script).is_absolute()
-                or digest(Path(self.script).read_bytes()) != self.script_sha256):
+    @contextmanager
+    def command(self):
+        if not Path(self.python).is_absolute() or not Path(self.script).is_absolute():
+            raise ValueError('stage paths must be absolute')
+        data = Path(self.script).read_bytes()
+        if digest(data) != self.script_sha256:
             raise ValueError('child command differs from the local stage pin')
-        return (self.python, '-IBS', self.script, *self.args)
+        fd = os.memfd_create('proof-stage', os.MFD_ALLOW_SEALING | os.MFD_CLOEXEC)
+        with os.fdopen(fd, 'wb') as stage:
+            stage.write(data)
+            stage.flush()
+            fcntl.fcntl(fd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW |
+                        fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL)
+            os.lseek(fd, 0, os.SEEK_SET)
+            yield fd, (self.python, '-IBS', f'/proc/self/fd/{fd}', *self.args)
 
 
 @dataclass(frozen=True)
@@ -111,6 +123,7 @@ class Receipt:
     verify_s: float
     public_data: bytes
     proof_data: bytes
+    verifier_stage_args_sha256: str = ""
 
 
 @dataclass(frozen=True)
@@ -127,15 +140,32 @@ class Unreaped(RuntimeError):
     pass
 
 
+# Linux prctl is installed in a fresh interpreter. Keep the parent check
+# after prctl to close the fork-to-prctl race on unexpected supervisor exit.
+_PARENT_FENCE = """
+import ctypes, os, signal, sys
+libc = ctypes.CDLL(None, use_errno=True)
+if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0:
+    raise OSError(ctypes.get_errno(), 'PR_SET_PDEATHSIG')
+if os.getppid() != int(sys.argv[1]):
+    sys.exit(125)
+os.execv(sys.argv[2], sys.argv[2:])
+"""
+
+
 async def call_stage(stage, request, reap_timeout):
     """One direct child per stage. Stage scripts must run native work in-process."""
     frame = encode(request)
     if len(frame) > MAX_FRAME:
         raise ValueError('oversize input frame')
-    launch = asyncio.create_task(asyncio.create_subprocess_exec(
-        *stage.argv(), stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.DEVNULL, start_new_session=True,
-        env={'PATH': os.defpath, 'CUDA_VISIBLE_DEVICES': '-1', 'LC_ALL': 'C'}))
+    async def spawn():
+        with stage.command() as (fd, argv):
+            return await asyncio.create_subprocess_exec(
+                stage.python, '-IBS', '-c', _PARENT_FENCE, str(os.getpid()), *argv,
+                pass_fds=(fd,), stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.DEVNULL, start_new_session=True,
+                env={'PATH': os.defpath, 'CUDA_VISIBLE_DEVICES': '-1', 'LC_ALL': 'C'})
+    launch = asyncio.create_task(spawn())
     proc = None
     try:
         proc = await asyncio.shield(launch)
@@ -315,7 +345,8 @@ class ProofQueue:
             self.ready[task.id] = (task.deadline, Receipt(task.id, task.scope,
                 request['witness_sha256'], worker.id, worker.producer.script_sha256,
                 worker.producer.artifact_sha256, self.verifier.script_sha256, self.verifier.artifact_sha256,
-                expected['public_sha256'], expected['proof_sha256'], proved-begin, end-verify_begin, public, proof))
+                expected['public_sha256'], expected['proof_sha256'], proved-begin, end-verify_begin, public, proof,
+                digest(encode(self.verifier.args))))
             return Outcome(task.id, 'VERIFIED')
         except Retired:
             return Outcome(task.id, 'STALE')
