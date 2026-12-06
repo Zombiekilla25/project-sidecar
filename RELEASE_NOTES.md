@@ -1,8 +1,16 @@
 # Release status
 
-**No public miner release is available.** The exact R4 Linux beta archive passed its two-root build, clean-user installation/setup, installed offline quick, independent proof verification, corrupted-proof rejection, and a separate managed uninstall. These R4 results do not qualify the separate test-only sanitization successor. Its sanitization implementation and focused affected-behavior/source checks passed, but no native-build or physical receipt is bound to that successor; the R4 receipts remain tied to R4. The beta remains internal pending exact-artifact technical review, rights assertions/maintainer decisions and release index, signing/full verification, and owner publication approval. See the [current README](README.md), [December 6 qualification summary](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md), and [Linux beta milestone #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+**The Linux source beta candidate is signed and has passed full V3 release verification. A public download has not yet been published.**
 
-Versioned release notes, supported hardware, installation instructions, checksums, and download links will accompany an approved public artifact. The offline fixture result is not sustained mining throughput or public-pool acceptance.
+The selected archive `6db8ec9d887ac5e9f7bd629e406c9f630350b0475da6c0044c1b010177d5879b` has affirmative maintainer technical and source-only redistribution decisions, a verified detached signature, and a sequence-2 index. The final seven payload files match the public checksum list; its independently recorded SHA-256 also binds the checksum-list asset itself. See the [official verification notice](docs/release-verification.md) for the exact policy, signer and eight asset identities.
+
+R4's two-root builds, CPU ABI, clean-user installation/setup, installed offline quick, independent proof verification, corrupted-proof rejection and managed uninstall remain evidence for that original R4 archive. The distribution candidate changes one audit test and two outer checksum records. The maintainer has accepted the documented applicability of R4 evidence to unchanged components, together with the successor's focused source and audit checks. No new native build or physical run of the sanitized archive is claimed.
+
+The initial distribution is source-only for Ubuntu 24.04 x86-64 under the pinned toolchain, with RTX 3080 fixture qualification. One offline fixture measured 279.63 attempts/s and a 58.8592-second complete proof phase; it submitted no pool work. Sustained mining throughput, public-pool compatibility, efficiency and profitability remain unmeasured for the candidate.
+
+Final owner publication approval and upload of the verified asset set remain. The existing signed asset files are unchanged by this repository documentation update. The separately finalized release-note asset has SHA-256 `9104c8ba89176f81c177b12da2d8b1af6d00d22a34d72fd1870424e0c18fbb3a`; this repository status page is not that asset.
+
+See the [current README](README.md), [qualification history](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md), and [Linux beta milestone #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
 
 ## Historical documentation milestone
 
