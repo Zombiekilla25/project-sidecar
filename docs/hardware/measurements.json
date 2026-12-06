@@ -513,6 +513,37 @@
       "system_power_w": null,
       "evidence": "38d112efe62ce625f400b1361864dcb7ea5428cbd80d89891d9b901ee240d25b",
       "note": "CPU temperature. Offline paired diagnostic; the two serial proofs measure stock setup reuse on the same input. No new mining rate."
+    },
+    {
+      "id": "rtx3080-resident-search-capacity-20261206",
+      "utc": "2026-12-06",
+      "hardware": "RTX 3080 10 GiB",
+      "scope": "Offline RegressionNet continuous search",
+      "backend": "Native B200 SM86 packed search",
+      "source": "fixed-job retained physical search",
+      "status": "pass",
+      "settings": "64 attempts/batch; 8,192 attempts/segment; 340 W board cap; 300 s inclusive window",
+      "wall_seconds": 300.06388821202563,
+      "metrics": [
+        {
+          "metric": "Completed search attempts",
+          "value": 354.91108455126647,
+          "unit": "attempts/s"
+        }
+      ],
+      "average_board_w": 92.41985309075005,
+      "peak_observed_temperature_c": 63.0,
+      "system_power_w": null,
+      "counts": {
+        "completed_attempts": 106496,
+        "local_target_hits": 1625,
+        "independently_checked_plain_winners": 13,
+        "partial_segments_excluded": 1,
+        "pool_submissions": 0,
+        "recursive_proofs": 0
+      },
+      "evidence": "aca006a61a0d6b447282fac6613912a05f325bebb7ded0fb2f516b2c3a02dba7",
+      "note": "No policy-eligibility census. Each complete segment had its retained winner checked by stock code and its wrong-parent control rejected."
     }
   ]
 }
