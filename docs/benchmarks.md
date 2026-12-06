@@ -11,6 +11,8 @@ Both measurements used one 10 GiB RTX 3080 on Ubuntu 24.04 with a Core i9-9900K.
 
 For Testnet2, 146 eligible completed tickets contributed 38,273,024 tile-work units. Search dispatches used 17.144 seconds, yielding 2,232,468.39 FP8 H/s on that narrower denominator. The full-wall rate includes proving, job changes, network waits and 15.488 seconds of drain. The miner recorded 11 local stale proofs by event time. Share acceptances are matched by wire digest to new records in the private pool ledger. The pool classified both rejected submissions as stale. There were zero unresolved submissions at close. The pool estimate depends on sampled share luck. [Ticket accounting and offline comparison](run-logs/2026-12-06-testnet2-ticket-accounting.md) · [Current-PRL score](https://github.com/Zombiekilla25/project-sidecar/pull/59)
 
+The [submission reconciliation and proof timing report](milestones/2026-12-06-testnet2-accounting.md) replays all 43 acceptance joins and profiles the 50 scored proof attempts.
+
 
 On the same RTX 3080 and four CPU threads, the experimental resident producer completed 37 independently verified offline certificates in 1827.48 s. The [matched proof report](run-logs/2026-12-06-native-resident-prover.md) compares identical witnesses, time and power with the fresh-producer baseline.
 

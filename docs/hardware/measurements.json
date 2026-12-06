@@ -454,6 +454,65 @@
       "score_dispatch_s": 1800,
       "drain_s": 15.48762424098095,
       "board_power_coverage_s": 1815.487624240981
+    },
+    {
+      "id": "i9-9900k-testnet2-witness-setup-20261206",
+      "utc": "2026-12-06T17:38:55.730393+00:00",
+      "hardware": "Core i9-9900K",
+      "scope": "offline CPU proof, same Testnet2 witness",
+      "backend": "Stock Pearl V4 B200 proof worker",
+      "source": "4b80ba1e09fdf319210608c3866ef283cbd6c1fa6915d60d93cf4160529c33bc",
+      "status": "pass",
+      "settings": "Ubuntu 24.04; 4 Rayon threads, four CPU equivalents, 14 GiB, zero cgroup swap; one cold then one resident proof",
+      "wall_seconds": 106.92886803700821,
+      "metrics": [],
+      "phase_timings": [
+        {
+          "arm": "cold",
+          "wall_s": 47.82021760602947,
+          "setup_s": 8.943274849036243,
+          "wire_sha256": "a264949eea8fc5480673af6cebcd75411878eec84bad3f17b68f07137ca4e345",
+          "proof_bytes": 61182
+        },
+        {
+          "arm": "resident",
+          "wall_s": 39.14898322400404,
+          "setup_s": 0.0,
+          "wire_sha256": "5b36621d5aae9b9aecad295e137e2791e38e436dff11163b3fe5ac4bcf080860",
+          "proof_bytes": 61182
+        }
+      ],
+      "independent_peer": [
+        {
+          "arm": "cold",
+          "verification_process_wall_s": 9.392482307972386,
+          "accepted": true,
+          "negatives": {
+            "block_target": true,
+            "corrupted_proof": true
+          }
+        },
+        {
+          "arm": "resident",
+          "verification_process_wall_s": 9.234274520014878,
+          "accepted": true,
+          "negatives": {
+            "block_target": true,
+            "corrupted_proof": true
+          }
+        }
+      ],
+      "counts": {
+        "distinct_witnesses": 1,
+        "verified_proofs": 2,
+        "corrupted_proofs_rejected": 2,
+        "pool_submissions": 0
+      },
+      "average_board_w": null,
+      "peak_observed_temperature_c": 72.0,
+      "system_power_w": null,
+      "evidence": "38d112efe62ce625f400b1361864dcb7ea5428cbd80d89891d9b901ee240d25b",
+      "note": "CPU temperature. Offline paired diagnostic; the two serial proofs measure stock setup reuse on the same input. No new mining rate."
     }
   ]
 }
