@@ -1,0 +1,51 @@
+--- a/sidecar_pool/runtime.py
++++ b/sidecar_pool/runtime.py
+@@ -22,6 +22,11 @@
+
+
+ class Miner:
++    # The measurement harness enables this only for the candidate arm.
++    retain_late_retirements = False
++    late_proof_seconds = 33.0
++    max_discard_wait = 5.0
++
+     def __init__(self, settings):
+         self.settings = settings
+         self.stats = Stats(settings)
+@@ -183,12 +188,24 @@
+         return fresh
+
+     async def prove_current(self, job, proof_b64):
++        started = monotonic()
+         proof = asyncio.create_task(self.prover.prove(4, job.mining.incomplete_header_bytes, proof_b64, False))
+         retired = asyncio.create_task(job.retired.wait())
+         try:
+             async with asyncio.timeout(self.settings.proof_timeout):
+                 await asyncio.wait({proof, retired}, return_when=asyncio.FIRST_COMPLETED)
+                 if job.retired.is_set():
++                    age = monotonic() - started
++                    if (self.retain_late_retirements and not proof.done()
++                            and age >= self.late_proof_seconds):
++                        # Only a normally finished, discarded proof leaves a reusable worker.
++                        # The enclosing timeout and parent cancellation also bound this wait.
++                        wait_start = monotonic()
++                        done, _ = await asyncio.wait({proof}, timeout=self.max_discard_wait)
++                        kept = bool(done) and not proof.cancelled() and proof.exception() is None
++                        self.stats.log('retirement_grace', generation=job.generation,
++                                       age_s=age, wait_s=monotonic()-wait_start, reused=kept)
++                        raise RetiredProof(not kept)
+                     raise RetiredProof(not proof.done())
+                 return proof.result()
+         finally:
+@@ -225,8 +242,11 @@
+             if error.in_flight:
+                 self.stats.inc('cancelled_proofs')
+                 self.stats.state('waiting', 'restarting_proof_worker')
++                restart_start = monotonic()
+                 await self.prover.stop()
+                 await self.prover.start()
++                self.stats.log('retirement_restart', generation=job.generation,
++                               duration_s=monotonic()-restart_start)
+             return
+         except TimeoutError:
+             self.stats.inc('proof_timeouts')

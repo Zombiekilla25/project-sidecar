@@ -613,7 +613,7 @@
       "backend": "Native SM86 search and stock four-thread V4 prover",
       "source": "8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420",
       "status": "pass",
-      "settings": "Ubuntu 24.04, 340 W board cap, four CPU equivalents, 14 GiB RAM, 300 s warmup, 1800 s scored launch interval with drain. Retirement policy: immediate cancellation.",
+      "settings": "Ubuntu 24.04, GPU board cap 340 W, 4 Rayon threads/4 CPU, 14 GiB, zero cgroup swap, 128 tasks, 300 s warmup, 1800 s admission plus drain, hard cancel",
       "wall_seconds": 1800.02927442902,
       "metrics": [
         {
@@ -627,9 +627,6 @@
           "unit": "work units/s"
         }
       ],
-      "average_board_w": 13.417227638334925,
-      "peak_observed_temperature_c": 40.0,
-      "system_power_w": null,
       "counts": {
         "eligible_tickets": 196,
         "retired_before_submission": 15,
@@ -638,14 +635,25 @@
         "stale": 0,
         "unknown": 0
       },
+      "average_board_w": 13.417227638334925,
+      "peak_observed_temperature_c": 40.0,
+      "peak_cpu_c": 75.0,
+      "system_power_w": null,
+      "evidence": "dca0bcfceb2845a179b2a95f9207d9a8b17d3210f13994892b9707ed279eb4b7",
+      "note": "Private peer acceptance joined to the exact submitted certificate. The board average covers the full scored interval including CPU proving and drain.",
+      "drain_s": 0.02927442902000621,
+      "scored_grace_reuses": 0,
+      "scored_restarts": {
+        "count": 15,
+        "sum_s": 4.021854428865481,
+        "median_s": 0.265199339017272
+      },
       "scoring": {
         "proof_median_s": 38.667500000000004,
         "board_sample_max_gap_s": 1.2079209020012058,
         "cpu_peak_c": 75.0,
         "work": 36700195.00003338
-      },
-      "evidence": "dca0bcfceb2845a179b2a95f9207d9a8b17d3210f13994892b9707ed279eb4b7",
-      "note": "Private peer acceptance joined to the exact submitted certificate. The board average covers the full scored interval including CPU proving and drain."
+      }
     },
     {
       "id": "rtx3080-testnet2-retirement-b-20261206",
@@ -655,7 +663,7 @@
       "backend": "Native SM86 search and stock four-thread V4 prover",
       "source": "8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420",
       "status": "pass",
-      "settings": "Ubuntu 24.04, 340 W board cap, four CPU equivalents, 14 GiB RAM, 300 s warmup, 1800 s scored launch interval with drain. Retirement policy: bounded discard.",
+      "settings": "Ubuntu 24.04, GPU board cap 340 W, 4 Rayon threads/4 CPU, 14 GiB, zero cgroup swap, 128 tasks, 300 s warmup, 1800 s admission plus drain, bounded discard",
       "wall_seconds": 1819.576823422045,
       "metrics": [
         {
@@ -669,9 +677,6 @@
           "unit": "work units/s"
         }
       ],
-      "average_board_w": 14.12541909356364,
-      "peak_observed_temperature_c": 40.0,
-      "system_power_w": null,
       "counts": {
         "eligible_tickets": 185,
         "retired_before_submission": 16,
@@ -680,14 +685,25 @@
         "stale": 0,
         "unknown": 0
       },
+      "average_board_w": 14.12541909356364,
+      "peak_observed_temperature_c": 40.0,
+      "peak_cpu_c": 73.0,
+      "system_power_w": null,
+      "evidence": "2b7b20bab27bd8cf834720f0030c3fcff779c01823d99819905831c85a911043",
+      "note": "Private peer acceptance joined to the exact submitted certificate. The board average covers the full scored interval including CPU proving and drain.",
+      "drain_s": 19.57682342204498,
+      "scored_grace_reuses": 1,
+      "scored_restarts": {
+        "count": 15,
+        "sum_s": 4.058591386012267,
+        "median_s": 0.26709306600969285
+      },
       "scoring": {
         "proof_median_s": 38.243,
         "board_sample_max_gap_s": 1.1827784789493307,
         "cpu_peak_c": 73.0,
         "work": 36700195.00003338
-      },
-      "evidence": "2b7b20bab27bd8cf834720f0030c3fcff779c01823d99819905831c85a911043",
-      "note": "Private peer acceptance joined to the exact submitted certificate. The board average covers the full scored interval including CPU proving and drain."
+      }
     },
     {
       "id": "octo-prl-8d03be851e20a60f",

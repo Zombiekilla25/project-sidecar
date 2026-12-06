@@ -1,0 +1,9 @@
+# Late proof retirement experiment
+
+Apply `record_submission.patch` and then `late_retirement.patch` to a clean copy of the pinned client described in [CLIENT_BASE.md](CLIENT_BASE.md). With the client and its test dependencies on the Python path, run `python3 -m unittest discover -s . -p retirement_client_tests.py` from this directory. The defaults preserve hard cancellation.
+
+Both measurement arms run identical client code. The measurement harness sets `Miner.retain_late_retirements` before creating the miner. Arm A uses `False`; arm B uses `True`. Both emit timed worker-restart records. With the candidate enabled, a proof already at least 33 seconds old can take up to five additional seconds to finish after the challenge retires. Finishing normally within that window allows reuse of the worker. The expired generation's result is discarded in every case. An expired grace or failed proof restarts the worker. The parent proof timeout and shutdown cancellation continue to bound the entire operation.
+
+The 33-second threshold and five-second window were chosen in advance from a 38.115 s resident median and 8.943 s measured cold setup. They are experimental. The clock threshold does not predict that any specific proof is near completion.
+
+Each arm runs a 300 s warmup and 1,800 s search-launch window on the same private Testnet2 setup, with four Rayon threads and four CPU equivalents. The existing guard checks board cap, identity, ownership, temperatures, memory and swap. Scoring uses launch cohorts, verified sender bindings and independent peer receipts. Include final drain in elapsed time. Reuse is only useful if the full comparison supports the tradeoff after charging waits, restarts and stale work. Different challenge arrivals and share luck limit inference from a sequential pair.
