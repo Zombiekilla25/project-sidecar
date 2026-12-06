@@ -60,3 +60,9 @@ The portable release contract exercises pure version-pointer, tamper and preserv
 ```sh
 SIDECAR_WINDOWS_COMPONENT_SOURCE=/path/to/staged-component-source python3 -B -m unittest windows_native.test_offline_release_contract -v
 ```
+
+### One-shot direct-compiler receipt
+
+The active newer Windows target is the RTX 5060. RTX 5080 is outside the owned test scope. The owner's current scope allows one CPU-only direct NVCC compile after a fresh boot, owner and thermal observation and approved launcher binding. AIDA64 is not required. GPU execution remains held.
+
+`compile_receipt.py` validates the coordinator-side receipt structure. It does not launch a compiler or enforce Windows Job Object limits. The Windows launcher must independently verify a fresh receipt and the exact source/tool paths, create the compiler suspended, assign it, read limits back, then resume within the 120-second work budget and 8-second terminal cleanup. The intended limits are 6% whole-machine CPU, 2 GiB job commit, six active processes, kill-on-close, and a held canonical owner lock. The current restricted SSH account cannot supply a verified native boot identity or live CPU Package temperature and has no approved direct-NVCC Job Object launcher. Use the owner-approved Native Tools terminal and the reviewed bounded launcher; do not run NVCC outside those bounds.
