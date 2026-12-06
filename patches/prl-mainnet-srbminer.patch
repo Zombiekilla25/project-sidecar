@@ -22,7 +22,7 @@ diff --git a/tools/prl_mainnet.py b/tools/prl_mainnet.py
 new file mode 100644
 --- /dev/null
 +++ b/tools/prl_mainnet.py
-@@ -0,0 +1,538 @@
+@@ -0,0 +1,568 @@
 +"""Single-GPU PearlHash adapter. SRBMiner is installed separately by the customer."""
 +from __future__ import annotations
 +
@@ -223,7 +223,7 @@ new file mode 100644
 +    ('startup_autotune', re.compile(r'auto[ -]?tun|bench(?:mark|ing)|initializ|warm[ -]?up|ramp[ -]?up', re.I)),
 +    ('disconnect', DISCONNECTED),
 +    ('fault', re.compile(r'hardware error|thermal shutdown|GPU hung|CUDA error', re.I)),
-+    ('pool_job', re.compile(r'\bnew job\b', re.I)),
++    ('pool_job', re.compile(r'\b(?:received new job|new job (?:received|from))\b', re.I)),
 +    ('share_report', re.compile(r'\b(?:accepted|rejected|stale)\b', re.I)),
 +    ('rate_report', RATE),
 +    ('connection', re.compile(r'connect|authoriz|subscrib|pool', re.I)),
@@ -236,7 +236,12 @@ new file mode 100644
 +
 +
 +def console_family(line):
-+    return next((name for name, pattern in CONSOLE_FAMILIES if pattern.search(line)), 'other')
++    for name, pattern in CONSOLE_FAMILIES:
++        if pattern.search(line):
++            if name == 'pool_job' and re.search(r'\b(?:no|awaiting|waiting)\b.*\bnew job\b', line, re.I):
++                continue
++            return name
++    return 'other'
 +
 +
 +class ConsoleLines:
@@ -245,6 +250,12 @@ new file mode 100644
 +    def __init__(self):
 +        self.partial = b''
 +        self.dropping = False
++        self.discarded = 0
++
++    def finish(self):
++        line = self.partial.decode(errors='replace') if not self.dropping else ''
++        self.partial = b''
++        return line
 +
 +    def feed(self, part):
 +        chunks = part.replace(b'\r', b'\n').split(b'\n')
@@ -253,12 +264,15 @@ new file mode 100644
 +                line = (self.partial + piece).decode(errors='replace')
 +                if line:
 +                    yield line
++            elif not self.dropping:
++                self.discarded += 1
 +            self.partial = b''
 +            self.dropping = False
 +        if not self.dropping:
 +            if len(self.partial) + len(chunks[-1]) > MAX_CONSOLE_LINE:
 +                self.partial = b''
 +                self.dropping = True
++                self.discarded += 1
 +            else:
 +                self.partial += chunks[-1]
 +
@@ -268,11 +282,15 @@ new file mode 100644
 +        self.stream = stream
 +        self.counts = Counter()
 +        self.retained = Counter()
-+        values = {config['payout'], config['worker'], config['pool'], config['pool'].rsplit(':', 1)[0],
-+                  config.get('password', 'x'), config['gpu']['uuid'], config['gpu']['pci']}
++        worker = config['worker']
++        secrets = {config['payout'], config['pool'], config['pool'].rsplit(':', 1)[0],
++                   config.get('password', 'x'), config['gpu']['uuid'], config['gpu']['pci']}
++        tokens = {value.casefold(): '[redacted]' for value in secrets if value}
++        tokens.setdefault(worker.casefold(), '[worker-1]')
 +        options = [re.escape(x) if len(x) > 1 else r'(?<!\w)'+re.escape(x)+r'(?!\w)'
-+                   for x in sorted(filter(None, values), key=len, reverse=True)]
++                   for x in sorted(tokens, key=len, reverse=True)]
 +        self.literal = re.compile('|'.join(options), re.I)
++        self.tokens = tokens
 +
 +    def observe(self, line, elapsed, owned, metrics):
 +        line = ANSI.sub('', line)
@@ -281,7 +299,8 @@ new file mode 100644
 +        self.counts[family] += 1
 +        if self.retained[family] >= MAX_LINES_PER_FAMILY:
 +            return
-+        cleaned = CONSOLE_PRIVACY.sub('[redacted]', self.literal.sub('[redacted]', line))
++        cleaned = self.literal.sub(lambda match: self.tokens.get(match[0].casefold(), '[redacted]'), line)
++        cleaned = CONSOLE_PRIVACY.sub('[redacted]', cleaned)
 +        record = dict(elapsed_s=round(elapsed, 3), family=family, owned_context=owned,
 +                      decoded_metric_names=sorted(metrics), line=cleaned[:512])
 +        print(json.dumps(record), file=self.stream, flush=True)
@@ -433,6 +452,7 @@ new file mode 100644
 +                next_sample = 0
 +                last_progress = time.monotonic()
 +                disconnected = False
++                first_job = None
 +                while True:
 +                    now = time.monotonic()
 +                    if cancelling or marker.exists() or (seconds and now-start >= seconds):
@@ -451,6 +471,11 @@ new file mode 100644
 +                        raise ValueError('no fresh backend work/rate observation for 90s; inspect pool, network and backend')
 +                    part = chunk(fd,.15)
 +                    if part == b'' or (part is None and child.poll() is not None):
++                        if capture is not None:
++                            tail = lines.finish()
++                            if tail:
++                                capture.observe(tail, now-start, s['board']['owned_context'], {})
++                            s['overlong_console_lines_discarded'] = lines.discarded
 +                        raise ValueError(f'backend exited unexpectedly (exit {child.poll()}); check endpoint, wallet and device')
 +                    if part:
 +                        for line in lines.feed(part):
@@ -470,11 +495,16 @@ new file mode 100644
 +                            pool_job = console_family(text) == 'pool_job'
 +                            if pool_job or (observed_work and not disconnected):
 +                                last_progress = now
++                            if pool_job and first_job is None:
++                                first_job = time.time()
++                                s['first_pool_job_notice_unix'] = first_job
 +                            if pool_job:
 +                                disconnected = False
 +                                s['connection']='backend received work'
 +                            for key,value in events.items():
 +                                s['backend_metrics'][key] = dict(value=value,observed_unix=time.time())
++                        if capture is not None:
++                            s['overlong_console_lines_discarded'] = lines.discarded
 +            for _ in range(5):
 +                if not any(gpu == d.uuid for gpu, _pid in compute_owners()):
 +                    break
@@ -565,7 +595,7 @@ diff --git a/tests/test_prl_mainnet.py b/tests/test_prl_mainnet.py
 new file mode 100644
 --- /dev/null
 +++ b/tests/test_prl_mainnet.py
-@@ -0,0 +1,191 @@
+@@ -0,0 +1,204 @@
 +import contextlib
 +import io
 +import json
@@ -636,6 +666,7 @@ new file mode 100644
 +        for value in ('rig-one', 'Customer.Address', 'fooSecret', 'pool.example', GPU, 'foo@example.com'):
 +            self.assertNotIn(value.casefold(), row['line'].casefold())
 +        self.assertNotIn('\x1b', row['line'])
++        self.assertIn('[worker-1]', row['line'])
 +
 +    def test_framing_reassembles_literals_and_discards_overlong_lines(self):
 +        lines = prl.ConsoleLines()
@@ -644,6 +675,10 @@ new file mode 100644
 +                         ['Pool account Customer.Address', 'GPU3 10 MH/s'])
 +        self.assertEqual(list(lines.feed(b'x' * (prl.MAX_CONSOLE_LINE + 1))), [])
 +        self.assertEqual(list(lines.feed(b'secret-tail\nnew job\n')), ['new job'])
++        self.assertEqual(lines.discarded, 1)
++        self.assertEqual(list(lines.feed(b'partial last record')), [])
++        self.assertEqual(lines.finish(), 'partial last record')
++        self.assertEqual(lines.finish(), '')
 +
 +    def test_autotune_rate_is_not_work_and_capture_budget_is_per_family(self):
 +        stream = io.StringIO()
@@ -659,6 +694,14 @@ new file mode 100644
 +        self.assertEqual(capture.counts['startup_autotune'],100)
 +        self.assertEqual(prl.console_family('new job received'),'pool_job')
 +        self.assertEqual(event['total_rate']['value'],11)
++
++    def test_work_attribution_excludes_negated_and_backend_fee_notices(self):
++        for line in ('No new job received', 'Waiting for new job from pool',
++                     'Dev fee new job received', 'Autotune new job received'):
++            self.assertNotEqual(prl.console_family(line), 'pool_job')
++        self.assertEqual(prl.console_family('new job received from pool'), 'pool_job')
++        self.assertEqual(prl.console_family('Received new job'), 'pool_job')
++        self.assertEqual(prl.decode_line('dev-fee Total: 50 TH/s', '3'), {})
 +
 +    def test_missing_or_wrong_executable(self):
 +        for name in ('missing', 'wrong'):
@@ -707,7 +750,7 @@ new file mode 100644
 +        board={'watts':57,'temperature_c':44,'limit_w':170,'model':'Fixture',
 +               'owned_context':True}
 +        program=("import time; print('connection lost',flush=True); "
-+                 "time.sleep(.15); print('new job',flush=True); "
++                 "time.sleep(.15); print('new job received',flush=True); "
 +                 "print('GPU3 17.2 MH/s [ 8 | 2 | 1 ]',flush=True); time.sleep(30)")
 +        for code in (program, "raise SystemExit(7)"):
 +            with self.subTest(code=code), tempfile.TemporaryDirectory() as d:

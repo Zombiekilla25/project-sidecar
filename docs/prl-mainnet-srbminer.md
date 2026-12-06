@@ -35,7 +35,7 @@ Config is under `${XDG_CONFIG_HOME:-$HOME/.config}/sidecar/prl-mainnet.json` and
 
 ## Qualification status
 
-Fourteen focused offline tests cover configuration, version pinning, device mapping, contention, cleanup, a simulated reconnect, unexpected child exit, and console formats. The CLI read-only check can verify the real executable and GPU identity without connecting to a pool. Sustained mainnet work, the exact live telemetry format and pool-side rate reconciliation remain qualification items.
+Fifteen focused offline tests cover configuration, version pinning, device mapping, contention, cleanup, a simulated reconnect, unexpected child exit, and console formats. The CLI read-only check can verify the real executable and GPU identity without connecting to a pool. Sustained mainnet work, the exact live telemetry format and pool-side rate reconciliation remain qualification items.
 
 Actual redacted output from the read-only interface check on Ubuntu 24.04 with an RTX 3080 and the official executable. The example configuration used a reserved hostname and made no pool connection.
 
