@@ -31,3 +31,11 @@ The reproducible audit takes the sealed arm directory and the exact upstream `mi
 ```sh
 python3 tools/fp8_accounting/audit_geometry.py ARM_DIR PINNED_MINING_CONFIG_PY
 ```
+
+## Sustained RTX 3080 search capacity
+
+The 300-second fixed-job RegressionNet experiment kept the GPU search worker supplied with batches of 64. It completed 13 segments and 106,496 attempts in 300.064 seconds, or **354.91 completed search attempts/s**. Wall time includes process launches, transfers, host processing and reaping. The final interrupted segment received zero credit. The worker reported 1,625 local target hits. The independent stock plain-witness check accepted the first retained winner from each of the 13 completed segments and refused each wrong-parent control. Pool submissions and recursive proofs in the search window were both zero. The worker did not emit the per-attempt eligibility census needed for a protocol hashrate.
+
+On the selected board, trapezoidal integration over the complete interval gave 92.42 W average and a sampled peak temperature of 63 °C. The longest telemetry gap was 1.142 s. The completed segments recorded 5.285 s of CUDA kernel events, 3.525 s of host-to-device events and 41.654 s of device-to-host events. These device-side sums cover the traced calls and are not end-to-end time. A transfer-oriented change should report completed attempts over the full wall and independently validate winners.
+
+The controlled private Testnet2 B arm subsequently delivered 26,652.70 eligible work units/s and 20,169.63 target-weighted accepted work units/s with 35 independently credited shares. Its sole grace reuse did not improve either primary metric over hard cancellation. [Measured A/B results](https://github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7463244427)
