@@ -1,0 +1,920 @@
+diff --git a/tools/sidecar_cli.py b/tools/sidecar_cli.py
+--- a/tools/sidecar_cli.py
++++ b/tools/sidecar_cli.py
+@@ -9,7 +9,15 @@
+ DEFAULT_CONFIG=Path(os.environ.get('XDG_CONFIG_HOME',str(Path.home()/'.config')))/'sidecar/miner.toml'
+ 
+ def main(argv=None):
+-    p=argparse.ArgumentParser(prog='sidecar',description=__doc__);sub=p.add_subparsers(dest='cmd',required=True)
++    argv = list(sys.argv[1:] if argv is None else argv)
++    if argv[:1] == ['prl-mainnet']:
++        from tools.prl_mainnet import main as mainnet
++        return mainnet(argv[1:])
++    if argv[:1] == ['fp8-testnet2']:
++        argv.pop(0)
++    p=argparse.ArgumentParser(prog='sidecar', description='Choose a network explicitly. Legacy commands use the Sidecar FP8 Testnet2 workflow.',
++        epilog='Network commands: sidecar prl-mainnet --help (external SRBMiner-MULTI 3.9.3, PearlHash, 2% backend fee); sidecar fp8-testnet2 --help (native Sidecar).')
++    sub=p.add_subparsers(dest='cmd',required=True)
+     sub.add_parser('check',help='read-only system/GPU/dependency preflight')
+     cf=sub.add_parser('config',help='create a private local pool/GPU configuration');cf.add_argument('--config',type=Path,default=DEFAULT_CONFIG);cf.add_argument('--binding',type=Path)
+     bm=sub.add_parser('benchmark',help='run a local offline benchmark');bm.add_argument('--mode',choices=('quick','extended'),default='quick');bm.add_argument('--gpu-uuid');bm.add_argument('--report-dir',type=Path)
+diff --git a/tools/prl_mainnet.py b/tools/prl_mainnet.py
+new file mode 100644
+--- /dev/null
++++ b/tools/prl_mainnet.py
+@@ -0,0 +1,638 @@
++"""Single-GPU PearlHash adapter. SRBMiner is installed separately by the customer."""
++from __future__ import annotations
++
++import argparse
++from collections import Counter
++import contextlib
++import ctypes
++import errno
++import fcntl
++import json
++import math
++import os
++import platform
++import pty
++import re
++import select
++import signal
++import stat
++import subprocess
++import sys
++import tempfile
++import time
++import uuid
++from pathlib import Path
++
++from sidecar_pool.gpu_identity import child_environment, discover_devices, normalize_uuid, pci_key, select_device, verify_selected
++from tools.offline_benchmark import admit, compute_owners, digest, ensure_device_lock_root, open_device_lock, sample, query, numeric
++
++BACKEND = 'SRBMiner-MULTI 3.9.3'
++RELEASE = 'https://github.com/doktor83/SRBMiner-Multi/releases/tag/3.9.3'
++BINARY_SHA = 'a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314'
++SCHEMA = 'sidecar.prl-mainnet.srb393.v1'
++ANSI = re.compile(r'\x1b\[[0-?]*[ -/]*[@-~]')
++DEVICE = re.compile(r'^GPU(\d+)\s+\[CUDA\]\[\d+\]\s+\[([0-9a-fA-F:.]+)\]', re.M)
++REPORT_INTERVAL = 10
++REPORT_EXPIRY = 35
++ACK_METRICS = ('ack_accepted', 'ack_rejected', 'ack_stale')
++ROLLING_METRICS = {'1 min':'avg_1_min', '15 min':'avg_15_min', '1 hr':'avg_1_hr', '6 hr':'avg_6_hr'}
++METRICS = ('gpu_rate', 'total_rate', *ROLLING_METRICS.values(), *ACK_METRICS)
++DISCONNECTED = re.compile(
++    r'connection (?:lost|failed|closed|refused)|disconnected|failed to connect|job timeout detected'
++    r'|closed the connection|not connected to a pool|reconnecting to', re.I
++)
++RATE = re.compile(r'(?<![\w.])(\d+(?:\.\d+)?)\s*([kMGTPE]?H/s)\b', re.I)
++
++
++def private_dir(path):
++    path.mkdir(parents=True, exist_ok=True, mode=0o700)
++    info = path.lstat()
++    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
++        raise ValueError(f'expected a private directory owned by this user: {path}')
++    return path
++
++
++def save(path, data):
++    with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, delete=False) as f:
++        try:
++            json.dump(data, f, indent=2, allow_nan=False)
++            f.write('\n')
++            f.flush()
++            os.fsync(f.fileno())
++        except BaseException:
++            os.unlink(f.name)
++            raise
++    os.replace(f.name, path)
++
++
++def read(path):
++    return json.loads(path.read_text())
++
++
++def validate(c):
++    if not isinstance(c, dict):
++        raise ValueError('mainnet configuration must be a JSON object')
++    if c.get('schema') != SCHEMA or c.get('sha256') != BINARY_SHA:
++        raise ValueError('unsupported mainnet configuration; run prl-mainnet config')
++    # SRB treats separators as failover/multiple-wallet syntax. Reject rather than transform.
++    for key, pattern in [('payout', r'[A-Za-z0-9][A-Za-z0-9._-]{0,199}'), ('worker', r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}')]:
++        if not isinstance(c.get(key), str) or not re.fullmatch(pattern, c[key]):
++            raise ValueError(f'invalid {key}: enter one literal identity, without whitespace or SRB list separators')
++    match = re.fullmatch(r'([A-Za-z0-9][A-Za-z0-9.-]*):([0-9]{1,5})', c.get('pool',''))
++    if not match or not 0 < int(match[2]) < 65536 or type(c.get('tls')) is not bool:
++        raise ValueError('pool must be one hostname:port; select TLS separately')
++    if not isinstance(c.get('miner'), str) or not Path(c['miner']).is_absolute():
++        raise ValueError('select an absolute path to SRBMiner-MULTI')
++    password = c.get('password', 'x')
++    if not isinstance(password, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._=:-]{0,127}', password):
++        raise ValueError('invalid single-pool password or parameter')
++    return c
++
++
++def executable(path):
++    p = Path(path)
++    if not p.is_file() or not os.access(p, os.X_OK) or digest(p) != BINARY_SHA:
++        raise ValueError(f'select the official executable for {BACKEND} (Linux x86-64): {RELEASE}')
++    return p
++
++
++def supported_host():
++    if platform.machine() != 'x86_64' or platform.freedesktop_os_release().get('ID') != 'ubuntu' or platform.freedesktop_os_release().get('VERSION_ID') != '24.04':
++        raise ValueError('this backend currently supports Ubuntu 24.04 x86-64')
++
++
++def configure(a, config):
++    supported_host()
++    print(f'PRL mainnet | PearlHash | {BACKEND} | backend fee 2%; pool fee per operator')
++    devices = discover_devices()
++    for d in devices:
++        if d.compute_capability == '8.6':
++            print(f'{d.uuid}  PCI {d.pci}  SM86')
++    def ask(key, prompt):
++        v = getattr(a, key)
++        return v if v is not None else input(prompt + ': ')
++    d = select_device(devices, normalize_uuid(ask('gpu_uuid', 'GPU UUID')))
++    miner = executable(Path(ask('miner', 'Official miner executable')).expanduser().resolve())
++    tls = a.tls
++    if tls is None:
++        answer = input('Pool transport [tls/plain]: ')
++        if answer not in ('tls','plain'):
++            raise ValueError('choose tls or plain')
++        tls = answer == 'tls'
++    c = validate(dict(schema=SCHEMA, miner=str(miner), sha256=BINARY_SHA, gpu=dict(uuid=d.uuid, pci=d.pci, compute_capability=d.compute_capability),
++                      pool=ask('pool','Pool hostname:port'), payout=ask('payout','Customer payout address or pool account'),
++                      worker=ask('worker','Worker name'), tls=tls, password=a.password or 'x'))
++    config.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
++    save(config,c)
++    print('Mainnet configuration saved. Start explicitly to connect.')
++    return 0
++
++
++def gpu_id(output, pci):
++    devices = DEVICE.findall(ANSI.sub('', output))
++    if len(devices) != 1 or pci_key(devices[0][1]) != pci_key(pci):
++        raise ValueError('SRBMiner CUDA inventory does not uniquely match the selected physical PCI device')
++    return devices[0][0]
++
++
++def arguments(c, index):
++    return [c['miner'], '--algorithm','pearlhash','--disable-cpu','--disable-gpu-amd','--disable-gpu-intel',
++            '--gpu-id',str(index),'--gpu-disable-oc','--pool',c['pool'],'--wallet',c['payout'],'--worker',c['worker'],
++            '--password',c.get('password','x'),'--tls',str(c['tls']).lower(),'--disable-worker-watchdog','--retry-time','5',
++            '--give-up-limit','3','--job-timeout','30','--gpu-off-temperature','75','--hashrate-report-interval',str(REPORT_INTERVAL)]
++
++
++@contextlib.contextmanager
++def terminal_child(args, env, cwd, lock_fds=()):
++    owner = os.getpid()
++    libc = ctypes.CDLL(None, use_errno=True)
++    def parent_guard():
++        if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0 or os.getppid() != owner:
++            os._exit(125)
++    master, slave = pty.openpty()
++    try:
++        try:
++            p = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=slave, stderr=slave, env=env, cwd=cwd,
++                                 start_new_session=True, preexec_fn=parent_guard, pass_fds=lock_fds)
++        finally:
++            os.close(slave)
++        try:
++            yield p, master
++        finally:
++            if p.poll() is None:
++                p.send_signal(signal.SIGINT)
++                try:
++                    p.wait(timeout=4)
++                except subprocess.TimeoutExpired:
++                    p.kill()
++                    p.wait(timeout=4)
++                    raise ValueError('owned backend required forced termination')
++            p.wait(timeout=4)
++    finally:
++        os.close(master)
++
++
++def chunk(fd, wait):
++    if not select.select([fd], [], [], wait)[0]:
++        return None
++    try:
++        return os.read(fd, 16384)
++    except OSError as e:
++        if e.errno == errno.EIO:
++            return b''
++        raise
++
++
++def enumerate_id(c, env, cwd):
++    data = bytearray()
++    end = time.monotonic() + 12
++    with terminal_child([c['miner'],'--list-devices','--disable-gpu-amd','--disable-gpu-intel'],env,cwd) as (p, fd):
++        while time.monotonic() < end and len(data) <= 131072:
++            part = chunk(fd,.2)
++            if part == b'':
++                if p.wait(timeout=2):
++                    raise ValueError('SRBMiner device enumeration failed')
++                return gpu_id(data.decode(errors='replace'), c['gpu']['pci'])
++            if part:
++                data.extend(part)
++    raise ValueError('SRBMiner device enumeration exceeded its bounds')
++
++
++CONSOLE_FAMILIES = (
++    ('backend_fee', re.compile(r'\bdev[ -]?fee\b', re.I)),
++    ('startup_autotune', re.compile(r'auto[ -]?tun|bench(?:mark|ing)|initializ|warm[ -]?up|ramp[ -]?up', re.I)),
++    ('disconnect', DISCONNECTED),
++    ('fault', re.compile(r'hardware error|thermal shutdown|GPU hung|CUDA error', re.I)),
++    ('pool_job', re.compile(r'\b(?:received new job|new job (?:received|from))\b', re.I)),
++    ('table_header', re.compile(
++        r'\bhashrate\b.*(?:\b(?:accepted|rejected|stale|power|temp)\b|\s+A\s+R\s+(?:I|S)\s*$)', re.I)),
++    ('share_report', re.compile(r'\b(?:accepted|rejected|stale)\b', re.I)),
++    ('rate_report', RATE),
++    ('connection', re.compile(r'connect|authoriz|subscrib|pool', re.I)),
++)
++CONSOLE_PRIVACY = re.compile(
++    r'(?i)\b(?:prl1[a-z0-9]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|[a-f0-9]{32,})\b'
++)
++MAX_CONSOLE_LINE = 8192
++MAX_LINES_PER_FAMILY = 12
++
++
++def console_family(line):
++    for name, pattern in CONSOLE_FAMILIES:
++        if pattern.search(line):
++            if name == 'pool_job' and re.search(r'\b(?:no|awaiting|waiting)\b.*\bnew job\b', line, re.I):
++                continue
++            return name
++    return 'other'
++
++
++class ConsoleLines:
++    """Frame CR/LF output, discarding overlong lines in full."""
++
++    def __init__(self):
++        self.partial = b''
++        self.dropping = False
++        self.discarded = 0
++
++    def finish(self):
++        line = self.partial.decode(errors='replace') if not self.dropping else ''
++        self.partial = b''
++        return line
++
++    def feed(self, part):
++        chunks = part.replace(b'\r', b'\n').split(b'\n')
++        for piece in chunks[:-1]:
++            if not self.dropping and len(self.partial) + len(piece) <= MAX_CONSOLE_LINE:
++                line = (self.partial + piece).decode(errors='replace')
++                if line:
++                    yield line
++            elif not self.dropping:
++                self.discarded += 1
++            self.partial = b''
++            self.dropping = False
++        if not self.dropping:
++            if len(self.partial) + len(chunks[-1]) > MAX_CONSOLE_LINE:
++                self.partial = b''
++                self.dropping = True
++                self.discarded += 1
++            else:
++                self.partial += chunks[-1]
++
++
++class ConsoleCapture:
++    def __init__(self, stream, config):
++        self.stream = stream
++        self.counts = Counter()
++        self.retained = Counter()
++        worker = config['worker']
++        secrets = {config['payout'], config['pool'], config['pool'].rsplit(':', 1)[0],
++                   config.get('password', 'x'), config['gpu']['uuid'], config['gpu']['pci']}
++        tokens = {value.casefold(): '[redacted]' for value in secrets if value}
++        tokens.setdefault(worker.casefold(), '[worker-1]')
++        options = [re.escape(x) if len(x) > 1 else r'(?<!\w)'+re.escape(x)+r'(?!\w)'
++                   for x in sorted(tokens, key=len, reverse=True)]
++        self.literal = re.compile('|'.join(options), re.I)
++        self.tokens = tokens
++
++    def observe(self, line, elapsed, owned, metrics):
++        line = ANSI.sub('', line)
++        line = ''.join(ch for ch in line if ch.isprintable())
++        family = console_family(line)
++        self.counts[family] += 1
++        if self.retained[family] >= MAX_LINES_PER_FAMILY:
++            return
++        cleaned = self.literal.sub(lambda match: self.tokens.get(match[0].casefold(), '[redacted]'), line)
++        cleaned = CONSOLE_PRIVACY.sub('[redacted]', cleaned)
++        record = dict(elapsed_s=round(elapsed, 3), family=family, owned_context=owned,
++                      decoded_metric_names=sorted(metrics), line=cleaned[:512])
++        print(json.dumps(record), file=self.stream, flush=True)
++        self.retained[family] += 1
++
++
++CONSOLE_TIMESTAMP = re.compile(r'^\[\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\]\s*')
++SRB_ROLLING = re.compile(r'^(1 min|15 min|1 hr|6 hr)\s+', re.I)
++SRB_ACK = re.compile(r'^GPU(\d+)\[t\d+\]\s+share\s+(accepted|rejected|stale)\b'
++                     r'.*\[pearlhash\]\[0\]\s*$', re.I)
++
++
++def decode_ack(line, index):
++    message = CONSOLE_TIMESTAMP.sub('', ANSI.sub('',line).strip())
++    match = SRB_ACK.fullmatch(message)
++    if match and match[1] == str(index) and console_family(message) != 'backend_fee':
++        return f'ack_{match[2].lower()}'
++    return None
++
++
++def decode_line(line, index):
++    """Return only recognized backend observations. Never expose wallet-bearing console lines."""
++    line = CONSOLE_TIMESTAMP.sub('', ANSI.sub('',line).strip())
++    events = {}
++    if console_family(line) in ('startup_autotune', 'backend_fee'):
++        return events
++    gpu = re.match(r'^#(\d+)\s+',line) or re.search(r'\bGPU\s*#?\s*(\d+)\b',line,re.I)
++    if gpu and gpu[1] != str(index):
++        return events
++    rate = RATE.search(line)
++    if rate and math.isfinite(float(rate[1])) and not re.search(r'average|efficiency|difficulty',line,re.I):
++        observation = dict(value=float(rate[1]), unit=rate[2])
++        rolling = SRB_ROLLING.match(line)
++        if rolling:
++            events[ROLLING_METRICS[rolling[1].lower()]] = observation
++        elif gpu and gpu[1] == str(index):
++            events['gpu_rate'] = observation
++        elif re.match(r'^(?:Hashrate\s+|Total(?:\s|:))',line,re.I):
++            events['total_rate'] = observation
++    # The retained live sample did not preserve a column header. Never infer
++    # accepted, rejected or stale counts from the table's positional integers.
++    return events
++
++
++def lock(stack, path, name):
++    f = stack.enter_context(open_device_lock(path,name))
++    try:
++        fcntl.flock(f,fcntl.LOCK_EX | fcntl.LOCK_NB)
++    except BlockingIOError:
++        raise ValueError(f'resource in use: {name}') from None
++    return f.fileno()
++
++
++class BoardGuardStop(ValueError):
++    def __init__(self, predicate, **observed):
++        super().__init__(f'GPU guard failed: {predicate}')
++        self.receipt = dict(predicate=predicate, observed_unix=time.time(), **observed)
++
++
++def board_check(c, child=None, expected_limit=None):
++    uuid = c['gpu']['uuid']
++    try:
++        b = sample(uuid)
++    except (ValueError, OSError, subprocess.SubprocessError):
++        raise BoardGuardStop('selected_board_sample_unavailable') from None
++    try:
++        matches = b['uuid'] == uuid and pci_key(b['pci']) == pci_key(c['gpu']['pci'])
++    except (ValueError, KeyError, TypeError):
++        matches = False
++    if not matches:
++        raise BoardGuardStop('physical_identity_mismatch')
++    observed = dict(temperature_c=b['temperature_c'], watts=b['board_w'])
++    if b['temperature_c'] is None:
++        raise BoardGuardStop('temperature_unavailable', **observed)
++    if b['temperature_c'] >= 75:
++        raise BoardGuardStop('temperature_at_or_above_limit', limit_c=75, **observed)
++    if b['board_w'] is None:
++        raise BoardGuardStop('board_watts_unavailable', **observed)
++    try:
++        admit(b,uuid,b['pci'])
++    except ValueError:
++        raise BoardGuardStop('native_capability_or_vram_admission',
++                             compute_capability=b['compute_capability'],
++                             vram_free_mib=b['vram_free_mib'], **observed) from None
++    try:
++        caps = query('gpu', 'power.limit,enforced.power.limit', uuid)
++    except (ValueError, OSError, subprocess.SubprocessError):
++        raise BoardGuardStop('power_limit_readback_unavailable', **observed) from None
++    if len(caps) != 1 or len(caps[0]) != 2:
++        raise BoardGuardStop('power_limit_shape_invalid', **observed)
++    configured, enforced = map(numeric, caps[0])
++    if configured is None or configured <= 0 or configured != enforced or (expected_limit is not None and configured != expected_limit):
++        raise BoardGuardStop('power_limit_readback_mismatch', configured_w=configured,
++                             enforced_w=enforced, expected_w=expected_limit, **observed)
++    try:
++        owners = compute_owners()
++    except (ValueError, OSError, subprocess.SubprocessError):
++        raise BoardGuardStop('compute_roster_unavailable', **observed) from None
++    if any(gpu == uuid and pid != child for gpu,pid in owners):
++        raise BoardGuardStop('selected_gpu_has_foreign_owner', **observed)
++    if any(pid == child and gpu != uuid for gpu,pid in owners):
++        raise BoardGuardStop('owned_process_seen_on_other_gpu', **observed)
++    return dict(**observed, limit_w=configured, model=b['model'],
++                owned_context=(uuid, child) in owners)
++
++
++def lock_held(root):
++    with open_device_lock(root,'session.lock') as fd:
++        try:
++            fcntl.flock(fd,fcntl.LOCK_EX | fcntl.LOCK_NB)
++        except BlockingIOError:
++            return True
++    return False
++
++
++def snapshot(root):
++    path = root/'status.json'
++    if not path.exists():
++        return {'state':'idle','backend':BACKEND,'network':'PRL mainnet'}
++    s = read(path)
++    if s['state'] in ('starting','running') and not lock_held(root):
++        s['state'] = 'interrupted'
++    return s
++
++
++def stop(root):
++    s = snapshot(root)
++    if s['state'] not in ('starting','running'):
++        print('No owned mainnet session is running.')
++        return 0
++    # A delayed stop can address only this generation. Never signal a PID from disk.
++    marker = root / ('stop-' + uuid.UUID(s['session']).hex)
++    marker.touch(mode=0o600, exist_ok=True)
++    for _ in range(100):
++        now = snapshot(root)
++        if now.get('session') != s['session'] or now['state'] not in ('starting','running'):
++            print('Owned mainnet session ended.')
++            return 0
++        time.sleep(.2)
++    raise ValueError('owned session has not confirmed cleanup; inspect status')
++
++
++def run(c, root, seconds, expected_limit=None, diagnostic_console=False):
++    supported_host()
++    d = verify_selected(c['gpu'],discover_devices())
++    executable(c['miner'])
++    with contextlib.ExitStack() as stack:
++        session_fd = lock(stack,root,'session.lock')
++        g = ensure_device_lock_root(Path.home())
++        fds = (session_fd,lock(stack,g,'gpu-exclusive.lock'),lock(stack,g,f'{d.uuid}.lock'))
++        try:
++            initial = board_check(c, expected_limit=expected_limit)
++        except BoardGuardStop as error:
++            status = dict(network='PRL mainnet', backend=BACKEND, state='failed',
++                          error=str(error), guard_failure=error.receipt)
++            save(root/'status.json', status)
++            raise
++        token = uuid.uuid4().hex
++        work = private_dir(root/token)
++        marker = root/('stop-'+token)
++        env = child_environment(d,token, {'PATH':'/usr/bin:/bin', 'LANG':'C.UTF-8', 'HOME':str(work), 'TERM':'dumb'})
++        env['CUDA_DEVICE_ORDER'] = 'PCI_BUS_ID'
++        start = time.monotonic()
++        limit = initial['limit_w']
++        s = dict(network='PRL mainnet', backend=BACKEND, backend_sha256=BINARY_SHA, backend_fee_percent=2,
++                 pool_fee='per pool operator',pool=c['pool'],worker=c['worker'],gpu=d.uuid,pci=d.pci,session=token,
++                 state='starting',report_interval_s=REPORT_INTERVAL,backend_metrics={},board=initial,
++                 pool_observed_rate=None,pool_observed_accepted=None,started_unix=time.time())
++        status = root/'status.json'
++        save(status,s)
++        cancelling = False
++        def cancel(*_):
++            nonlocal cancelling
++            cancelling = True
++        for sig in (signal.SIGTERM,signal.SIGINT):
++            old = signal.signal(sig,cancel)
++            stack.callback(signal.signal,sig,old)
++        try:
++            idx = enumerate_id(c,env,work)
++            board_check(c, expected_limit=limit)
++            if cancelling or marker.exists():
++                s['state']='stopped'
++                return 0
++            with contextlib.ExitStack() as diagnostics, terminal_child(arguments(c,idx),env,work,fds) as (child, fd), (work/'observations.jsonl').open('x') as log:
++                capture = None
++                if diagnostic_console:
++                    path = work/'backend-console.redacted.jsonl'
++                    capture_fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
++                    stream = diagnostics.enter_context(os.fdopen(capture_fd, 'w'))
++                    capture = ConsoleCapture(stream, c)
++                    s['console_capture_counts'] = capture.counts
++                    s['console_retained_counts'] = capture.retained
++                boot_time = time.monotonic()
++                s.update(state='running',pid=child.pid,srb_gpu_id=idx,connection='awaiting backend work')
++                save(status,s)
++                print(f'{BACKEND} | PRL mainnet | GPU{idx} | {c["pool"]} | Ctrl-C to stop',flush=True)
++                lines = ConsoleLines()
++                next_sample = 0
++                last_progress = time.monotonic()
++                disconnected = False
++                first_job = None
++                acknowledgments = Counter()
++                while True:
++                    now = time.monotonic()
++                    if cancelling or marker.exists() or (seconds and now-start >= seconds):
++                        s['state']='stopped'
++                        break
++                    if now >= next_sample:
++                        s['board'] = dict(**board_check(c,child.pid,limit),observed_unix=time.time())
++                        if not s['board']['owned_context'] and now-boot_time > 30:
++                            raise ValueError('owned CUDA context absent for the selected GPU')
++                        s['duration_s'] = round(now-start,3)
++                        save(status,s)
++                        log.write(json.dumps(s)+'\n')
++                        log.flush()
++                        next_sample = now+1
++                    if now-last_progress > 90:
++                        raise ValueError('no fresh backend work/rate observation for 90s; inspect pool, network and backend')
++                    part = chunk(fd,.15)
++                    if part == b'' or (part is None and child.poll() is not None):
++                        if capture is not None:
++                            tail = lines.finish()
++                            if tail:
++                                capture.observe(tail, now-start, s['board']['owned_context'], {})
++                            s['overlong_console_lines_discarded'] = lines.discarded
++                        raise ValueError(f'backend exited unexpectedly (exit {child.poll()}); check endpoint, wallet and device')
++                    if part:
++                        for line in lines.feed(part):
++                            text = ANSI.sub('',line)
++                            events = decode_line(text,idx) if s['board']['owned_context'] else {}
++                            acknowledgment = decode_ack(text,idx) if s['board']['owned_context'] else None
++                            if acknowledgment:
++                                acknowledgments[acknowledgment] += 1
++                                events[acknowledgment] = acknowledgments[acknowledgment]
++                            if capture is not None:
++                                capture.observe(text, now-start, s['board']['owned_context'], events)
++                            if DISCONNECTED.search(text):
++                                disconnected = True
++                                s['connection']='disconnected; retrying'
++                            if re.search(r'\b(?:hardware error|thermal shutdown|GPU hung|CUDA error)\b', text, re.I):
++                                raise ValueError('backend reported a hardware or thermal fault')
++                            connected = re.search(r'Connected to (\S+) \[pearlhash\]\s*$', text, re.I)
++                            if connected and connected[1].casefold() in {
++                                c['pool'].casefold(), c['pool'].rsplit(':',1)[0].casefold()
++                            }:
++                                disconnected = False
++                                s['connection'] = 'backend connected to configured pool'
++                            observed_work = any(events.get(key, {}).get('value', 0) > 0
++                                                for key in ('gpu_rate','total_rate'))
++                            pool_job = console_family(text) == 'pool_job'
++                            if pool_job or (observed_work and not disconnected):
++                                last_progress = now
++                            if pool_job and first_job is None:
++                                first_job = time.time()
++                                s['first_pool_job_notice_unix'] = first_job
++                            if pool_job:
++                                disconnected = False
++                                s['connection']='backend received work'
++                            for key,value in events.items():
++                                s['backend_metrics'][key] = dict(value=value,observed_unix=time.time())
++                        if capture is not None:
++                            s['overlong_console_lines_discarded'] = lines.discarded
++            for _ in range(5):
++                if not any(gpu == d.uuid for gpu, _pid in compute_owners()):
++                    break
++                time.sleep(.2)
++            else:
++                raise ValueError('selected GPU compute roster did not drain after cleanup')
++            s.update(state='stopped', cleanup='child reaped and selected CUDA roster empty')
++            return 0
++        except BaseException as e:
++            s.update(state='failed',error=str(e))
++            if isinstance(e, BoardGuardStop):
++                s['guard_failure'] = e.receipt
++            raise
++        finally:
++            s.update(duration_s=round(time.monotonic()-start,3),ended_unix=time.time())
++            save(status,s)
++            save(work/'terminal.json',s)
++            marker.unlink(missing_ok=True)
++
++
++def main(argv):
++    p=argparse.ArgumentParser(prog='sidecar prl-mainnet',description=f'PRL mainnet | PearlHash | external {BACKEND} | 2% backend fee plus pool fees')
++    sub=p.add_subparsers(dest='command',required=True)
++    cf=sub.add_parser('config',help='choose pool, exact payout, worker, CUDA GPU and separate miner')
++    for key in ('miner','pool','payout','worker','gpu-uuid'):
++        cf.add_argument('--'+key)
++    cf.add_argument('--password',help='pool pass field, defaults to x; avoid putting secrets on the command line')
++    cf.add_argument('--tls',action=argparse.BooleanOptionalAction,default=None)
++    sub.add_parser('check',help='verify configured executable and physical device')
++    start=sub.add_parser('start',help='mine in foreground on the configured GPU')
++    start.add_argument('--confirm-pool-connection',action='store_true',required=True)
++    start.add_argument('--seconds', type=int, default=3600, help='bounded duration, default 3600 seconds')
++    start.add_argument('--diagnostic-console', action='store_true', help='retain bounded redacted console samples privately')
++    start.add_argument('--expected-limit-w', type=float, help='required configured and enforced board cap for an admitted run')
++    sub.add_parser('status',help='show backend metrics, pool observations and board telemetry')
++    sub.add_parser('stop',help='request cleanup of this user’s owned mainnet session')
++    a=p.parse_args(argv)
++    config=Path(os.getenv('XDG_CONFIG_HOME',Path.home()/'.config'))/'sidecar/prl-mainnet.json'
++    try:
++        root=private_dir(Path(os.getenv('XDG_STATE_HOME',Path.home()/'.local/state'))/'sidecar/prl-mainnet')
++        if a.command=='config':
++            with contextlib.ExitStack() as stack:
++                lock(stack,root,'session.lock')
++                return configure(a,config)
++        if a.command=='stop':
++            return stop(root)
++        if a.command=='status':
++            s=snapshot(root)
++            print(f'PRL mainnet | {BACKEND} | PearlHash | backend fee 2% | {s["state"]}')
++            if s.get('session'):
++                print(f'Pool {s["pool"]} | worker {s["worker"]} | GPU {s["gpu"]} | {s.get("duration_s",0):.1f} s')
++                if s.get('error'):
++                    print(s['error'])
++                print(f'Connection: {s.get("connection", "unknown")}')
++                print('Backend samples (10 s requested report interval; backend averaging window unknown):')
++                for key in METRICS:
++                    observation=s['backend_metrics'].get(key)
++                    value='unavailable'
++                    if observation:
++                        val=observation['value']
++                        value=f'{val["value"]} {val["unit"]}' if isinstance(val,dict) else str(val)
++                        age=time.time()-observation['observed_unix']
++                        value+=f' ({age:.1f} s ago' + (', stale)' if age>REPORT_EXPIRY or s['state']!='running' else ')')
++                    labels = {value: f'backend rolling rate ({name})' for name,value in ROLLING_METRICS.items()}
++                    label = (f'backend share acknowledgments ({key[4:]})' if key in ACK_METRICS
++                             else labels.get(key, key))
++                    print(f'  {label}: {value}')
++                b=s['board']
++                print(f'NVIDIA board (last sample): {b["watts"]} W | {b["temperature_c"]} C')
++            print('Pool-observed rate and accepted work: unavailable (no pool-side observation).')
++            return 0
++        if not config.is_file():
++            raise ValueError('no mainnet configuration; run sidecar prl-mainnet config')
++        metadata = config.lstat()
++        if not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != os.getuid() or metadata.st_mode & 0o077:
++            raise ValueError('mainnet configuration must be a private user-owned file')
++        c=validate(read(config))
++        if a.command=='check':
++            supported_host()
++            executable(c['miner'])
++            verify_selected(c['gpu'],discover_devices())
++            print(f'PRL mainnet | verified {BACKEND} executable and configured physical GPU')
++            return 0
++        if a.seconds is not None and not 1 <= a.seconds <= 86400:
++            raise ValueError('--seconds must be between 1 and 86400')
++        if a.expected_limit_w is not None and (not math.isfinite(a.expected_limit_w) or a.expected_limit_w <= 0):
++            raise ValueError('expected board cap must be finite and positive')
++        return run(c,root,a.seconds,a.expected_limit_w,a.diagnostic_console)
++    except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError, EOFError) as e:
++        print(f'PRL mainnet: {e}',file=sys.stderr)
++        return 2
+diff --git a/tests/test_prl_mainnet.py b/tests/test_prl_mainnet.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_prl_mainnet.py
+@@ -0,0 +1,252 @@
++import contextlib
++import io
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++from tools import prl_mainnet as prl
++
++GPU = 'GPU-01234567-890a-bcde-f012-34567890abcd'
++PCI = '00000000:02:00.0'
++ROOT = Path(__file__).resolve().parents[1]
++
++
++class MainnetTests(unittest.TestCase):
++    def config(self):
++        return dict(schema=prl.SCHEMA, sha256=prl.BINARY_SHA, pool='pool.example:3333',
++                    tls=True, payout='Customer.Address', worker='Rig-ONE',
++                    miner='/opt/SRBMiner-MULTI', gpu={'uuid': GPU, 'pci': PCI, 'compute_capability':'8.6'})
++
++    def test_args_preserve_payout_and_isolate_backend(self):
++        cfg = prl.validate(self.config())
++        args = prl.arguments(cfg, '3')
++        self.assertEqual(args[args.index('--wallet')+1], 'Customer.Address')
++        self.assertEqual(args[args.index('--worker')+1], 'Rig-ONE')
++        self.assertEqual(args[args.index('--gpu-id')+1], '3')
++        self.assertIn('--disable-cpu', args)
++        self.assertIn('--gpu-disable-oc', args)
++        self.assertNotIn('--api-enable', args)
++        self.assertIn('--job-timeout', args)
++
++    def test_rejects_extra_pool_or_payout(self):
++        for field, bad in [('pool','pool.example:3333,other:9'), ('payout','a;b'),
++                           ('pool','pool.example:0'), ('worker','--api-enable'),
++                           ('password','x!y'), ('miner','relative')]:
++            with self.subTest(field=field, bad=bad), self.assertRaises(ValueError):
++                prl.validate(self.config() | {field: bad})
++
++    def test_cuda_id_from_bdf_only(self):
++        line = 'GPU3 [CUDA][0] [0000:02:00.0]'
++        self.assertEqual(prl.gpu_id(line, PCI), '3')
++        for text in ['', line+'\n'+line, line.replace('02:00','03:00')]:
++            with self.assertRaises(ValueError):
++                prl.gpu_id(text, PCI)
++
++    def test_recorded_format_counters_and_units(self):
++        self.assertEqual(prl.decode_line('\x1b[32mGPU3 17.2 MH/s [ 8 | 2 | 1 ]','3'),
++                         {'gpu_rate': {'value':17.2,'unit':'MH/s'}})
++        self.assertEqual(prl.decode_line('Total: 17.2 MH/s', '3'),
++                         {'total_rate': {'value':17.2,'unit':'MH/s'}})
++        for line in ['GPU2 10 MH/s accepted: 8', 'dev fee Total: 20 MH/s',
++                     'pool difficulty: 3000', 'Total average 40 MH/s']:
++            self.assertEqual(prl.decode_line(line,'3'), {})
++
++    def test_console_capture_redacts_before_truncation(self):
++        config = self.config() | {'password': 'fooSecret'}
++        stream = io.StringIO()
++        capture = prl.ConsoleCapture(stream, config)
++        capture.observe('\x1b[31mConnected WORKER=rig-one Customer.Address fooSecret '
++                        'pool.example:3333 GPU=' + GPU + ' foo@example.com\x1b[0m',
++                        .125, True, {})
++        row = json.loads(stream.getvalue())
++        self.assertEqual(row['family'], 'connection')
++        for value in ('rig-one', 'Customer.Address', 'fooSecret', 'pool.example', GPU, 'foo@example.com'):
++            self.assertNotIn(value.casefold(), row['line'].casefold())
++        self.assertNotIn('\x1b', row['line'])
++        self.assertIn('[worker-1]', row['line'])
++
++    def test_framing_reassembles_literals_and_discards_overlong_lines(self):
++        lines = prl.ConsoleLines()
++        self.assertEqual(list(lines.feed(b'Pool account Customer.')), [])
++        self.assertEqual(list(lines.feed(b'Address\r\nGPU3 10 MH/s\n')),
++                         ['Pool account Customer.Address', 'GPU3 10 MH/s'])
++        self.assertEqual(list(lines.feed(b'x' * (prl.MAX_CONSOLE_LINE + 1))), [])
++        self.assertEqual(list(lines.feed(b'secret-tail\nnew job\n')), ['new job'])
++        self.assertEqual(lines.discarded, 1)
++        self.assertEqual(list(lines.feed(b'partial last record')), [])
++        self.assertEqual(lines.finish(), 'partial last record')
++        self.assertEqual(lines.finish(), '')
++
++    def test_autotune_rate_is_not_work_and_capture_budget_is_per_family(self):
++        stream = io.StringIO()
++        capture = prl.ConsoleCapture(stream, self.config())
++        for _ in range(100):
++            line = 'Autotune GPU3 142 MH/s'
++            self.assertFalse(prl.decode_line(line,'3'))
++            capture.observe(line, 1, True, {})
++        capture.observe('new job received', 2, True, {})
++        event = prl.decode_line('Total: 11 MH/s','3')
++        capture.observe('Total: 11 MH/s', 3, True, event)
++        self.assertEqual(len(stream.getvalue().splitlines()), prl.MAX_LINES_PER_FAMILY + 2)
++        self.assertEqual(capture.counts['startup_autotune'],100)
++        self.assertEqual(prl.console_family('new job received'),'pool_job')
++        self.assertEqual(event['total_rate']['value'],11)
++
++    def test_work_attribution_excludes_negated_and_backend_fee_notices(self):
++        for line in ('No new job received', 'Waiting for new job from pool',
++                     'Dev fee new job received', 'Autotune new job received'):
++            self.assertNotEqual(prl.console_family(line), 'pool_job')
++        self.assertEqual(prl.console_family('new job received from pool'), 'pool_job')
++        self.assertEqual(prl.console_family('Received new job'), 'pool_job')
++        self.assertEqual(prl.decode_line('dev-fee Total: 50 TH/s', '3'), {})
++
++    def test_real_srb393_report_and_share_formats(self):
++        prefix = '[2026-12-06 08:32:16] '
++        hardware = '#0 RTX 3080 123.56 TH/s 293.8W 0.421 - 56C 1755 963 9251 0 0 0'
++        total = '    Hashrate 123.56 TH/s 293.8W 0.421 0 0 0'
++        ack = 'GPU0[t0] share accepted [   30ms] [pearlhash][0]'
++        rate = {'value': 123.56, 'unit': 'TH/s'}
++        self.assertEqual(prl.decode_line(prefix+hardware,'0'), {'gpu_rate':rate})
++        self.assertEqual(prl.decode_line(prefix+total,'0'), {'total_rate':rate})
++        for label,key in [('1 min','avg_1_min'),('15 min','avg_15_min'),
++                          ('1 hr','avg_1_hr'),('6 hr','avg_6_hr')]:
++            self.assertEqual(prl.decode_line(prefix+f'    {label}                  123.56 TH/s','0'), {key:rate})
++        self.assertEqual(prl.decode_line(prefix+'Autotune #0 123.56 TH/s','0'), {})
++        self.assertEqual(prl.decode_line(prefix+total.replace('0 0 0','9 3 2'),'0'), {'total_rate':rate})
++        self.assertEqual(prl.decode_line(prefix+'Accepted: 42 Rejected: 3 Stale: 1','0'), {})
++        self.assertTrue(prl.DISCONNECTED.search('Job timeout detected, reconnecting to pool.. [pearlhash]'))
++        self.assertTrue(prl.DISCONNECTED.search('Pool unexpectedly closed the connection [pearlhash]'))
++        self.assertEqual(prl.console_family('GPU   Hashrate   Power   A   R   I'), 'table_header')
++        self.assertEqual(prl.decode_line(prefix+hardware,'1'), {})
++        self.assertEqual(prl.decode_line(prefix+ack,'0'), {})
++        self.assertEqual(prl.decode_ack(prefix+ack,'0'), 'ack_accepted')
++        self.assertEqual(prl.decode_ack(prefix+ack.replace('accepted','rejected'),'0'), 'ack_rejected')
++        self.assertIsNone(prl.decode_ack(prefix+ack,'1'))
++        self.assertIsNone(prl.decode_ack(prefix+ack.replace('[0]','[1]'),'0'))
++        self.assertIsNone(prl.decode_ack(prefix+'dev fee '+ack,'0'))
++
++    def test_missing_or_wrong_executable(self):
++        for name in ('missing', 'wrong'):
++            with tempfile.TemporaryDirectory() as d:
++                wrong=Path(d)/'wrong'
++                wrong.write_text('wrong')
++                wrong.chmod(0o700)
++                with self.assertRaisesRegex(ValueError, 'official executable'):
++                    prl.executable(Path(d)/name)
++
++    def test_lock_conflict(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d)
++            with contextlib.ExitStack() as held, contextlib.ExitStack() as challenger:
++                prl.lock(held,root,'session.lock')
++                with self.assertRaisesRegex(ValueError, 'resource in use'):
++                    prl.lock(challenger,root,'session.lock')
++
++    def test_device_ownership_and_power_fail_closed(self):
++        cfg=self.config()
++        board=dict(uuid=GPU,pci=PCI,model='RTX',compute_capability='8.6',
++                   temperature_c=35,board_w=50,vram_free_mib=4000)
++        with patch.object(prl,'sample',return_value=board), patch.object(
++            prl,'query',return_value=[['170','170']]), patch.object(
++            prl,'compute_owners',return_value=[(GPU,555)]):
++            self.assertTrue(prl.board_check(cfg,555,170)['owned_context'])
++            with self.assertRaisesRegex(ValueError,'foreign_owner'):
++                prl.board_check(cfg,556,170)
++            with self.assertRaisesRegex(ValueError,'limit'):
++                prl.board_check(cfg,555,200)
++
++    def test_guard_records_exact_predicate_and_trigger_sample(self):
++        board=dict(uuid=GPU,pci=PCI,model='RTX',compute_capability='8.6',
++                   temperature_c=74,board_w=295.0,vram_free_mib=4000)
++        cases = [
++            ({'temperature_c':75}, 'temperature_at_or_above_limit'),
++            ({'temperature_c':None}, 'temperature_unavailable'),
++            ({'board_w':None}, 'board_watts_unavailable'),
++            ({'pci':'00000000:03:00.0'}, 'physical_identity_mismatch'),
++            ({'vram_free_mib':256}, 'native_capability_or_vram_admission'),
++        ]
++        for update,predicate in cases:
++            with self.subTest(predicate=predicate), patch.object(prl,'sample',return_value=board | update):
++                with self.assertRaises(prl.BoardGuardStop) as result:
++                    prl.board_check(self.config())
++                evidence=result.exception.receipt
++                self.assertEqual(evidence['predicate'],predicate)
++                if 'temperature_c' in update:
++                    self.assertEqual(evidence['temperature_c'],update['temperature_c'])
++                if predicate == 'temperature_at_or_above_limit':
++                    self.assertEqual(evidence['limit_c'],75)
++                    self.assertEqual(evidence['watts'],295.0)
++
++    def test_pty_child_cleanup_and_unrelated_process(self):
++        child_cmd=[sys.executable,'-c','import time; time.sleep(30)']
++        with tempfile.TemporaryDirectory() as d, subprocess.Popen(child_cmd) as peer:
++            try:
++                with prl.terminal_child(child_cmd, os.environ.copy(), d) as (child, _fd):
++                    self.assertIsNone(child.poll())
++                self.assertIsNotNone(child.poll())
++                self.assertIsNone(peer.poll())
++            finally:
++                peer.terminate()
++
++    def test_supervised_lifecycle_reconnect_and_exit(self):
++        from sidecar_pool.gpu_identity import GpuDevice
++        dev=GpuDevice(GPU,PCI.lower(),'8.6',8192,7000)
++        board={'watts':57,'temperature_c':44,'limit_w':170,'model':'Fixture',
++               'owned_context':True}
++        program=("import time; print('connection lost',flush=True); "
++                 "time.sleep(.15); print('new job received',flush=True); "
++                 "print('GPU3 17.2 MH/s [ 8 | 2 | 1 ]',flush=True); time.sleep(30)")
++        for code in (program, "raise SystemExit(7)"):
++            with self.subTest(code=code), tempfile.TemporaryDirectory() as d:
++                root=Path(d)
++                with patch.object(prl,'supported_host'), patch.object(
++                    prl,'discover_devices',return_value=(dev,)), patch.object(
++                    prl,'executable'), patch.object(prl,'ensure_device_lock_root',return_value=root), patch.object(
++                    prl,'enumerate_id',return_value='3'), patch.object(
++                    prl,'arguments',return_value=[sys.executable,'-c',code]), patch.object(
++                    prl,'board_check',return_value=board), patch.object(
++                    prl,'compute_owners',return_value=[]), contextlib.redirect_stdout(io.StringIO()):
++                    if code == program:
++                        self.assertEqual(prl.run(self.config(),root,1,diagnostic_console=True),0)
++                        state=prl.snapshot(root)
++                        self.assertEqual(state['state'],'stopped')
++                        self.assertEqual(state['backend_metrics']['gpu_rate']['value'],{'value':17.2,'unit':'MH/s'})
++                        self.assertNotIn('accepted',state['backend_metrics'])
++                        self.assertEqual(state['connection'],'backend received work')
++                        self.assertIn('roster empty',state['cleanup'])
++                        output=root/state['session']/'backend-console.redacted.jsonl'
++                        families=[json.loads(line)['family'] for line in output.read_text().splitlines()]
++                        self.assertEqual(families,['disconnect','pool_job','rate_report'])
++                        self.assertEqual(output.stat().st_mode & 0o777,0o600)
++                    else:
++                        with self.assertRaisesRegex(ValueError,'backend exited unexpectedly'):
++                            prl.run(self.config(),root,1)
++                        self.assertEqual(prl.snapshot(root)['state'],'failed')
++                    self.assertFalse(prl.lock_held(root))
++
++    def test_stop_marker_addresses_one_generation(self):
++        old='a'*32
++        with tempfile.TemporaryDirectory() as d, patch.object(
++                prl,'snapshot',side_effect=[{'state':'running','session':old},
++                                           {'state':'running','session':'b'*32}]):
++            root=Path(d)
++            with contextlib.redirect_stdout(io.StringIO()):
++                self.assertEqual(prl.stop(root),0)
++            self.assertEqual([f.name for f in root.iterdir()],['stop-'+old])
++
++    def test_cli_modes_are_distinct_and_confirmation_required(self):
++        for prefix, label in [('prl-mainnet','SRBMiner-MULTI'),('fp8-testnet2','native Sidecar')]:
++            r=subprocess.run([ROOT/'sidecar',prefix,'--help'],text=True,capture_output=True,check=True)
++            self.assertIn(label,r.stdout)
++        r=subprocess.run([ROOT/'sidecar','prl-mainnet','start'],capture_output=True)
++        self.assertEqual(r.returncode,2)
++        self.assertIn(b'--confirm-pool-connection',r.stderr)
++
++
++if __name__ == '__main__':
++    unittest.main()

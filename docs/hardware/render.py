@@ -34,11 +34,30 @@ def table(data):
             v = r[key]
             return '—' if v is None else f'{v:,.2f}'
         lines.append(f"| {r['hardware']} | {r['scope']} | {r['status']} | {display('wall_seconds')} | {' · '.join(rates) or '—'} | {display('average_board_w')} | {display('peak_observed_temperature_c')} |")
+    lines += ['', '## Current PRL share and sampling coverage', '',
+              'These are customer-work acknowledgments reported by SRBMiner. An em dash means that an exact count could not be established. The coverage columns give the observed time used for the rate and board-power averages after warm-up.', '',
+              '| GPU | Backend | Rate coverage (s) | Board coverage (s) | Accepted | Rejected | Stale |',
+              '|---|---|---:|---:|---:|---:|---:|']
+    for r in data['records']:
+        rate_coverage = r.get('sampled_rate_seconds', r.get('rate_coverage_s'))
+        if rate_coverage is None or 'current prl' not in r['scope'].lower():
+            continue
+        board_coverage = r.get('sampled_board_seconds', r.get('board_coverage_s'))
+        counts = r['counts']
+        cells = []
+        for key in ('accepted', 'rejected', 'stale'):
+            count = counts.get(key, counts.get('backend_' + key))
+            observed = r.get('distinct_accepted_ack_counts_observed_in_window')
+            if key == 'accepted' and count is None and observed:
+                cells.append(f'{observed} observed, boundary delta unknown')
+            else:
+                cells.append('—' if count is None else str(count))
+        lines.append(f"| {r['hardware']} | {r['backend']} | {rate_coverage:,.2f} | {board_coverage:,.2f} | {' | '.join(cells)} |")
     lines += ['', '## Interpretation', '',
               'See the dated [hardware inventory](inventory.md) for device counts, operating systems and pending qualification conditions.', '',
               '* Arithmetic fixture rates use timed blocks. Each card ran two orders of six batch sizes and six policies. Temperature is the highest captured value; the short arithmetic runs sampled too sparsely for sustained power or efficiency.',
               '* For native FP8, full-wall time includes search, proving, independent verification and drain. The verifier also had to reject a corrupted proof. The external current-PRL miner reports its own algorithm and units.',
-              '* A stopped job remains in the record even when it produced zero completed work. Rate fields stay empty if the timing window never completed.',
+              '* A partial run may have valid rate samples before a guard stops it. Its row gives the measured interval. A full-window rate requires a complete scored window.',
               '', '## Repeat runs', '']
     repeated = [(k,v) for k,v in comparisons.items() if len(v)>1]
     if not repeated:

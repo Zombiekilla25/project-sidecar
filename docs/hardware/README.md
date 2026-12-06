@@ -14,8 +14,25 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | RTX 3080 10 GiB | Current PRL mainnet, 220 W | pass | 1,800.00 | Miner time-weighted 108.997 TH/s | 209.66 | 69.00 |
 | RTX 3080 10 GiB | Pearl V4 FP8, private Testnet2 | pass | 1,815.49 | Full-wall eligible-ticket work 21,081.402 FP8 H/s · Private-pool difficulty-equivalent estimate 21,370.208 FP8 work units/s | 13.88 | 40.00 |
 | Core i9-9900K | offline CPU proof, same Testnet2 witness | pass | 106.93 | — | — | 72.00 |
-| RTX 3080 10 GiB + Core i9-9900K | Private Testnet2, hard cancel | pass | 1,800.03 | Full-wall eligible-ticket work 28,544.105 FP8 H/s · Private-pool difficulty-equivalent estimate 20,388.666 FP8 work units/s | 13.42 | 40.00 |
-| RTX 3080 10 GiB + Core i9-9900K | Private Testnet2, bounded discard | pass | 1,819.58 | Full-wall eligible-ticket work 26,652.703 FP8 H/s · Private-pool difficulty-equivalent estimate 20,169.632 FP8 work units/s | 14.13 | 40.00 |
+| RTX 3070 8 GiB | Private FP8 Testnet2, single Jammy search card | pass | 664.57 | Target-weighted independently accepted 17,356.054 work units/s | 27.54 | 38.00 |
+| RTX 3060 12 GiB | Private FP8 Testnet2 first-share canary | partial | — | — | — | 42.00 |
+| RTX 3060 12 GiB | Current PRL mainnet, incomplete 30-minute interval | partial | 689.50 | Post-warmup miner display, time-weighted 55.100 TH/s | 159.55 | 73.00 |
+| RTX 3080 10 GiB + Core i9-9900K | Private FP8 Testnet2, immediate cancellation | pass | 1,800.03 | Completed eligible work 28,544.105 FP8 H/s · Target-weighted independently accepted 20,388.666 work units/s | 13.42 | 40.00 |
+| RTX 3080 10 GiB + Core i9-9900K | Private FP8 Testnet2, bounded discard | pass | 1,819.58 | Completed eligible work 26,652.703 FP8 H/s · Target-weighted independently accepted 20,169.632 work units/s | 14.13 | 40.00 |
+| RTX 3070 8 GiB | Current PRL mainnet, incomplete 30-minute interval | partial | 689.01 | Post-warmup miner display, time-weighted 66.800 TH/s | 79.86 | 52.00 |
+| RTX 3060 12 GiB + two RTX 3070 8 GiB | Private FP8 Testnet2, shared-prover three-card run | pass | 667.60 | Aggregate target-weighted independently accepted 16,491.893 work units/s | — | 39.00 |
+| RTX 3060 Ti 8 GiB | Current PRL mainnet, 30-minute scored interval | pass | 2,157.66 | Post-warmup miner display, time-weighted 72.518 TH/s | 183.69 | 70.00 |
+
+## Current PRL share and sampling coverage
+
+These are customer-work acknowledgments reported by SRBMiner. An em dash means that an exact count could not be established. The coverage columns give the observed time used for the rate and board-power averages after warm-up.
+
+| GPU | Backend | Rate coverage (s) | Board coverage (s) | Accepted | Rejected | Stale |
+|---|---|---:|---:|---:|---:|---:|
+| RTX 3080 10 GiB | SRBMiner-MULTI 3.9.3 | 1,790.19 | 1,799.24 | 17 | 0 | 0 |
+| RTX 3060 12 GiB | SRBMiner-MULTI 3.9.0 | 270.31 | 389.28 | 2 | — | — |
+| RTX 3070 8 GiB | SRBMiner-MULTI 3.9.0 | 270.06 | 388.62 | 6 observed, boundary delta unknown | — | — |
+| RTX 3060 Ti 8 GiB | SRBMiner-MULTI 3.9.3 | 1,780.51 | 1,798.91 | 20 | — | — |
 
 ## Interpretation
 
@@ -23,7 +40,7 @@ See the dated [hardware inventory](inventory.md) for device counts, operating sy
 
 * Arithmetic fixture rates use timed blocks. Each card ran two orders of six batch sizes and six policies. Temperature is the highest captured value; the short arithmetic runs sampled too sparsely for sustained power or efficiency.
 * For native FP8, full-wall time includes search, proving, independent verification and drain. The verifier also had to reject a corrupted proof. The external current-PRL miner reports its own algorithm and units.
-* A stopped job remains in the record even when it produced zero completed work. Rate fields stay empty if the timing window never completed.
+* A partial run may have valid rate samples before a guard stops it. Its row gives the measured interval. A full-window rate requires a complete scored window.
 
 ## Repeat runs
 

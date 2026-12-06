@@ -212,7 +212,7 @@
       "peak_observed_temperature_c": 39.0,
       "system_power_w": null,
       "evidence": "c520e72090566fcb35dbc2a462d493defe7fb7b68e743a41279f581f40160f24",
-      "note": "Offline fixed job. Measured wall includes bounded drain. Each proof comes from the current cycle\u2019s GPU output. Pool share counters are inapplicable.",
+      "note": "Offline fixed job. Measured wall includes bounded drain. Each proof comes from the current cycle’s GPU output. Pool share counters are inapplicable.",
       "utc": "2026-12-06T12:44:28.007352+00:00",
       "archive_sha256": "467b6f0504b514716105d3b66169000735198bf08497c3ec183e51edfbf80e00",
       "active_search_s": 26.433850453060586,
@@ -244,7 +244,7 @@
       "backend": "SRBMiner-MULTI 3.9.3",
       "source": "e7d35e1e8b5816ff76dd321d856a5e0f6c57def0",
       "status": "partial",
-      "settings": "Ubuntu 24.04, one card with 340 W cap; 75 \u00b0C guard",
+      "settings": "Ubuntu 24.04, one card with 340 W cap; 75 °C guard",
       "wall_seconds": 142.046,
       "metrics": [
         {
@@ -263,7 +263,7 @@
       "peak_observed_temperature_c": 74,
       "system_power_w": null,
       "evidence": "48187bdb8f457ff4dcd75d398eaf03a163738ba6cf2a5b09a466c530787711c8",
-      "note": "Retained 12 backend reports, 120.89\u2013123.23 TH/s. Guard ended the run before five minutes of warm-up; trigger sample unavailable. Pool supplied no matching worker or chart. Board mean covers 138.99 seconds.",
+      "note": "Retained 12 backend reports, 120.89–123.23 TH/s. Guard ended the run before five minutes of warm-up; trigger sample unavailable. Pool supplied no matching worker or chart. Board mean covers 138.99 seconds.",
       "reaped": true,
       "adapter_sha256": "7d1bf62bfdaec6dc912251e8021da96344c6c5a21ed79cc5fae447122a4ffcfd"
     },
@@ -284,7 +284,7 @@
       "peak_observed_temperature_c": 81,
       "system_power_w": null,
       "evidence": "78ae780d9d39c78f3ccb9af7d63af6c2461331a25900ad64670bd24f935c966e",
-      "note": "Package temperature rose from 65 to 81 \u00b0C at the 1.003-second runtime sample. The 75 \u00b0C guard stopped the job. No proof rate.",
+      "note": "Package temperature rose from 65 to 81 °C at the 1.003-second runtime sample. The 75 °C guard stopped the job. No proof rate.",
       "reaped": true
     },
     {
@@ -383,7 +383,7 @@
       "backend": "SRBMiner-MULTI 3.9.3",
       "source": "9aaf7241e44bddf07954d4dc43cfa76be9a6d5dc165e81fcf210a6cb9b7e0fe5",
       "status": "pass",
-      "settings": "Ubuntu 24.04, one GPU, 220 W cap, 75 \u00b0C stop, 2 CPU equivalents, 4 GiB RAM, zero cgroup swap, 128 tasks. Backend fee 2%.",
+      "settings": "Ubuntu 24.04, one GPU, 220 W cap, 75 °C stop, 2 CPU equivalents, 4 GiB RAM, zero cgroup swap, 128 tasks. Backend fee 2%.",
       "utc": "2026-12-06T15:49:03.546+00:00",
       "wall_seconds": 1800,
       "adapter_duration_s": 2160.632,
@@ -515,94 +515,333 @@
       "note": "CPU temperature. Offline paired diagnostic; the two serial proofs measure stock setup reuse on the same input. No new mining rate."
     },
     {
+      "id": "rtx3070-singleton-testnet2-control-20261203",
+      "utc": "2026-12-03",
+      "hardware": "RTX 3070 8 GiB",
+      "scope": "Private FP8 Testnet2, single Jammy search card",
+      "backend": "Sidecar native SM86 search plus remote stock V4 prover",
+      "source": "2ec88f14ce8a2f6544ea3af3e36ae5dbe18f3f67661bc6b5653a04bb3b96de69",
+      "status": "pass",
+      "settings": "Ubuntu 22.04.5, unchanged 220 W board limit, 32-attempt leases in batches of four, remote stock prover with eight Rayon threads, compact share bits 0x1e1fffff",
+      "wall_seconds": 664.5716595749982,
+      "metrics": [
+        {
+          "metric": "Target-weighted independently accepted",
+          "value": 17356.053833801725,
+          "unit": "work units/s"
+        }
+      ],
+      "average_board_w": 27.544817150457853,
+      "peak_observed_temperature_c": 38,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 22,
+        "rejected": 0,
+        "stale_at_peer": 0,
+        "stale_before_peer": 4,
+        "consumed_attempts": 47
+      },
+      "scoring": {
+        "exposure_seconds": 660,
+        "accepted_weighted_work": 11534341.500002623,
+        "selected_board_exposure_joules": 18179.579319302182,
+        "native_proof_median_ms": 20714.6718545
+      },
+      "evidence": "18c93b305b268e29636efe94ac8151d5e38fc6deb10318de8f7e4e9d7c01dd79",
+      "note": "Historical singleton control. Full wall includes durable receipt drain. Mean board draw covers the 660 s exposure. Four candidates became stale at the gateway before reaching the private peer."
+    },
+    {
+      "id": "rtx3060-12g-private-first-share-r5",
+      "utc": "2026-11-30T04:02:50.156183+00:00",
+      "hardware": "RTX 3060 12 GiB",
+      "scope": "Private FP8 Testnet2 first-share canary",
+      "backend": "Jammy native SM86 resident search and remote Gateway proof",
+      "source": "01261da21ef201d379e501b525e1ee18fa928cc7fe8698947e9fbd0885ee2987",
+      "status": "partial",
+      "settings": "One selected GPU, private endpoint; other production workers were recorded on the rig",
+      "wall_seconds": null,
+      "metrics": [],
+      "average_board_w": null,
+      "max_resource_sample_board_w": 36.49,
+      "peak_observed_temperature_c": 42.0,
+      "system_power_w": null,
+      "counts": {
+        "attempts": 3,
+        "independently_accepted": 1
+      },
+      "evidence": "b7dc0a78965a7ceca626395ff271e3af8745398e3908a03708baccb7107c481f",
+      "note": "Three attempts in 0.182 s of native search. One independently credited share establishes the submit path. No sustained full-wall rate or mean board draw."
+    },
+    {
+      "id": "octo-prl-3ad8263d4cedcf27",
+      "utc": "2026-12-06T19:23:12.662+00:00",
+      "hardware": "RTX 3060 12 GiB",
+      "scope": "Current PRL mainnet, incomplete 30-minute interval",
+      "backend": "SRBMiner-MULTI 3.9.0",
+      "source": "80c6e5f5706eec7d9de2e79ba4146f24faddbed8301d917fb64ff190671251a3",
+      "status": "partial",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 170 W existing cap, 5 min warm-up",
+      "wall_seconds": 689.497,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 55.10013662332971,
+          "unit": "TH/s"
+        }
+      ],
+      "counts": {
+        "accepted": 2,
+        "rejected": null,
+        "stale": null
+      },
+      "count_source": "Selected backend acknowledgments during observed post-warmup window",
+      "average_board_w": 159.54926203425106,
+      "peak_observed_temperature_c": 73.0,
+      "sampled_rate_seconds": 270.3122293949127,
+      "sampled_board_seconds": 389.2816369533539,
+      "pool_reported_rate": null,
+      "pool_reported_counts": null,
+      "system_power_w": null,
+      "evidence": "d92a06d14d18c77e642ef436aedc29b2be001de7a9e143c3743dcb9f6f5d541d",
+      "note": "Wall spans first to last owned GPU sample. Rate and power cover different post-warmup intervals. no fresh backend work/rate observation for 90s; inspect pool, network and backend. Postflight had no CUDA owner and the original cap was read back."
+    },
+    {
       "id": "rtx3080-testnet2-retirement-a-20261206",
       "utc": "2026-12-06T18:10:48.766588+00:00",
       "hardware": "RTX 3080 10 GiB + Core i9-9900K",
-      "scope": "Private Testnet2, hard cancel",
-      "backend": "Native V4 B200 packed-warp, stock proof/peer",
+      "scope": "Private FP8 Testnet2, immediate cancellation",
+      "backend": "Native SM86 search and stock four-thread V4 prover",
       "source": "8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420",
       "status": "pass",
-      "settings": "Ubuntu 24.04; GPU board cap 340 W; 4 Rayon threads/4 CPU, 14 GiB, zero cgroup swap, 128 tasks; 300 s warmup; 1800 s admission plus drain; hard cancel",
+      "settings": "Ubuntu 24.04, GPU board cap 340 W, 4 Rayon threads/4 CPU, 14 GiB, zero cgroup swap, 128 tasks, 300 s warmup, 1800 s admission plus drain, hard cancel",
       "wall_seconds": 1800.02927442902,
       "metrics": [
         {
-          "metric": "Full-wall eligible-ticket work",
+          "metric": "Completed eligible work",
           "value": 28544.104659796776,
           "unit": "FP8 H/s"
         },
         {
-          "metric": "Private-pool difficulty-equivalent estimate",
+          "metric": "Target-weighted independently accepted",
           "value": 20388.665629715884,
-          "unit": "FP8 work units/s"
+          "unit": "work units/s"
         }
       ],
       "counts": {
         "eligible_tickets": 196,
+        "retired_before_submission": 15,
         "accepted": 35,
         "rejected": 1,
-        "stale_ack": 0,
-        "unknown_ack": 0,
-        "retired_while_proving": 15,
-        "run_unknown": 0
+        "stale": 0,
+        "unknown": 0
       },
       "average_board_w": 13.417227638334925,
       "peak_observed_temperature_c": 40.0,
       "peak_cpu_c": 75.0,
       "system_power_w": null,
       "evidence": "dca0bcfceb2845a179b2a95f9207d9a8b17d3210f13994892b9707ed279eb4b7",
-      "note": "Scored search-start cohort. Independent durable receipts. Work density uses 16 \u00d7 16 \u00d7 1024. Full wall includes drain. One sequential arm.",
+      "note": "Private peer acceptance joined to the exact submitted certificate. The board average covers the full scored interval including CPU proving and drain.",
       "drain_s": 0.02927442902000621,
       "scored_grace_reuses": 0,
       "scored_restarts": {
         "count": 15,
         "sum_s": 4.021854428865481,
         "median_s": 0.265199339017272
+      },
+      "scoring": {
+        "proof_median_s": 38.667500000000004,
+        "board_sample_max_gap_s": 1.2079209020012058,
+        "cpu_peak_c": 75.0,
+        "work": 36700195.00003338
       }
     },
     {
       "id": "rtx3080-testnet2-retirement-b-20261206",
       "utc": "2026-12-06T18:46:04.933092+00:00",
       "hardware": "RTX 3080 10 GiB + Core i9-9900K",
-      "scope": "Private Testnet2, bounded discard",
-      "backend": "Native V4 B200 packed-warp, stock proof/peer",
+      "scope": "Private FP8 Testnet2, bounded discard",
+      "backend": "Native SM86 search and stock four-thread V4 prover",
       "source": "8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420",
       "status": "pass",
-      "settings": "Ubuntu 24.04; GPU board cap 340 W; 4 Rayon threads/4 CPU, 14 GiB, zero cgroup swap, 128 tasks; 300 s warmup; 1800 s admission plus drain; bounded discard",
+      "settings": "Ubuntu 24.04, GPU board cap 340 W, 4 Rayon threads/4 CPU, 14 GiB, zero cgroup swap, 128 tasks, 300 s warmup, 1800 s admission plus drain, bounded discard",
       "wall_seconds": 1819.576823422045,
       "metrics": [
         {
-          "metric": "Full-wall eligible-ticket work",
+          "metric": "Completed eligible work",
           "value": 26652.702637085284,
           "unit": "FP8 H/s"
         },
         {
-          "metric": "Private-pool difficulty-equivalent estimate",
+          "metric": "Target-weighted independently accepted",
           "value": 20169.632041702967,
-          "unit": "FP8 work units/s"
+          "unit": "work units/s"
         }
       ],
       "counts": {
         "eligible_tickets": 185,
+        "retired_before_submission": 16,
         "accepted": 35,
         "rejected": 0,
-        "stale_ack": 0,
-        "unknown_ack": 0,
-        "retired_while_proving": 16,
-        "run_unknown": 0
+        "stale": 0,
+        "unknown": 0
       },
       "average_board_w": 14.12541909356364,
       "peak_observed_temperature_c": 40.0,
       "peak_cpu_c": 73.0,
       "system_power_w": null,
       "evidence": "2b7b20bab27bd8cf834720f0030c3fcff779c01823d99819905831c85a911043",
-      "note": "Scored search-start cohort. Independent durable receipts. Work density uses 16 \u00d7 16 \u00d7 1024. Full wall includes drain. One sequential arm.",
+      "note": "Private peer acceptance joined to the exact submitted certificate. The board average covers the full scored interval including CPU proving and drain.",
       "drain_s": 19.57682342204498,
       "scored_grace_reuses": 1,
       "scored_restarts": {
         "count": 15,
         "sum_s": 4.058591386012267,
         "median_s": 0.26709306600969285
+      },
+      "scoring": {
+        "proof_median_s": 38.243,
+        "board_sample_max_gap_s": 1.1827784789493307,
+        "cpu_peak_c": 73.0,
+        "work": 36700195.00003338
       }
+    },
+    {
+      "id": "octo-prl-8d03be851e20a60f",
+      "utc": "2026-12-06T19:36:19.947+00:00",
+      "hardware": "RTX 3070 8 GiB",
+      "scope": "Current PRL mainnet, incomplete 30-minute interval",
+      "backend": "SRBMiner-MULTI 3.9.0",
+      "source": "80c6e5f5706eec7d9de2e79ba4146f24faddbed8301d917fb64ff190671251a3",
+      "status": "partial",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 220 W existing cap, 300 s warm-up",
+      "wall_seconds": 689.007,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 66.79983465983707,
+          "unit": "TH/s"
+        }
+      ],
+      "average_board_w": 79.85979543723707,
+      "peak_observed_temperature_c": 52.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": null,
+        "rejected": null,
+        "stale": null
+      },
+      "distinct_accepted_ack_counts_observed_in_window": 6,
+      "sampled_rate_seconds": 270.0594606399536,
+      "sampled_board_seconds": 388.622017621994,
+      "pool_observations": {
+        "start": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        },
+        "end": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        }
+      },
+      "evidence": "85427672d3b3af71593204ea08eb483a13bf68ef29ea82c2a00b44e591891036",
+      "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. no fresh backend work/rate observation for 90s; inspect pool, network and backend"
+    },
+    {
+      "id": "jammy-three-search-cards-shared-prover-20261203",
+      "utc": "2026-12-03",
+      "hardware": "RTX 3060 12 GiB + two RTX 3070 8 GiB",
+      "scope": "Private FP8 Testnet2, shared-prover three-card run",
+      "backend": "Native SM86 search, remote stock V4 prover",
+      "source": "2ec88f14ce8a2f6544ea3af3e36ae5dbe18f3f67661bc6b5653a04bb3b96de69",
+      "status": "pass",
+      "settings": "Jammy search rig, one eight-thread stock prover shared across all three cards, 660 s exposure, fixed share target.",
+      "wall_seconds": 667.6039732650097,
+      "metrics": [
+        {
+          "metric": "Aggregate target-weighted independently accepted",
+          "value": 16491.89293490318,
+          "unit": "work units/s"
+        }
+      ],
+      "average_board_w": null,
+      "peak_observed_temperature_c": 39,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 21,
+        "rejected_at_peer": 0,
+        "stale_at_peer": 0,
+        "stale_at_gateway_before_peer": 8
+      },
+      "devices": [
+        {
+          "hardware": "RTX 3070 8 GiB (first)",
+          "accepted": 7,
+          "contribution_units_per_wall_s": 5497.297644967726,
+          "mean_board_w": 27.932966111863607,
+          "peak_c": 39
+        },
+        {
+          "hardware": "RTX 3070 8 GiB (second)",
+          "accepted": 7,
+          "contribution_units_per_wall_s": 5497.297644967726,
+          "mean_board_w": 31.884251827912557,
+          "peak_c": 34
+        },
+        {
+          "hardware": "RTX 3060 12 GiB",
+          "accepted": 7,
+          "contribution_units_per_wall_s": 5497.297644967726,
+          "mean_board_w": 35.328754618794804,
+          "peak_c": 35
+        }
+      ],
+      "evidence": "434317974b2ddc335b28d81318c97adeb37392eead1546ffed5fd5c50ad4f1c7",
+      "note": "Historical three-card run. Each device contributed seven independently accepted certificates. Each contribution uses the same shared wall through drain. The board readings cover 660.074 s. A change to the card count or prover capacity can change each contribution."
+    },
+    {
+      "id": "octo-prl-87753b3e25206ee1",
+      "utc": "2026-12-06T19:50:22.722+00:00",
+      "hardware": "RTX 3060 Ti 8 GiB",
+      "scope": "Current PRL mainnet, 30-minute scored interval",
+      "backend": "SRBMiner-MULTI 3.9.3",
+      "source": "a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314",
+      "status": "pass",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 200 W existing cap, 300 s warm-up",
+      "wall_seconds": 2157.665,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 72.51821909311687,
+          "unit": "TH/s"
+        }
+      ],
+      "average_board_w": 183.69224293042936,
+      "peak_observed_temperature_c": 70.0,
+      "system_power_w": null,
+      "counts": {
+        "accepted": 20,
+        "rejected": null,
+        "stale": null
+      },
+      "distinct_accepted_ack_counts_observed_in_window": 20,
+      "sampled_rate_seconds": 1780.511423587799,
+      "sampled_board_seconds": 1798.9133026599884,
+      "pool_observations": {
+        "start": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        },
+        "end": {
+          "worker_listing": "worker_absent_from_returned_page",
+          "chart_status": "no_timestamped_points",
+          "aggregation_window_s": null
+        }
+      },
+      "evidence": "3c79edbab1733e5abb8161468945df621d917309e57c651d1fae70b640a8311b",
+      "note": "The wall column spans the first to last owned sample. Rates and board power cover the recorded portions of the scored interval. Counts are backend deltas when both boundaries were observed. The complete scored interval was reached."
     }
   ]
 }
