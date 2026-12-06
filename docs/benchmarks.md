@@ -1,5 +1,17 @@
 # Performance and hashrate
 
+## RTX 3080 mining baselines — December 6, 2026
+
+Both measurements used one 10 GiB RTX 3080 on Ubuntu 24.04 with a Core i9-9900K. The two protocols define different work units.
+
+| Network and algorithm | Backend and settings | Scored wall | Measured rate | Pool evidence | Mean board W | Peak GPU |
+|---|---|---:|---:|---|---:|---:|
+| Current PRL mainnet, PearlHash | SRBMiner-MULTI 3.9.3, 220 W cap, 2 CPU equivalents | 1,800 s | 109.00 TH/s miner-reported, time-weighted | 17/0/0 backend acknowledgments. Independent pool rate and counts unavailable. | 209.66 | 69 °C |
+| Private Testnet2, Pearl V4 FP8 | Native packed-warp policy audit, 340 W cap, four CPU equivalents/four proof threads | 1,815.49 s | **21,081.40 effective FP8 H/s**, full wall | **37** independently matched accepts, 2 rejected submissions. Difficulty-equivalent estimate **21,370.21 work units/s**. | 13.88 | 40 °C |
+
+For Testnet2, 146 eligible completed tickets contributed 38,273,024 tile-work units. Search dispatches used 17.144 seconds, yielding 2,232,468.39 FP8 H/s on that narrower denominator. The full-wall rate includes proving, job changes, network waits and 15.488 seconds of drain. The miner recorded 11 local stale proofs by event time. Share acceptances are matched by wire digest to new records in the private pool ledger. The pool classified both rejected submissions as stale. There were zero unresolved submissions at close. The pool estimate depends on sampled share luck. [Ticket accounting and offline comparison](run-logs/2026-12-06-testnet2-ticket-accounting.md) · [Current-PRL score](https://github.com/Zombiekilla25/project-sidecar/pull/59)
+
+
 On the same RTX 3080 and four CPU threads, the experimental resident producer completed 37 independently verified offline certificates in 1827.48 s. The [matched proof report](run-logs/2026-12-06-native-resident-prover.md) compares identical witnesses, time and power with the fresh-producer baseline.
 
 The [hardware benchmark ledger](hardware/README.md) records individual hardware runs, timing windows, power observations and interrupted attempts.

@@ -12,6 +12,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | Intel N100 | off-host verification of retained certificate | stopped | — | — | — | 70.00 |
 | RTX 3080 10 GiB + Core i9-9900K | offline FP8, resident producer | pass | 1,827.48 | Search-phase 260.070 attempts/s · Full-wall 4.378 attempts/s · Verified 1.215 cert/min | 12.86 | 39.00 |
 | RTX 3080 10 GiB | Current PRL mainnet, 220 W | pass | 1,800.00 | Miner time-weighted 108.997 TH/s | 209.66 | 69.00 |
+| RTX 3080 10 GiB | Pearl V4 FP8, private Testnet2 | pass | 1,815.49 | Full-wall eligible-ticket work 21,081.402 FP8 H/s · Private-pool difficulty-equivalent estimate 21,370.208 FP8 work units/s | 13.88 | 40.00 |
 
 ## Interpretation
 
