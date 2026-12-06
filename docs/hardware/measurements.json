@@ -571,6 +571,39 @@
       },
       "evidence": "b7dc0a78965a7ceca626395ff271e3af8745398e3908a03708baccb7107c481f",
       "note": "Three attempts in 0.182 s of native search. One independently credited share establishes the submit path. No sustained full-wall rate or mean board draw."
+    },
+    {
+      "id": "octo-prl-3ad8263d4cedcf27",
+      "utc": "2026-12-06T19:23:12.662+00:00",
+      "hardware": "RTX 3060 12 GiB",
+      "scope": "Current PRL mainnet, incomplete 30-minute interval",
+      "backend": "SRBMiner-MULTI 3.9.0",
+      "source": "80c6e5f5706eec7d9de2e79ba4146f24faddbed8301d917fb64ff190671251a3",
+      "status": "partial",
+      "settings": "Ubuntu 22.04.5, single selected SM86 board, 170 W existing cap, 5 min warm-up",
+      "wall_seconds": 689.497,
+      "metrics": [
+        {
+          "metric": "Post-warmup miner display, time-weighted",
+          "value": 55.10013662332971,
+          "unit": "TH/s"
+        }
+      ],
+      "counts": {
+        "accepted": 2,
+        "rejected": null,
+        "stale": null
+      },
+      "count_source": "Selected backend acknowledgments during observed post-warmup window",
+      "average_board_w": 159.54926203425106,
+      "peak_observed_temperature_c": 73.0,
+      "sampled_rate_seconds": 270.3122293949127,
+      "sampled_board_seconds": 389.2816369533539,
+      "pool_reported_rate": null,
+      "pool_reported_counts": null,
+      "system_power_w": null,
+      "evidence": "d92a06d14d18c77e642ef436aedc29b2be001de7a9e143c3743dcb9f6f5d541d",
+      "note": "Wall spans first to last owned GPU sample. Rate and power cover different post-warmup intervals. no fresh backend work/rate observation for 90s; inspect pool, network and backend. Postflight had no CUDA owner and the original cap was read back."
     }
   ]
 }

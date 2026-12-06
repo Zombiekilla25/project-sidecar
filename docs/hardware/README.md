@@ -16,6 +16,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | Core i9-9900K | offline CPU proof, same Testnet2 witness | pass | 106.93 | — | — | 72.00 |
 | RTX 3070 8 GiB | Private FP8 Testnet2, single Jammy search card | pass | 664.57 | Target-weighted independently accepted 17,356.054 work units/s | 27.54 | 38.00 |
 | RTX 3060 12 GiB | Private FP8 Testnet2 first-share canary | partial | — | — | — | 42.00 |
+| RTX 3060 12 GiB | Current PRL mainnet, incomplete 30-minute interval | partial | 689.50 | Post-warmup miner display, time-weighted 55.100 TH/s | 159.55 | 73.00 |
 
 ## Interpretation
 
