@@ -307,3 +307,14 @@ Median acknowledged-job proof construction/reconstruction 9.53 ms, stock encodin
 The same AVX2 kernel has since reproduced the serial result over 65,536 tiles per arm using four workers sharing one core. Four disjoint reservations yielded four independently reconstructed stock proofs and one durable local V5.3 acknowledgment in a separate diagnostic. The selected-search host ABI also matched 16,384 tiles across 64 fresh matrices on a CPU fixture. Matched four-core AVX2 timing and physical CUDA classification remain open. [Four-worker and CUDA host qualification](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7494778596)
 
 A generated-A CUDA candidate now accepts 128 bytes in place of the 256 KiB A upload. The SM86 build and CPU oracle matched 524,288 matrix bytes and 512 stock digests. A further 32-matrix CPU fixture matched the incumbent across 8,192 classifications. Device execution and full-wall timing await GPU custody. [Generated-A qualification](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7495452503)
+
+## December 7 UTC — matched persistent AVX2 worker lifetimes
+
+[Worker-published matched evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7496501841). Native current-PRL AVX2, four processes sharing **one logical CPU within a one-core quota**; no physical four-core allocation or GPU execution. Each ABBA arm used the same 768 fresh-A matrices, 196,608 distinct tiles, and 768 rotating stock checks; the candidate keeps the fixed-generation B operand and commitment resident across three nonce windows.
+
+| Worker lifetime | Two full-wall arms (s) | Pooled distinct tiles/s |
+| --- | --- | ---: |
+| Restart each window | 2.121550, 2.197164 | 91,049.33 |
+| Retain across three windows | 1.675210, 1.716844 | 115,922.68 |
+
+Pooled rates use 393,216 tiles per configuration divided by the sum of the published rounded elapsed times (worker-reported rates 91,049.32 and 115,922.70); **+27.32%**. Full wall includes startup, B enrollment, generation, commitments, classification, stock checks and reap. Every ordered 64-matrix block matched; wrong-generation, replayed-window, changed-range and wrong-shard controls were refused as applicable. Zero pool submissions. Exact CPU model/OS/build/terminal digest for this specific comparison, separate active/warm-up duration, measured power, temperature and winner counts not restated in the public evidence. Short-window lifetime comparison only; not an improvement over the separate 134,135.33 tiles/s single-core full sweep, not cumulative with +55.92%, and not an accepted mining rate. Matched four-physical-core speed remains pending host admission. This supplements the source-bound hardware ledger without modifying its generated records.
