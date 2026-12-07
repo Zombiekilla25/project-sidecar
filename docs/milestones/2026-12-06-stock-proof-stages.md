@@ -24,7 +24,7 @@ Separate traces timed calls in the unchanged stock binary. These are median wall
 | Recursive Poseidon proof | 17.149 | 12.628 |
 | Outer recursive BLAKE3 proof | 5.036 | 3.748 |
 
-Within six-thread FP8 system proving, the batch STARK took 12.269 s. Its trace and auxiliary commitments took 4.081 s and 4.525 s respectively. Across those commitments, low-degree extension and tree construction took 8.256 s, including 1.792 s in the measured batch Merkle tree routine. The grouped inverse FFT took 0.320 s. Adding nested timings would count work twice. These measurements bound how much of a stock proof an accelerator for one such routine could affect before transfer costs.
+Within six-thread FP8 system proving, the batch STARK took 12.269 s. Its trace and auxiliary commitments took 4.081 s and 4.525 s respectively. Across those commitments, low-degree extension and tree construction took 8.256 s. Two of three timed batch-Merkle calls were inside this interval (median combined 1.196 s). The third call occurred outside (median 0.608 s). The 1.792 s figure covers all three calls. The grouped inverse FFT took 0.320 s. Adding nested timings would count work twice. These measurements bound how much of a stock proof an accelerator for one such routine could affect before transfer costs.
 
 Comparison manifest SHA-256 is `6c36e7b841edf4c04d90a2ce6472ccca1105a5a051d14c4fe88e0b6c128dbdfd`.
 
