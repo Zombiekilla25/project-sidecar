@@ -22,12 +22,16 @@ Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its a
 
 | Development area | Verified progress | Remaining qualification |
 | --- | --- | --- |
-| **FK33 / FPGA research** | Six PRL production-target VU33P bitstreams (0301–0306) generated successfully; all six file digests and the 93-entry evidence manifest independently verified. [BitGen milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7485838733) | Fitted ES1 tool support, entitlement, compatible restoration and physical mining validation. |
-| **Native current-PRL CPU research** | 67,385.34 candidate tiles/s on one core; a separate four-core run reached **302,245.93 tiles/s** across 8,388,608 distinct tiles. [CPU results](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7485944563) | Offline classification only; not a measured mining hashrate. |
+| **FK33 / FPGA research** | Six PRL production-target VU33P bitstreams (0301–0306) generated successfully; all six file digests and the 93-entry evidence manifest independently verified. [BitGen milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7485838733) | Separate overlapped-refill OOC design routes internally at 175 MHz; 19 external hold failures remain. Fitted ES1 tool support, entitlement, compatible restoration and physical mining validation. |
+| **Native current-PRL CPU research** | Matched one-core AVX2 sweep: 86,029.11 → 134,135.33 distinct offline tiles/s (**+55.92%**); separate earlier four-core run reached 302,245.93 tiles/s. [Matched results](docs/benchmarks.md#december-7-utc--matched-avx2-full-sweep-and-local-settlement) | Offline classification only; not a measured mining hashrate. |
 | **Native current-PRL CUDA research** | Matched single-core baseline versus the same host core plus RTX 3080: 89,899 → 132,455 candidate tiles/s (**+47.34%**). [Matched CUDA benchmark](docs/benchmarks.md#december-7-utc--matched-resident-b-and-cuda-rank-folding-research) | End-to-end public-pool mining qualification. |
-| **Native PRL job lifecycle** | Local diagnostic run processed 9,369,344 tiles in 120.559 seconds, with 129 durable local acknowledgments and zero external submissions. [Job-loop evidence](docs/benchmarks.md#december-7-utc--native-current-prl-local-job-loop) | Independent external pool acceptance and sustained mining measurements. |
-| **Next Linux customer release** | Unsigned R6 dual-mode candidate passed two final native builds, matching all five output roles, and CPU ABI checks. [R6 milestone](https://github.com/Zombiekilla25/project-sidecar/issues/15#issuecomment-7487542977) | Clean installation, runtime qualification, rights clearance and signing. Current signed beta remains unchanged. |
+| **Native PRL job lifecycle** | New local diagnostic run processed 13,385,472 tiles in 120.015 seconds with 164 independently joined durable local acknowledgments, 26 retired jobs fenced and zero external submissions. [Job-loop evidence](docs/benchmarks.md#december-7-utc--matched-avx2-full-sweep-and-local-settlement) | Independent external pool acceptance and sustained mining measurements. |
+| **Next Linux customer release** | Unsigned R6 dual-mode candidate passed two final native builds, matching all five output roles, and CPU ABI checks; two further inert runtime fixtures passed. [R6 milestone](https://github.com/Zombiekilla25/project-sidecar/issues/15#issuecomment-7492979973) | Clean installation, runtime qualification, rights clearance and signing. Current signed beta remains unchanged. |
 | **Native FP8 Testnet2 research** | Four- to eight-thread proof comparison: 20,138.55 → 41,299.12 independently credited expected work/s (**+105.07%**). [FP8 results](docs/benchmarks.md#december-67-utc--native-fp8-serial-live-proof-thread-scaling) | Replication and exact-build qualification; no independent public-pool claim. |
+
+[![Current PRL offline one-core AVX2 comparison: +55.92% distinct tile throughput](assets/native-prl-search.svg)](docs/benchmarks.md#december-7-utc--matched-avx2-full-sweep-and-local-settlement)
+
+Separate offline current-PRL research graphic; not a replacement for the native FP8 accepted-work chart.
 
 These results represent separate experiments, not cumulative gains. FPGA production-target bitstreams are not qualified images for fitted ES1 devices. Native current-PRL tile rates, private FP8 credited work, and external-miner TH/s are different measurements.
 
@@ -70,7 +74,7 @@ Read the [complete verification notice and exact candidate asset checksums](docs
 | Network | Pearl FP8 Testnet2; independent public-pool compatibility is tracked separately |
 | Cost | Intended to be free to use with no developer fee; Testnet2 does not provide production mining earnings |
 
-Windows, HiveOS, RabidOS, AMD, distributed proving and FPGA acceleration are follow-on targets. They are not prerequisites for the initial Linux beta.
+Native Windows is an active, separately gated development track; native RTX 5060 hardware qualification is pending. HiveOS, RabidOS, AMD, distributed proving and FPGA acceleration remain separate qualification tracks. None is a prerequisite for the initial Linux beta.
 
 ### Completed release milestones
 
