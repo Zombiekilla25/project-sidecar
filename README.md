@@ -16,7 +16,24 @@ Start with the [installation and verification guide](https://github.com/Zombieki
 
 Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its accompanying verification files. GitHub's automatically generated repository source snapshots are not the installer archive.
 
-## Current status — December 6, 2026
+## Current status — December 7, 2026
+
+### Latest development highlights — December 7
+
+| Development area | Verified progress | Remaining qualification |
+| --- | --- | --- |
+| **FK33 / FPGA research** | Six PRL production-target VU33P bitstreams (0301–0306) generated successfully; all six file digests and the 93-entry evidence manifest independently verified. [BitGen milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7485838733) | Fitted ES1 tool support, entitlement, compatible restoration and physical mining validation. |
+| **Native current-PRL CPU research** | 67,385.34 candidate tiles/s on one core; a separate four-core run reached **302,245.93 tiles/s** across 8,388,608 distinct tiles. [CPU results](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7485944563) | Offline classification only; not a measured mining hashrate. |
+| **Native current-PRL CUDA research** | Matched single-core baseline versus the same host core plus RTX 3080: 89,899 → 132,455 candidate tiles/s (**+47.34%**). [Matched CUDA benchmark](docs/benchmarks.md#december-7-utc--matched-resident-b-and-cuda-rank-folding-research) | End-to-end public-pool mining qualification. |
+| **Native PRL job lifecycle** | Local diagnostic run processed 9,369,344 tiles in 120.559 seconds, with 129 durable local acknowledgments and zero external submissions. [Job-loop evidence](docs/benchmarks.md#december-7-utc--native-current-prl-local-job-loop) | Independent external pool acceptance and sustained mining measurements. |
+| **Next Linux customer release** | Unsigned R6 dual-mode candidate passed two final native builds, matching all five output roles, and CPU ABI checks. [R6 milestone](https://github.com/Zombiekilla25/project-sidecar/issues/15#issuecomment-7487542977) | Clean installation, runtime qualification, rights clearance and signing. Current signed beta remains unchanged. |
+| **Native FP8 Testnet2 research** | Four- to eight-thread proof comparison: 20,138.55 → 41,299.12 independently credited expected work/s (**+105.07%**). [FP8 results](docs/benchmarks.md#december-67-utc--native-fp8-serial-live-proof-thread-scaling) | Replication and exact-build qualification; no independent public-pool claim. |
+
+These results represent separate experiments, not cumulative gains. FPGA production-target bitstreams are not qualified images for fitted ES1 devices. Native current-PRL tile rates, private FP8 credited work, and external-miner TH/s are different measurements.
+
+[Today's engineering record: #89](https://github.com/Zombiekilla25/project-sidecar/pull/89) · [#90](https://github.com/Zombiekilla25/project-sidecar/pull/90) · [#91](https://github.com/Zombiekilla25/project-sidecar/pull/91) · [Complete benchmark ledger](docs/benchmarks.md)
+
+### Published Linux source beta
 
 **The first Linux source beta is publicly available as a GitHub prerelease.** It was published on December 6, 2026, at **07:01 AM Eastern (12:01 UTC)** after offline signing and full V3 verification.
 
