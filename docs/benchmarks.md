@@ -281,3 +281,25 @@ Dense computation plus transfer averaged 1.001 s per CUDA arm versus 2.936 s CPU
 | One host CPU core, native current-PRL job loop, stock verifier and V5.3 encoder, local diagnostic peer | 204 windows, 9,369,344 distinct tiles; 36,599 rotating stock checks; 129 durable local proof ACKs at three diagnostic targets; 23 retired jobs with zero writes, 52 no-winner windows; 120.559 s full wall including reconstruction, encoding and ACK | 77,715.77 actual tiles/s; 9,568,256 target-weighted expected trials total, 79,365.69 expected trials/s | Zero external submissions/mainnet credits; exact CPU model/OS/build for this run, active/warm-up time, measured watts/temperature and independent pool results not restated; local diagnostic expected trials are not commercial hashrate |
 
 Measurement seal SHA-256 `3d8cb33c1b7badc9669630629c45d013ec48ee0c050b97e3a1ede6c03ffd4678`. Expected work uses 2^256/(target+1) per acknowledged proof, not a count of actual tiles. Separate 24-session generation-fencing and process-restart checks are described in [qualification progress](qualification-progress.md#december-7-utc--r6-final-build-local-job-recovery-and-commitment-rtl). Generated hardware ledger remains worker-owned; no new comparable native FP8 or physical FK33 rate.
+
+
+## December 7 UTC — matched AVX2 full sweep and local settlement
+
+[Worker-published evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7492914591) · [Exact ABBA arm measurements](../assets/native-prl-search-abba.csv) · [Separate offline research graphic](../assets/native-prl-search.svg) ([PR #93](https://github.com/Zombiekilla25/project-sidecar/pull/93)). Native current-PRL, not FP8 Testnet2 or external SRBMiner. One Core i9-9900K host CPU, one-core quota, no GPU; exact OS/build digest for these runs not restated in the public evidence. Same 2,048 fresh-A matrices, resident B, 524,288 distinct tiles and 2,048 rotating stock checks per arm; operand generation, commitments, rank noise, all 256 offsets and bounded winner collection included.
+
+| ABBA arm | Full measured sweep wall (s) | Distinct tiles/s |
+| --- | ---: | ---: |
+| Existing signed dot product | 6.044190817 | 86,742.46 |
+| Four-column AVX2 | 3.876683575 | 135,241.37 |
+| Four-column AVX2 | 3.940615445 | 133,047.24 |
+| Existing signed dot product | 6.144427102 | 85,327.40 |
+| Existing pooled | 12.188617919 | 86,029.11 |
+| AVX2 pooled | 7.817299020 | 134,135.33 |
+
+Each pooled rate uses 1,048,576 tiles divided by summed elapsed sweep time, a **55.92%** gain. Both stock-reference matrices matched all 512 digests; identical ordered root/sample SHA-256 `fc1038e771736e9f01f6a2c42dfe88e056bcc75f9167c59003b7924e1b056537` across all arms; zero archived-target winners. Terminal seal `12e6ed9d3411d156dd3c7b37bde8766a3b923e0570f7445c3e88869901a0ea9a`, exit 0, no watchdog stop and empty cgroup. Separate warm-up, power and temperature not reported. Proof-opening cache: identical bytes at 256 offsets; one proof/matrix construction time −13.1%, full wall −1.3%; eight proofs/matrix construction −20.3%, full wall +0.1% (time increased). Not an accepted hashrate.
+
+| Separate hardware / backend | Full-wall scope and counts | Rate / limits |
+| --- | --- | --- |
+| One CPU core, AVX2 native current-PRL / stock verification and V5.3 local diagnostic peer | 120.015 s; 52,287 matrices and rotating stock checks, 13,385,472 distinct tiles; 190 independently decoded proofs, 164 joined durable local ACKs, 26 retired jobs with zero writes, 40 no-winner windows | 111,531.62 actual tiles/s; 12,058,624 diagnostic expected trials / 120.015 s = 100,475.94 expected trials/s; zero external submissions; 57 °C peak CPU; watts, warm-up and active time not supplied |
+
+Median acknowledged-job proof construction/reconstruction 9.53 ms, stock encoding 39.14 ms, local settlement 6.43 ms. Prior I/O-pressure stop excluded; no scored rate for that attempt. Independent file-only evidence joined each accepted proof, wire and durable ledger entry; exact build hash remains pending public reconciliation. The SM86 successor only compiled and passed host-side 512-digest/3,072 target-decision checks; device parity, PCIe wall time and GPU throughput remain untested. Generated hardware ledger remains worker-owned; these are supplementary per-hardware rows pending source-bound reconciliation. The existing FP8 accepted-work graphic and historical baseline remain unchanged.
