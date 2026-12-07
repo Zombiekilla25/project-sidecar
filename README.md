@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/project-sidecar-logo.png" alt="Project Sidecar" width="512">
+  <img src="assets/project-sidecar-banner.jpg" alt="Project Sidecar — CPU, GPU and FPGA concept artwork" width="1000">
 </p>
 
 # Project Sidecar
