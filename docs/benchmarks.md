@@ -328,7 +328,7 @@ Pooled rates use 393,216 tiles per configuration divided by the sum of the publi
 | One-core panel comparison | 136,651 | 142,022 | +3.93% | 1,024 fixed-seed matrices |
 | Four persistent workers, one logical CPU quota | 130,897 | 140,354 | +7.22% | 12 windows, 3,072 matrices / 786,432 distinct offsets |
 
-First comparison: 512 archived offset digests, inclusive threshold controls, signed extremes and scalar fallback agreed. Second: one stock sample per matrix; startup, retirement, verification and full drain timed. Exact elapsed walls, separate warm-up/active times, CPU model/OS, source and terminal hashes and measured power were not restated; no new external acceptance established. The four-physical-core allocation remains blocked. These comparisons are not cumulative with +55.92% or +27.32%.
+The second gain is +7.22% when recalculated from the published rounded rates (worker report: +7.23%). First comparison: 512 archived offset digests, inclusive threshold controls, signed extremes and scalar fallback agreed. Second: one stock sample per matrix; startup, retirement, verification and full drain timed. Exact elapsed walls, separate warm-up/active times, CPU model/OS, source and terminal hashes and measured power were not restated; no new external acceptance established. The four-physical-core allocation remains blocked. These comparisons are not cumulative with +55.92% or +27.32%.
 
 ### Retained private Testnet2 per-card cohorts (accounting reconciliation, not new runs)
 
