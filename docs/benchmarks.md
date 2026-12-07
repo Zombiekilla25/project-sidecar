@@ -212,4 +212,22 @@ Credited rate gain from unrounded values: **41.59%**. Candidate: 247 eligible ti
 
 ### Separate eight-thread offline follow-up
 
-Three matched stock witnesses at eight threads passed independent verification and all six corrupted-proof/block-target controls. End-to-end from first proof entry through verifier and drain: 99.424 s versus 116.02 s at six threads; 1.8104 versus 1.5514 verified proofs/min (+16.7%). Cold 29.441 s (6.524 s setup), resident 24.208/24.536 s, independent verification 6.869/7.143/6.677 s. Candidate peak 8.271 GiB and 73 °C, 689.37 CPU s, 4.56 s throttling. Evidence seal `161528488e3fa3a29d829a39985e522b185452d4dc7ceb06db0ef6aa6bb61247`; exact build identity and worker ledger review pending. No sustained or eight-thread live rate inferred. Separate six-thread diagnostic trace (two verified proofs, four negative controls) attributed 4.664/4.703 s to recursive Poseidon Merkle tree construction within 6.119/5.923 s wire commitment; trace seal `dbe8058348797cc9013fffd076607cdfc276a6d0d7e5403d82e1af90d885db79`. Not an FPGA acceleration result.
+Three matched stock witnesses at eight threads passed independent verification and all six corrupted-proof/block-target controls. End-to-end from first proof entry through verifier and drain: 99.424 s versus 116.02 s at six threads; 1.8104 versus 1.5514 verified proofs/min (+16.7%). Cold 29.441 s (6.524 s setup), resident 24.208/24.536 s, independent verification 6.869/7.143/6.677 s. Candidate peak 8.271 GiB and 73 °C, 689.37 CPU s, 4.56 s throttling. Evidence seal `161528488e3fa3a29d829a39985e522b185452d4dc7ceb06db0ef6aa6bb61247`; exact build identity and worker ledger review pending. No live rate is inferred from the offline trial; the separate completed live follow-up follows below. Separate six-thread diagnostic trace (two verified proofs, four negative controls) attributed 4.664/4.703 s to recursive Poseidon Merkle tree construction within 6.119/5.923 s wire commitment; trace seal `dbe8058348797cc9013fffd076607cdfc276a6d0d7e5403d82e1af90d885db79`. Not an FPGA acceleration result.
+
+
+### Eight-proof-thread live research follow-up (December 7 UTC)
+
+[Public result and evidence](https://github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7469006689). One RTX 3080 10 GiB + Core i9-9900K, Ubuntu 24.04, native FP8 private Testnet2 serial research path, four search threads, one stock prover; five-minute warm-up and 1,800 s scored admissions plus drain, dense 16×16×1024 geometry and same scoring rule. First eight-thread controller refused the old six-thread CLI condition before endpoint login or scoring (child exit 2, service exit 1). The corrected controller verified manager and producer eight-thread settings; four search threads unchanged. Exact eight-thread source/runtime/worker digest and final resource-release receipt have not yet been reconciled into the worker ledger, so this is not a binary-identity or release qualification claim.
+
+| Metric | 4 proof threads | 6 proof threads | 8 proof threads |
+| --- | ---: | ---: | ---: |
+| Credited expected work/s | 20,138.552095 | 28,514.250844 | 41,299.12 |
+| Eligible normalized work/s | 21,864.692851 | 35,933.741029 | 48,570.05 |
+| Scored through drain wall (s) | 1,822.385 | 1,801.916 | 1,802.68 |
+| Independent accepts | 35 | 49 | 71 |
+| Reject/stale/unknown ACKs | 0/0/0 | 0/0/0 | 1/0/0 |
+| Median accepted proof (s) | 38.774 | 29.655 | 22.012 |
+| Mean GPU board W | 13.977 | 14.780 | 17.31 |
+| Peak GPU °C | 40 | 41 | 43 |
+
+Eight-thread gain calculated from reported values (eight-thread rate rounded): **+44.84% vs six and +105.07% vs four**. Eight-thread run: 334 completed search attempts, 10 retired proof events, accepted proof range 20.901–28.685 s, CPU peak 77 °C, sampled cgroup peak 8.37 GiB, 13,214.3 CPU s and 115.0 s throttling. Board power sampled over 1,802.7 s, maximum gap 1.22 s; system power and active search duration unavailable. Accepted ten-minute starting-search cohorts 24/25/22 (six-thread 17/17/15), last includes drain. Independent scorer joined each wire to a new durable peer entry with originating job, header, encoded target and geometry. Terminal manifest SHA-256 `a55eb0bf2349a79178ef9ef597baf13df23761f8b6b17f9c6f07904e98c7af87`. One window per setting, varying job/retirement exposure; reverse-order replication and exact build/cleanup reconciliation pending. Not a claim of released-package performance, public-pool acceptance, distributed/FK33 acceleration, or system power efficiency. The generated ledger remains worker-owned in [draft #79](https://github.com/Zombiekilla25/project-sidecar/pull/79); this table records the completed observation pending its source-bound row. The original same-rig one-versus-three GPU result remains separate.
