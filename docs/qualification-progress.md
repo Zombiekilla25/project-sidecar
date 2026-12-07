@@ -261,6 +261,26 @@ The first paired host vector invocation exited 1 due to a zero-row-offset assump
 
 Fitted ES1 part/media/entitlement, native image and same-card restoration/custody remain gates. The signed beta, existing FP8 performance graphic and historical baselines remain unchanged.
 
+### December 7 UTC — 0306 paired route, six production bitstreams and CPU crossover
+
+[Public paired-route and CPU evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7485944563) · [Worker's production BitGen milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7485838733). These are worker-reported, independently checked local results, not a fresh rerun by the documentation maintainer.
+
+**0306 functional/implementation recovery.** Following exit 40 at initial elaboration and an aborted CRC-injection simulation, the successful vendor TAP pair completed 20 mailbox exchanges per target (two archived-target misses, two diagnostic hits, all matching stock digests). Each case: 80 USER scans, 183,639 simulated TCK edges including startup vs 183,319 nominal MPSSE clocks. Separate corrupt-LAST control prevented READY and fenced TAKE. B fill 30,483 cycles; paired calculation 2,159 simulated edges including stalls. The first licensed implementation stopped at technology mapping (exit 125, existing 64 MiB host-wide swap-out guard; no timing result/DCP); single-worker synthesis and normal implementation subsequently exited 0 and released at 14:12:21 UTC.
+
+| Production 0306 implementation | Result |
+| --- | --- |
+| Core / modeled BSCAN constraint | 175 MHz / 5 MHz |
+| Setup / hold / pulse slack | +0.209 / +0.014 / +0.750 ns |
+| Routed nets | 33,445 |
+| DRC / unconstrained endpoints / unsafe or unknown CDC | 0 / 0 / 0 |
+| LUT / FF / URAM288 / RAMB18 / DSP | 23,018 / 16,925 / 1 / 1 / 0 |
+
+Routed DCP SHA-256 `d348f7587f44a5a92adf08c2d287318c6e6fd74d4d2a2e48c7d3b368028165cc`. Independent terminal manifest 85/85 checked, SHA-256 `402e12406fe12b2acbb97476b269832f0b5326c755824a3ee96482ded4f642cb`. Separate off-device native C++ MPSSE transport passed eight cases; three-case integration exercised the producer, native shift, stock verifier, encoder and scripted local peer (one correlated local ACK and stale no-write control, zero external submissions). Full integration seal and wall durations not supplied here.
+
+**Production BitGen.** Vivado Enterprise 2026.1 completed all six checkpoint-only write_bitstream calls (0301–0306, production xcvu33p-fsvh2104-2-e), independently rehashed all six files and 93 terminal archive entries. Seal `a9fa58edaaaad76b3acb9c9f63e4d99f0e37a1ccd2131ce82d0e9d05b541a840`. First archive attempt exited 1 before BitGen due to reopened-design alias; second bound the embedded top/part and bit header, exited 0, released service and locks at 14:48:28 UTC. Exact per-image hashes and full elapsed durations remain in local custody; no bitstreams published. Production part is not fitted ES1. Compatible ES1 tool/media/entitlement and same-card restoration remain outstanding; 0301 remains first physical candidate, 0305 advanced comparison. No physical programming, actual USB transfer, board power, pool submissions or independently accepted shares.
+
+**CPU crossover.** The [offline comparator](benchmarks.md#december-7-utc--optimized-current-prl-cpu-tile-sweeps) preserved all 1,280 stock digests and verdicts on five matched pairs with batched native keyed BLAKE3 and rank-128 noise. Distinct sustained one-core and four-core sweeps now report 67,385.34 and 302,245.93 candidate tiles/s respectively (not a matched core-scaling test). Two fresh A matrices matched 512/512 stock digests, with 0/231/512 winners under three thresholds; the full offset-map oracle matched 768 stock controls. Separate commitment traces (two A at 4,351 calls each, fixed B at 2,175 calls) matched stored roots. At 100 kHz TCK, the 0306 ceiling remains ~1.091 candidate tiles/s before physical overhead; a 256-offset matrix must finish in ~3.80 ms to match the one-core measured full-wall reference, but a single 70-byte return costs 5.60 ms ideal TCK. This motivates fresh matrix/commitment and winner-only return amortization, not a demonstrated FPGA advantage. The same-run native-to-stock-to-V5.3 local ACK does not constitute pool acceptance.
+
 ### Distributed proof-queue stale-receipt regression
 
 [December 7 offline regression](https://github.com/Zombiekilla25/project-sidecar/issues/13#issuecomment-7469554401): candidate `367542d9f896843c0937411aff8e46f822d1b432` addresses a reproduced stale receipt on job invalidation at consumption; 11/11 two-worker subprocess fixture tests in both original worktree and clean clone, including rejection and reaping. One asyncio teardown warning remains. Bundle SHA-256 `262222d95f7acc239c9e05abbfed45f966f665f2136f1a531233438832558caf`. Two observed stock producer peaks exceed the 14 GiB single-host envelope. No concurrent stock proof hardware result; second admitted host or demonstrated reduced footprint, native invalidation and service-cgroup cleanup remain required. Draft #71 stays under review.
