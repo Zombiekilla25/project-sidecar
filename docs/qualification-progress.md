@@ -366,6 +366,26 @@ Both packed variants estimated +0.073 ns core hold. The 50% DSP reduction trades
 
 **Native worker persistence.** [Matched one-core four-process lifetime comparison](benchmarks.md#december-7-utc--matched-persistent-avx2-worker-lifetimes): all four ABBA arms agreed on ordered blocks and stock checks, and wrong-generation/replay/range/shard controls refused invalid inputs. +27.32% full-wall short-window offline tile rate from retained B/commitment versus worker restart; no pool submissions. This is not a four-core speedup or a replacement for the sustained full-sweep comparison.
 
+### December 7 UTC — integrated packed-DSP route and 0307 board functional gate
+
+[Worker-published OOC checkpoint](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7497071441). Production-part, same original modeled interface constraints and 175 MHz target; 512 distinct stock digests over two matrices, 380 accepted records matched prior stream, 16,384-beat refill overlapped, fault/full-queue cancellation/generation rollover passed. Earlier simulator timed out after 49 matching records; complete result from Verilator.
+
+| Same modeled component | Fabric parent | Integrated packed DSP |
+| --- | ---: | ---: |
+| LUTs | 21,443 | 13,661 |
+| FFs | 14,733 | 14,732 |
+| URAMs / DSP48E2s | 20 / 0 | 20 / 64 |
+| Worst setup / hold (ns) | +0.495 / +0.017 | +0.141 / +0.019 |
+| Routed nets | 38,633 | 32,349 |
+
+7,782 fewer LUTs (**36.29%**); same clock and arithmetic per search, not a throughput comparison. Route finished successfully at 21:41:03 UTC after approximately 495 s from launch; all eight DSP bus/sense timing reports and all 19 status-family destinations checked, clean handback verified. Exact routed checkpoint/source/terminal digests not supplied in the public report. No new BitGen, measured board power or silicon performance.
+
+[0307 board-top digital USER-chain model](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7498186519): passed at 22:10:24 UTC, exit 0 and clean handback. 512 stock-checked digests, 372 internal records, four selected 394-bit replies; 32,772 preload + 135,811 + 135,812 sweep cycles = 304,395 simulated cycles. 16,384 next-A beats loaded during first sweep; partial reads retained reply and corrupt command fenced subsequent mutations. Initial testbench parser stopped before computation; corrected testbench preserved RTL/ROM/expected wire data. Eight normal diagnostic exchanges, 74 scans with negative controls. Pinned operands and diagnostic targets, not a live share job. Exact source/artifact hash and simulation elapsed wall not publicly available. Full-board production route and signoff before BitGen, fitted ES1 entitlement/revision and current matched restoration pending. 0301 remains first physical-share candidate. Existing six production images preserved. No physical devices interrupted or shares measured.
+
+**Native current-PRL and FP8 accounting.** [Supplementary benchmark rows](benchmarks.md#december-7-utc--resident-panel-follow-up-and-per-card-fp8-accounting) record the two separate resident-panel comparisons and five independently recalculated private Testnet2 cohorts without duplicating shares. The [generated-A SM86 build](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7495452503) replaces the 262,144-byte A upload with 128 bytes and adds a four-byte exhaustion status; CPU oracle matched 524,288 bytes, 512 stock digests and 8,192 classifications over 32 further matrices with 32 stock samples. Zero GPU executions; device parity and full-wall timing pending. A private distributed receipt deadline/turnover fixture passed according to worker handoff, but exact source/fixture receipt and native multi-host evidence are not yet published; no throughput qualification.
+
+**R6 watchdog and explicit restart.** [Archive-backed fixture](https://github.com/Zombiekilla25/project-sidecar/issues/15#issuecomment-7496798716) for unsigned SHA-256 `fa57e9120a1b5bdcede61b5bc05b2027ce56e292aa5380e17367619679f84464`: rate messages without authenticated reconnect tripped watchdog at virtual 92 s; CLI exit 2, one backend acknowledgment; explicit new session reset its counter and exited cleanly. Both worker exits verified. Wrapper arguments/environment checked; CLI invoked in-process after earlier wrapper subprocess stopped under sandbox. Installed wrapper execution, physical clean installation, actual telemetry, independently attributed pool work, redistribution rights and signing remain unqualified. Signed beta unchanged.
+
 ## Remaining gates
 
 The production-deployment phase is complete. Remaining work is now split between long-running validation and the project’s actual acceleration objective:
