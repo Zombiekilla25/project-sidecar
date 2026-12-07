@@ -214,6 +214,37 @@ The 0301 offline host path passed eight full simulator/peer cases and 19 focused
 
 [Published milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7472074065). Results are worker-reported, with independent local-worker report review; no independent Vivado rerun by the documentation maintainer.
 
+### December 7 UTC — PHK 0304 batched operands and 0305 cold-fit qualification
+
+Worker-reviewed current-mainnet PRL transport experiments; 0301 remains the first physical candidate. 0304 groups up to three frames with a correlated ACK; host model passed 14 tests and matched the first 123 wire exchanges. Vendor TAP/RTL matched 146 groups, 143 replies, 374 frames and three transcripts, including partial ACK, poisoned group and stopped-clock reset. Host model/bridge seals `b3d47036d913c3bce081859d23a8ba2534e857ecf431f3e8a63f9ad1ca66b1d1`, `42e89213456ce6aef77255842ce33dfa8ef8e91b2b191c1688e681278685ea2b`.
+
+| Matched operand transfer (host model, minimum polling) | 0303 | 0304 | 0305 cold-fit |
+| --- | ---: | ---: | ---: |
+| Cold tile FILL through TAKE scans | 828 | 284 | 92 |
+| Cold empty session incl. HELLO/OPEN scans | 836 | 292 | 100 |
+| Warm tile with retained same-generation B scans | 276 | 100 | not separately measured |
+| Cold empty session TCK edges excluding common startup | — | 301,140 | 267,924 |
+
+0304 warm scans fell 63.77%, but OPEN invalidates B and 292 scans cannot bootstrap within the unchanged 128-scan cap. 0305 allows ten cold frames per 1,520-byte USER2 transfer, keeping three-frame warm groups. Scripted host passed ten tests: 100 scans from an empty session, 116 with 16 extra polls (four-scan cancel still fits). Cold session scans decreased 65.75% and clock edges 11.03% relative to 0304; these are modeled transport counts, not physical latency. Host seal `3fd605b1127a87910f91541972f99d053ef1f30904c65961b24079bcfa110df7`. The base line-helper attempt stopped with signal 31 before evidence; separate closed-device dependency verification and seven line-process tests passed.
+
+0305 vendor RTL simulation initially stopped twice before the first PHK frame on idle USER3 high impedance in the vendor model. A fixture-only initialization of the model mirror from the checked RTL idle signal allowed completion; FPGA sources and expected bytes unchanged. Original-target miss took 101 scans/268,377 testbench edges, easy-target hit 100/268,324. FIFO buffered 1,520 bytes with core stopped; 71 groups, 69 replies, 455 frames, two transcripts and 31 pointer wraps checked; missing/corrupt reference controls refused. A separate 151-edge IDCODE/startup diagnostic confirmed USER3 RTL drove zero while the global mirror held Z; intentionally corrupted HELLO refused (seal `eca097265f8009c5bbc7c163f95428089663fb1385cd7f185a96bc2f78c4e968`).
+
+| Production VU33P, Vivado Enterprise 2026.1 build 6511674, 175 MHz core / 5 MHz modeled TCK | 0304 | 0305 |
+| --- | ---: | ---: |
+| Setup / hold / pulse slack (ns) | +0.350 / +0.011 / +0.750 | +0.066 / +0.019 / +0.750 |
+| Routed nets | 18,061 | 17,743 |
+| LUTs / FFs | 13,217 / 10,171 | 13,196 / 10,173 |
+| URAM288 / RAMB18 | 1 / 1 | 1 / 1 |
+| DRC violations; unsafe/unknown CDC | 0; 0/0 | 0; 0/0 |
+
+0304 resident-memory read setup/hold +0.702/+0.470 ns and write +0.831/+0.068 ns. 0305 has 577 forward and 15 reverse safe endpoints, zero DSPs, dual-clock RAMB18 FIFO and 12-bit Gray pointer skew slack 4.723/4.775 ns against 5.714 ns budget. Both routes exited 0 with clean release at 05:03:47 and 05:29:30 UTC; exact elapsed durations not supplied. Routed DCPs SHA-256 `17cd2f7c22a0b629a28163a91adfa74121f88c05a21640b9065c8615fdc4cccd`, `06b9ae5a09bb343530b9eff9e1de21743dbeb536e40ffecfb4fc8d9db6975052`; terminal manifests 75/75 and 83/83 verified: `3f0ba799d27d98831e6bae2f6016fd116fbd43d033113103814ccb89732b8d9a`, `d13b4b390ae0c2c63c30df0879aa98c1024610f81e5e1de5487e688e55fc3dd4`. Cross-check manifest 10/10 verified `df0b5df1a498230bb9dbc9ad34f21d8595342a2909c63126333473954fd9895f`.
+
+Separate fresh seeded-B stock V3 proof passed diagnostic target and missed original; extractor matched all 16,384 noised B bytes, selected-row generator used 1,025 keyed and 288 noise hashes (offline seal `5b2a7e69fc0853e7621ac712566865aed28817801a1192b8fab1a06e3efaf993`). Host independently regenerated 24,576 operand bytes (8,098 A and 16,286 B bytes changed versus prior fixture), refused a different valid opening, and vendor RTL returned the stock-derived digest for original-target miss (101 scans) and diagnostic hit (100 scans); both host traces 100 scans. Host/RTL seals `d9a20097445eb617da5e010cc97b2d0a8b4a09cffb543718e8d5c4dbe808dfe3`, `a13d65f3ecf1580f6675b25162f6cdfff7d8b1b6a6bbe019fa06442df72200b6`. Postflight reported clean resource release.
+
+No actual USB latency, 25-second physical deadline compliance, board watts, physical FPGA run, pool submission or independently accepted share measured. The transport carries operands, not the seeded descriptor. Production target is not fitted ES1 qualification; supported media/part, ES1 BitGen grant and same-card restoration remain outstanding. No change to the shipping beta or native FP8 performance chart.
+
+[Public milestone](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7473376893). Worker-reported results with independent local worker checks, not a new Vivado rerun. Additional 0304 simulation: 100,271 TCK edges per warm tile; 294,384 cold and 99,344 warm shifted data bits. With 16 extra polls the warm host used 116 scans; the best-case warm trace emitted 101,044 clock edges and 900 paired read/write calls. Actual USB and host delays count toward the 25-second limit. The 0305 source/wire contract and checkpoint are distinct from 0304; no board rate or power is inferred.
+
 ### Distributed proof-queue stale-receipt regression
 
 [December 7 offline regression](https://github.com/Zombiekilla25/project-sidecar/issues/13#issuecomment-7469554401): candidate `367542d9f896843c0937411aff8e46f822d1b432` addresses a reproduced stale receipt on job invalidation at consumption; 11/11 two-worker subprocess fixture tests in both original worktree and clean clone, including rejection and reaping. One asyncio teardown warning remains. Bundle SHA-256 `262222d95f7acc239c9e05abbfed45f966f665f2136f1a531233438832558caf`. Two observed stock producer peaks exceed the 14 GiB single-host envelope. No concurrent stock proof hardware result; second admitted host or demonstrated reduced footprint, native invalidation and service-cgroup cleanup remain required. Draft #71 stays under review.
