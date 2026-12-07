@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Project Sidecar: 41.59% more credited private Testnet2 work</title>
+<desc id="desc">One RTX 3080 and Core i9-9900K, serial native FP8, four versus six proof threads, 30 minutes scored per arm plus drain. Credited expected work per second: 20,138.55 versus 28,514.25. Historical one versus three GPU result remains separate. No distributed or FPGA acceleration claim.</desc>
+<rect width="1200" height="720" fill="#080f0c"/>
+<rect x="28" y="28" width="1144" height="664" rx="18" fill="#101b15" stroke="#31563e" stroke-width="2"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="62" y="78" fill="#89f5a5" font-size="23" font-weight="bold" letter-spacing="3">PROJECT SIDECAR / NATIVE FP8</text>
+<text x="62" y="153" fill="#5af28b" font-size="68" font-weight="bold">+41.59%</text>
+<text x="404" y="143" fill="#eaf4ec" font-size="28" font-weight="bold">credited expected work/s</text>
+<text x="404" y="175" fill="#a6c4ae" font-size="19">Private Testnet2 V4 · serial proof-thread comparison</text>
+<text x="62" y="220" fill="#d4e6d8" font-size="20">1 × RTX 3080 10 GiB + Core i9-9900K · Ubuntu 24.04</text>
+<text x="62" y="252" fill="#b2c7b7" font-size="18">5 min warm-up · 30 min scored per arm + drain · same search/runtime/prover binaries</text>
+<text x="62" y="298" fill="#eaf4ec" font-size="21" font-weight="bold">4 proof threads</text>
+<text x="1128" y="298" fill="#eaf4ec" font-size="24" text-anchor="end" font-weight="bold">20,138.55</text>
+<rect x="62" y="312" width="1066" height="32" rx="5" fill="#23332a"/>
+<rect x="62" y="312" width="752.876" height="32" rx="5" fill="#648372"/>
+<text x="62" y="372" fill="#b2c7b7" font-size="18">35 credited shares · 1,822.385 s scored + drain</text>
+<text x="62" y="416" fill="#eaf4ec" font-size="21" font-weight="bold">6 proof threads</text>
+<text x="1128" y="416" fill="#89f5a5" font-size="24" text-anchor="end" font-weight="bold">28,514.25</text>
+<rect x="62" y="430" width="1066" height="32" rx="5" fill="#50d77a"/>
+<text x="62" y="490" fill="#b2c7b7" font-size="18">49 credited shares · 1,801.916 s scored + drain</text>
+<path d="M62 516 H1128" stroke="#31563e"/>
+<text x="62" y="548" fill="#d4e6d8" font-size="18">Historical same-rig 1 vs 3 GPUs: ~14,180 → ~16,492 difficulty-weighted work/s (+16.3%)</text>
+<text x="62" y="580" fill="#b2c7b7" font-size="17">One window per configuration; job exposure can differ. Distributed proving and FK33: development.</text>
+<text x="62" y="608" fill="#b2c7b7" font-size="17">Not public-pool performance or a shipping-default change. System power unmeasured.</text>
+<text x="62" y="639" fill="#89f5a5" font-size="16">Build: native packed-warp SM86 · runtime 8ad60720 · stock extension 4b80ba1e</text>
+<text x="62" y="666" fill="#89f5a5" font-size="16">Evidence: github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7468392905</text>
+</g></svg>
