@@ -1,5 +1,11 @@
 # Performance and hashrate
 
+## Native current-PRL AVX2 search and local settlement
+
+On December 7 the existing one-core signed dot product processed 1,048,576 tiles in 12.189 seconds across its two arms. The four-column AVX2 kernel processed the same work in 7.817 seconds. Dividing each total by its measured sweep time gives **86,029.11 and 134,135.33 distinct offline tiles/s** (+55.92%). Each of the four arms used the same 2,048 fresh A matrices, resident B and all 256 legal offsets. All four matched the ordered root and rotating digest sample. One stock proof was checked per matrix. The archived target produced zero winners. [Four-arm CSV](../assets/native-prl-search-abba.csv) · [Search graphic](../assets/native-prl-search.svg)
+
+A separate 120.015-second run included search, opening construction, verification, encoding and local receipt handling. It searched 13,385,472 tiles, or **111,531.62 tiles/s** over full wall time. Of 190 encoded proofs, 164 had matching local acknowledgments and 26 went stale before any write. Forty other job windows had no winner. The diagnostic difficulty weights yield **100,475.94 expected trials/s** at the scripted local peer. Independent mainnet pool acceptance remains unmeasured for this worker. [Result and receipt accounting](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7492914591)
+
 ## RTX 3080 mining baselines — December 6, 2026
 
 Both measurements used one 10 GiB RTX 3080 on Ubuntu 24.04 with a Core i9-9900K. The two protocols define different work units.
