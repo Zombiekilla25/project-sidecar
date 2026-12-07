@@ -343,3 +343,16 @@ The second gain is +7.22% when recalculated from the published rounded rates (wo
 | RTX 3080 | 49 | 1,801.916 | 28,514 | Six proof threads, 300 s warm-up, 1,800 s scored admission plus drain |
 
 Only the RTX 3080 cohort had a complete eligible-work census: 247 eligible 16×16×1024 tiles, 64,749,568 work units, approximately 35,934 eligible work units/s. Median accepted proof 29.655 s, average GPU board draw 14.78 W; see the [six-thread comparison above](#december-67-utc--native-fp8-serial-live-proof-thread-scaling). Other cohorts' exact build, OS, active/warm-up/scored times, reject/stale outcomes and power are not restated in the recalculation; retain existing source-bound records rather than assume equivalence. No public-pool comparison, standalone CPU-only mining, distributed speedup or new physical FPGA qualification. External PRL miner TH/s (MAC/s conventions) and private settled expected work/s are different quantities. RTX 5060 stock-versus-Sidecar same-card comparison remains untested. The existing graphics and historical baselines remain unchanged.
+
+### Vectorized current-PRL operand generation
+
+One logical CPU core processed 8,192 fresh A matrices against a resident B, evaluating all 256 offsets of each pair. Both implementations used the same packed B layout, signed folding kernel, target and winner selection. The change vectorizes the rejection sampler’s reduction modulo 129 across sixteen unsigned inputs per BLAKE3 output. Rejected inputs and short output tails use the original scalar rule.
+
+| Matched implementation | Distinct tiles per implementation | Full wall | Offline tiles/s |
+| --- | ---: | ---: | ---: |
+| Prior operand generator | 2,097,152 | 14.550 s | 144,129.64 |
+| AVX2 operand generator | 2,097,152 | 12.554 s | 167,044.49 |
+
+Two disjoint nonce ranges ran in opposite implementation order. Times include resident-B setup for each range, fresh-A generation, stock commitments, noising, folding, classification and one independent stock check per matrix. Both implementations reproduced the same root and sampled digest for every matrix. Two additional known-answer matrices matched all 512 ordered digests. The timed workload yielded zero qualifying winners and made zero pool submissions.
+
+A separate comparison using the earlier signed folding kernel measured 133,849.43 and 153,134.82 tiles/s on 131,072 tiles per timed arm. The prior 134,135 tiles/s result and the 164-acknowledgment local settlement run retain their original scopes. [Matched CPU and stock-proof evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7498949307)
