@@ -6,8 +6,8 @@
 <g font-family="DejaVu Sans,Arial,sans-serif">
 <text x="62" y="78" fill="#89f5a5" font-size="23" font-weight="bold" letter-spacing="3">PROJECT SIDECAR / NATIVE FP8</text>
 <text x="62" y="153" fill="#5af28b" font-size="68" font-weight="bold">+41.59%</text>
-<text x="404" y="143" fill="#eaf4ec" font-size="28" font-weight="bold">credited expected work/s</text>
-<text x="404" y="175" fill="#a6c4ae" font-size="19">Private Testnet2 V4 · serial proof-thread comparison</text>
+<text x="440" y="143" fill="#eaf4ec" font-size="28" font-weight="bold">credited expected work/s</text>
+<text x="440" y="175" fill="#a6c4ae" font-size="19">Private Testnet2 V4 · serial proof-thread comparison</text>
 <text x="62" y="220" fill="#d4e6d8" font-size="20">1 × RTX 3080 10 GiB + Core i9-9900K · Ubuntu 24.04</text>
 <text x="62" y="252" fill="#b2c7b7" font-size="18">5 min warm-up · 30 min scored per arm + drain · same search/runtime/prover binaries</text>
 <text x="62" y="298" fill="#eaf4ec" font-size="21" font-weight="bold">4 proof threads</text>
