@@ -53,7 +53,7 @@ The ledger records measured runs, not a claim of support for every inventoried c
 | Other available NVIDIA devices | [Merged hardware ledger](hardware/README.md): completed RTX 3060 Ti current-PRL baseline; separate RTX 3060 8 GiB, 12 GiB and RTX 3070 completed current-PRL baselines (merged ledger PR #76); earlier partial RTX 3060 12 GiB and RTX 3070 current-PRL observations; retained RTX 3070 private FP8 result and historical one-share RTX 3060 private FP8 canary. | Remaining model-specific sustained rates, independent mainnet pool observations and exact-package qualification. |
 | FK33 | Matched production-target 150 MHz route passed; separate V3 host/RTL simulation matched 66 digest/target results (43 hits, 23 misses), with 20 transcript replays. No physical rate. [V3 result](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7461059000). [Route result](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7459466034). | Current authenticated per-board or aggregate workload measurements; native ES1 compatibility and restoration for new images. |
 
-The active test inventory excludes hardware not owned. These coverage statuses are not additional benchmark samples. The historical private Testnet2 graphic is unchanged.
+The active test inventory excludes hardware not owned. These coverage statuses are not additional benchmark samples. The historical private Testnet2 graphic is preserved; a separate live proof-thread comparison is now featured.
 
 ## RTX 3080 native FP8, one 30-minute offline window
 
@@ -192,3 +192,24 @@ One RTX 3060 12 GiB on Ubuntu 22.04.5, official SRBMiner-MULTI 3.9.3 (SHA-256 `a
 ### December 6 — RTX 3070 8 GiB completed current-PRL retest
 
 One RTX 3070 8 GiB on Ubuntu 22.04.5, official SRBMiner-MULTI 3.9.3 (SHA-256 `a66cb7eabe2ef1d75d97b16be8e9bfac2740e533d04966288f4158101ad69314`), existing 220 W cap. Five-minute warmup and completed 1,800 s scored interval; first-to-last owned sample 2,157.334 s. Miner time-weighted **66.745947 TH/s** over 1,770.537 s (98.36% coverage), mean board power 80.169 W over 1,799.214 s, peak 52 °C. Thirteen backend accepts; rejected/stale totals, independent pool rate/counts and whole-system power unavailable. Cap unchanged and clean handback. Evidence SHA-256 `ba1e6618f8051efc7589d472f51696e2d22ef2c7b03859b2cc76b67305eb4e0a`. [Terminal milestone](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7466238503) · [Merged ledger #76](https://github.com/Zombiekilla25/project-sidecar/pull/76). Prior 3.9.0 partial retained. This is not native FP8 or exact-package qualification.
+
+## December 6–7 UTC — native FP8 serial live proof-thread scaling
+
+One RTX 3080 10 GiB and Core i9-9900K, Ubuntu 24.04, private Testnet2 V4, native packed-warp SM86, serial stock prover. Five-minute warm-up and 1,800 s scored admissions per arm plus drain; four search threads in both arms, fixed 16×16×1024 tile, 340 W existing board cap and 14 GiB cgroup. Compare historical four-thread control against six proof threads. Both use exact matching runtime `8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420`, stock extension `4b80ba1e09fdf319210608c3866ef283cbd6c1fa6915d60d93cf4160529c33bc` and search worker `44f8b7dd35435a644f2a139168a26be42a534e0a6783149072d5f76ae0c2ffde` SHA-256. Source digests differ: control `68c6d14eb2cd146a56708b025f9a8177f060eb2550145406ae99a5bba40387f5`, candidate `83beb6563aac8b4d3854c2f69e8cb784ff565dd204b94e31976311518380b18a`.
+
+| Metric | 4 proof threads | 6 proof threads |
+| --- | ---: | ---: |
+| Full scored wall including drain (s) | 1822.384987 | 1801.915585 |
+| Independently credited expected work/s | 20138.552095 | 28514.250844 |
+| Eligible normalized work/s | 21864.692851 | 35933.741029 |
+| Independently credited shares | 35 | 49 |
+| Reject/stale/unknown acknowledgments | 0/0/0 | 0/0/0 |
+| Median accepted proof (s) | 38.774 | 29.655 |
+| Mean GPU board watts | 13.977 | 14.780 |
+| Peak GPU temperature (°C) | 40 | 41 |
+
+Credited rate gain from unrounded values: **41.59%**. Candidate: 247 eligible tickets, 13 retired proofs, no unresolved sends, 9950.35 CPU s, 74 °C CPU peak, sampled cgroup peak 8.28 GiB, 1.19 s maximum board sampling gap. Whole-system power and active-search time for the candidate are not reported. Prior candidate attempt failed witness recording before scoring and is excluded; fresh scored run had zero meter errors and released resources. Evidence SHA-256 control `e465bbf94e3cd0ce6752a400baef827840622d4679de7ec315923ce42054112f`; candidate `6e8d5b25ecac8cc2a50454871d61af0120b9092b75641db5fd5f3e1944148259`. One window per configuration; job/retirement exposure can differ; reverse-order replication remains outstanding. No independent public-pool, distributed-host or FPGA improvement, shipping-default change or system efficiency claim. [Issue evidence](https://github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7468392905) · [Pinned worker ledger](https://github.com/Zombiekilla25/project-sidecar/blob/0c3d2572bea54365a9d4726b3061cddb31b507a6/docs/hardware/measurements.json) (PR #79 still under review). The historical one-versus-three GPU illustration remains a separate comparison.
+
+### Separate eight-thread offline follow-up
+
+Three matched stock witnesses at eight threads passed independent verification and all six corrupted-proof/block-target controls. End-to-end from first proof entry through verifier and drain: 99.424 s versus 116.02 s at six threads; 1.8104 versus 1.5514 verified proofs/min (+16.7%). Cold 29.441 s (6.524 s setup), resident 24.208/24.536 s, independent verification 6.869/7.143/6.677 s. Candidate peak 8.271 GiB and 73 °C, 689.37 CPU s, 4.56 s throttling. Evidence seal `161528488e3fa3a29d829a39985e522b185452d4dc7ceb06db0ef6aa6bb61247`; exact build identity and worker ledger review pending. No sustained or eight-thread live rate inferred. Separate six-thread diagnostic trace (two verified proofs, four negative controls) attributed 4.664/4.703 s to recursive Poseidon Merkle tree construction within 6.119/5.923 s wire commitment; trace seal `dbe8058348797cc9013fffd076607cdfc276a6d0d7e5403d82e1af90d885db79`. Not an FPGA acceleration result.
