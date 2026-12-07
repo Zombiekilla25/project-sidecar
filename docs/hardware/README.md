@@ -35,6 +35,7 @@ Rates carry their own units and timing windows. Blank power and share fields mea
 | Core i9-9900K | offline dense FP8 proof and verification | pass | 154.80 | Independently verified 1.163 proofs/min | — | 71.00 |
 | Core i9-9900K | offline dense FP8 proof and verification | pass | 116.02 | Independently verified 1.551 proofs/min | — | 73.00 |
 | RTX 3060 12 GiB + Core i9-9900K | private Testnet2, multi-job rollover canary | partial | 217.85 | Independently credited over canary 24,066.067 expected work units/s | — | 34.00 |
+| RTX 3080 10 GiB / Core i9-9900K | Private Testnet2 V4, serial six-thread proof | pass | 1,801.92 | Eligible normalized work 35,933.741 work units/s · Independently credited expected work 28,514.251 expected work units/s | 14.78 | 41.00 |
 
 ## Current PRL share and sampling coverage
 

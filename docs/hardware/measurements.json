@@ -1362,6 +1362,55 @@
       "board_coverage_s": 0,
       "eligible_normalized_work_per_s": null,
       "note": "Required two distinct assignments. Five fresh winners on one job cleared independent peer verification, then the rollover canary exited 1. Five isolated board samples have no covered interval."
+    },
+    {
+      "id": "fp8-serial-six-thread-20261207",
+      "utc": "2026-12-07T00:09:09.802431+00:00",
+      "hardware": "RTX 3080 10 GiB / Core i9-9900K",
+      "scope": "Private Testnet2 V4, serial six-thread proof",
+      "backend": "Native packed-warp SM86, one six-thread stock prover",
+      "status": "pass",
+      "source": "83beb6563aac8b4d3854c2f69e8cb784ff565dd204b94e31976311518380b18a",
+      "settings": "Ubuntu 24.04, GPU cap 340 W, four-thread search, six CPU equivalents, 14 GiB cgroup, zero swap, 128 tasks, 16×16×1024 tile, 5-minute warm-up and 30-minute admission window with drain",
+      "wall_seconds": 1801.915585363051,
+      "metrics": [
+        {
+          "metric": "Eligible normalized work",
+          "value": 35933.7410286921,
+          "unit": "work units/s"
+        },
+        {
+          "metric": "Independently credited expected work",
+          "value": 28514.250843606864,
+          "unit": "expected work units/s"
+        }
+      ],
+      "average_board_w": 14.779579319170853,
+      "system_power_w": null,
+      "peak_observed_temperature_c": 41.0,
+      "runtime_sha256": "8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420",
+      "stock_extension_sha256": "4b80ba1e09fdf319210608c3866ef283cbd6c1fa6915d60d93cf4160529c33bc",
+      "search_worker_sha256": "44f8b7dd35435a644f2a139168a26be42a534e0a6783149072d5f76ae0c2ffde",
+      "counts": {
+        "accepted": 49,
+        "rejected": 0,
+        "stale_acknowledgments": 0,
+        "unknown_acknowledgments": 0,
+        "eligible_tickets": 247
+      },
+      "unresolved_run_sends": 0,
+      "uncredited_durable_receipts": 0,
+      "overlap_s": 0,
+      "proof_ms_for_accepted": {
+        "min": 27368,
+        "median": 29655,
+        "max": 39721
+      },
+      "board_coverage_s": 1801.915585363051,
+      "largest_board_gap_s": 1.1884587380336598,
+      "cgroup_peak_bytes": 8894447616,
+      "evidence": "6e8d5b25ecac8cc2a50454871d61af0120b9092b75641db5fd5f3e1944148259",
+      "note": "One six-thread window compared with a historical four-thread serial control. Counts and credit use the originating search cohort. Retired proofs are separate from stale acknowledgments. Board power excludes the host and remote verifier. The earlier zero-exit measurement error is excluded."
     }
   ]
 }

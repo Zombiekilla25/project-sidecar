@@ -31,3 +31,11 @@ Comparison manifest SHA-256 is `6c36e7b841edf4c04d90a2ce6472ccca1105a5a051d14c4f
 ### Smaller allocator footprint
 
 On the same three cases with six threads, limiting glibc to two arenas reduced peak cgroup memory by 77.6 MiB, from 8.16 to 8.09 GiB. Complete verified throughput was 1.513 proofs/min compared with 1.551 using the default allocator. All three fresh proofs passed and all three corrupted variants were refused. Two resident workers at the observed memory footprint would still exceed 14 GiB. The default allocator remains the candidate for the serial live comparison. Allocator trial manifest SHA-256 is `9a22de4cd8b9b3dc3c993388610d380be93a80d1d30e750d9a55e1adde44e3f3`.
+
+### Private Testnet2 comparison
+
+The six-thread serial run on December 7 produced 49 independently credited shares during the scored search cohort and 28,514.25 credited expected work/s over 1,801.92 s including drain. Eligible work was 35,933.74 normalized work/s. The four-thread serial control previously measured 35 shares, 20,138.55 credited expected work/s and 21,864.69 eligible work/s under the same 30-minute scoring rule. The credited rate difference was +41.59% across the two observed windows. Median accepted proof latency fell from 38.774 to 29.655 s. Search used four threads in both cases.
+
+The six-thread run recorded zero rejected, stale or unknown acknowledgments, 13 proofs retired during generation and zero unresolved sends or unattributed new ledger records. The host used 9,950.35 CPU s over score and drain, sampled cgroup memory reached 8.28 GiB, and the CPU/GPU peaked at 74/41 °C. The RTX 3080 board averaged 14.78 W with 1.19 s maximum sampling gap. This is board-only power across a mostly CPU-bound workload. Job and retirement exposure can differ between windows.
+
+An earlier six-thread attempt exited zero after its witness recorder failed before scoring. The trial produced no benchmark. The fresh run created and tested its evidence directory before starting, retained zero meter errors, and independently joined the accepted wires to new private peer ledger entries. Terminal manifest SHA-256 is `6e8d5b25ecac8cc2a50454871d61af0120b9092b75641db5fd5f3e1944148259`.
