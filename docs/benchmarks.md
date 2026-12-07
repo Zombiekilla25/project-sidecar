@@ -318,3 +318,28 @@ A generated-A CUDA candidate now accepts 128 bytes in place of the 256 KiB A upl
 | Retain across three windows | 1.675210, 1.716844 | 115,922.68 |
 
 Pooled rates use 393,216 tiles per configuration divided by the sum of the published rounded elapsed times (worker-reported rates 91,049.32 and 115,922.70); **+27.32%**. Full wall includes startup, B enrollment, generation, commitments, classification, stock checks and reap. Every ordered 64-matrix block matched; wrong-generation, replayed-window, changed-range and wrong-shard controls were refused as applicable. Zero pool submissions. Exact CPU model/OS/build/terminal digest for this specific comparison, separate active/warm-up duration, measured power, temperature and winner counts not restated in the public evidence. Short-window lifetime comparison only; not an improvement over the separate 134,135.33 tiles/s single-core full sweep, not cumulative with +55.92%, and not an accepted mining rate. Matched four-physical-core speed remains pending host admission. This supplements the source-bound hardware ledger without modifying its generated records.
+
+## December 7 UTC — resident-panel follow-up and per-card FP8 accounting
+
+[Native AVX2 worker evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7496501841). One resident B panel per generation, eight successive ranks per vector. Separate paired comparisons (rates published rounded):
+
+| Native current-PRL offline workload | Baseline tiles/s | Candidate tiles/s | Gain | Matched work per arm |
+| --- | ---: | ---: | ---: | --- |
+| One-core panel comparison | 136,651 | 142,022 | +3.93% | 1,024 fixed-seed matrices |
+| Four persistent workers, one logical CPU quota | 130,897 | 140,354 | +7.22% | 12 windows, 3,072 matrices / 786,432 distinct offsets |
+
+First comparison: 512 archived offset digests, inclusive threshold controls, signed extremes and scalar fallback agreed. Second: one stock sample per matrix; startup, retirement, verification and full drain timed. Exact elapsed walls, separate warm-up/active times, CPU model/OS, source and terminal hashes and measured power were not restated; no new external acceptance established. The four-physical-core allocation remains blocked. These comparisons are not cumulative with +55.92% or +27.32%.
+
+### Retained private Testnet2 per-card cohorts (accounting reconciliation, not new runs)
+
+[Independent worker recalculation](https://github.com/Zombiekilla25/project-sidecar/issues/12#issuecomment-7496764505) uses inclusive share target, independently counted receipts and full wall through settlement. The figures below are supplemental to the source-bound [hardware ledger](hardware/README.md) and [worker draft #79](https://github.com/Zombiekilla25/project-sidecar/pull/79), not additional shares or a matched cross-model comparison.
+
+| Search GPU (one per cohort) | Private accepts | Full wall (s) | Target-weighted expected work/s | Scope |
+| --- | ---: | ---: | ---: | --- |
+| RTX 3060 12 GiB | 5 | 217.854 | 24,066 | One job generation, rollover not qualified |
+| RTX 3060 8 GiB | 0 | 12.842 | 0 observed | Single canary, no sustained rate |
+| RTX 3060 Ti | 1 | 49.908 | 21,010 | Single canary |
+| RTX 3070 | 22 | 664.572 | 17,356 | Singleton, shared-host proving |
+| RTX 3080 | 49 | 1,801.916 | 28,514 | Six proof threads, 300 s warm-up, 1,800 s scored admission plus drain |
+
+Only the RTX 3080 cohort had a complete eligible-work census: 247 eligible 16×16×1024 tiles, 64,749,568 work units, approximately 35,934 eligible work units/s. Median accepted proof 29.655 s, average GPU board draw 14.78 W; see the [six-thread comparison above](#december-67-utc--native-fp8-serial-live-proof-thread-scaling). Other cohorts' exact build, OS, active/warm-up/scored times, reject/stale outcomes and power are not restated in the recalculation; retain existing source-bound records rather than assume equivalence. No public-pool comparison, standalone CPU-only mining, distributed speedup or new physical FPGA qualification. External PRL miner TH/s (MAC/s conventions) and private settled expected work/s are different quantities. RTX 5060 stock-versus-Sidecar same-card comparison remains untested. The existing graphics and historical baselines remain unchanged.
