@@ -8,6 +8,18 @@
 
 Project Sidecar is developing software to help existing hardware work better together, starting with a Linux miner for Pearl (PRL) FP8 Testnet2 on NVIDIA RTX 30-series graphics cards, with CPU-assisted proving. Our longer-term goal is to combine CPUs, GPUs and available memory across computers, with optional FPGA acceleration.
 
+## Support Project Sidecar
+
+[![Support Project Sidecar on GoFundMe](https://img.shields.io/badge/GoFundMe-Support%20Project%20Sidecar-02a95c?style=for-the-badge&logo=gofundme&logoColor=white)](https://gofund.me/4b57b60df)
+
+Help us give existing computer hardware a new lease on life. Contributions can help support FPGA development tools and licensing, hardware compatibility testing, performance research, additional operating-system support, and secure distributed computing development.
+
+Our goal is to keep Sidecar free to use without adding our own developer fee. Separately supplied third-party mining backends and pools may have their own fees.
+
+Donating is entirely optional. Sharing the project, testing the beta and reporting bugs are also valuable ways to help.
+
+**[Support Project Sidecar on GoFundMe](https://gofund.me/4b57b60df)**
+
 ## Download the Linux source beta
 
 **[Open the beta release and download its assets](https://github.com/Zombiekilla25/project-sidecar/releases/tag/1.3.6-rc6i-r3g2-linux-alpha-source-candidate)**
