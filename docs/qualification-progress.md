@@ -392,6 +392,14 @@ The 512 stock digest matches cover two fixed matrices in the digital board-inter
 
 **R6 watchdog and explicit restart.** [Archive-backed fixture](https://github.com/Zombiekilla25/project-sidecar/issues/15#issuecomment-7496798716) for unsigned SHA-256 `fa57e9120a1b5bdcede61b5bc05b2027ce56e292aa5380e17367619679f84464`: rate messages without authenticated reconnect tripped watchdog at virtual 92 s; CLI exit 2, one backend acknowledgment; explicit new session reset its counter and exited cleanly. Both worker exits verified. Wrapper arguments/environment checked; CLI invoked in-process after earlier wrapper subprocess stopped under sandbox. Installed wrapper execution, physical clean installation, actual telemetry, independently attributed pool work, redistribution rights and signing remain unqualified. Signed beta unchanged.
 
+### December 8 UTC — 0308 fresh-job full-board implementation
+
+The archived production VU33P image builds operands from the job keys and nonces. One B bank serves successive A matrices. Two packed DSP engines search the full 256 offsets per matrix. The digital board test matched all 512 stock digests. An independent host reconstructed four cold-run proofs, obtained one local V5.3 acknowledgment and fenced a stale job before submission.
+
+At 175 MHz the timing-driven route missed setup by 0.018 ns on three endpoints. With the PLL output divider changed from eight to nine, the saved checkpoint reopened at 155.556 MHz and passed setup (+0.696 ns), hold (+0.001 ns) and pulse width (+0.750 ns). All 59,011 nets routed and all 592 clock crossings were classified safe. BitGen reopened that checkpoint and verified the production image header and payload. Bitstream SHA-256 `66395fa7f45761b5489598af02bf1a7c00899e876335b5a3f1c874600faa4dc8`. [Qualification and archive evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7501358568)
+
+At a modeled 100 kHz scan clock, the warm zero-winner case takes at least 68.315 ms per 256 offsets including the prescribed waits. USB latency, host work, custody and pool settlement still require physical measurement.
+
 ## Remaining gates
 
 The production-deployment phase is complete. Remaining work is now split between long-running validation and the project’s actual acceleration objective:
