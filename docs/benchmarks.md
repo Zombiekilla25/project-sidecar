@@ -460,3 +460,29 @@ Synthesized checkpoint SHA-256 `b943e63ba8c19272df6c351af0610d44a9eeb57b86d32ae1
 | External pool submissions | 0; no pool share or proof acceptance measured |
 
 The rate uses the eight-ticket batch wall only; the first ticket is not included in its numerator. Separate active-core time, warm-up, total configuration-to-release wall, host OS, publicly disclosed exact image/source identity, and board/system power are unavailable in the public summary. The implementation, vectors, image and loading details are retained privately. This is a physical functional diagnostic, not full mining search, sustained mining hashrate, a matched speedup, efficiency or GPU-assisted performance. It does not replace any historical FP8 chart or external-miner measurement. See [qualification limits](qualification-progress.md#december-8-utc--first-physical-fk33-current-prl-diagnostic) and [hardware coverage](hardware/inventory.md#december-8-follow-up--physical-fk33-diagnostic).
+
+### A physical FK33 completes its first autonomous PRL benchmark
+
+One FK33 completed 1,024 candidates on a fixed diagnostic job on December 8, 2026. Both expected winners matched the independent stock reference across their full digests. The card was restored after the trial.
+
+| Measurement window | Elapsed | Candidates/s |
+| --- | ---: | ---: |
+| FPGA computation, from the hardware cycle counter | 20.892 ms | 49,013 |
+| Warm workload, from range submission through verified results | 301.014 ms | 3,402 |
+| Cold compute session, including initialization | 460.146 ms | 2,225 |
+
+All three rates describe the same short run. The cold compute session excludes programming and recovery. The complete owner operation through hardware release took 115.259 seconds. Pool submissions and accepted shares were both zero. A sustained mining hashrate remains unmeasured.
+
+### Physical FK33 multi-job benchmark
+
+One FK33 completed 32,768 autonomous current-PRL diagnostic candidates across two distinct fixed jobs. Four expected winning digests matched the full independent stock references. The card was restored, its identity was verified and hardware custody was released.
+
+![Candidate rates in the two physical trials, with separate core, useful workload and cold session windows](../assets/fk33-autonomous.png)
+
+| Measurement window | Two-job elapsed time | Two-job candidates/s | Earlier 1,024-candidate run |
+| --- | ---: | ---: | ---: |
+| Core computation | 0.668614 s | 49,009 | 49,013 candidates/s |
+| Useful workload through verified result drain | 1.264949 s | 25,905 | 3,402 candidates/s |
+| Cold compute session including initialization | 1.405624 s | 23,312 | 2,225 candidates/s |
+
+The useful rate improved 7.61× across these differently sized trials and reached 52.86% of the core rate. This comparison includes changes in workload size and host scheduling. The complete two-job owner operation, including transfer, configuration, restoration and release, took 115.625 s (283 candidates/s). The useful workload window lasted 1.265 s. Both trials made zero pool submissions. Long-duration throughput and independently accepted mining hashrate remain unmeasured.
