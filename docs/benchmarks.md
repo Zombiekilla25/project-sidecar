@@ -356,3 +356,21 @@ One logical CPU core processed 8,192 fresh A matrices against a resident B, eval
 Two disjoint nonce ranges ran in opposite implementation order. Times include resident-B setup for each range, fresh-A generation, stock commitments, noising, folding, classification and one independent stock check per matrix. Both implementations reproduced the same root and sampled digest for every matrix. Two additional known-answer matrices matched all 512 ordered digests. The timed workload yielded zero qualifying winners and made zero pool submissions.
 
 A separate comparison using the earlier signed folding kernel measured 133,849.43 and 153,134.82 tiles/s on 131,072 tiles per timed arm. The prior 134,135 tiles/s result and the 164-acknowledgment local settlement run retain their original scopes. [Matched CPU and stock-proof evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7498949307)
+
+### December 8 UTC — resident-B AVX2 local settlement and opening cache
+
+[Completed worker evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503482567). Native current-PRL research, not FP8 or external SRBMiner. One CPU equivalent evaluated 16,257,024 distinct tiles across 63,504 matrices in 120.028 s full wall, including job setup, checks, encoding, settlement and cleanup. Worker-reported rate 135,443 tiles/s (135,443.60 from the rounded wall). Vectorized operand generation, packed B panels and reusable B proof openings were used; every matrix included a rotating stock proof check.
+
+| Local diagnostic outcome | Count / rate |
+| --- | ---: |
+| Jobs | 275 |
+| Encoded proofs independently joined to openings/job | 215 |
+| Writes with matching local V5.3 acknowledgments | 186 |
+| Stale jobs fenced, zero writes | 29 |
+| Windows without a winner | 60 |
+| Target-weighted local credit | 112,204 expected trials/s |
+| External sends | 0 |
+
+The peer was an anonymous pipe and the targets were diagnostic. No independently accepted pool shares or standalone CPU mining qualification. This is a separate workload from the earlier 164-acknowledgment diagnostic run and the 167,044.49 offline tiles/s operand-generation experiment; no matched speedup claim between them.
+
+A separate matched four-process, one-CPU comparison covered two nonce ranges (524,288 distinct tiles per arm). Reconstructing resident B openings measured 135,222 tiles/s; caching eight openings measured 144,179 tiles/s (**+6.62%** from the published rounded rates). Both arms matched retained ordered block hashes. Startup and reap are included; individual wall times were not reported. The four-physical-core experiment is still queued behind resource admission. Exact CPU model, OS, source/build and terminal hashes, separate active/warm-up durations, measured power and temperature, and cache-comparison share outcomes were not supplied in the public completion report. These supplemental research rows do not overwrite the source-bound generated hardware ledger. Existing FP8 and offline full-sweep graphics remain unchanged.
