@@ -445,3 +445,18 @@ The [matched resident-A experiment](https://github.com/Zombiekilla25/project-sid
 | RAMB36 / RAMB18 | 10 / 1 | 10 / 1 |
 
 Synthesized checkpoint SHA-256 `b943e63ba8c19272df6c351af0610d44a9eeb57b86d32ae1fa1b5bf2379153bd`. Placement, routed timing and BitGen remain open for this successor; the eleven previously archived production-target images remain the archive count. Exact RTL build identity, elapsed simulation/synthesis wall, physical transport, card power, pool receipts and mining hashrate are not established in the public evidence. No hardware qualification, new physical ledger entry or change to mining graphics follows from this digital result. Fitted-revision and same-card recovery gates remain in force.
+
+## December 8 UTC — first physical FK33 current-PRL diagnostic
+
+[Public evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7530065261) · [Homepage milestone PR #115](https://github.com/Zombiekilla25/project-sidecar/pull/115).
+
+| Hardware and measured scope | Result |
+| --- | --- |
+| One physical SQRL FK33; native current-mainnet Pearl (PRL) host-prepared digest and target-comparison diagnostic | Initial known-answer ticket: exact stock-reference match |
+| Separate eight-ticket diagnostic, full batch wall | 1.342 s; 8/8 full digests and target decisions matched (five synthetic hits, three misses) |
+| Host-driven diagnostic throughput | 8 / 1.342 = **5.961 tickets/s** (rounded) |
+| Combined functional checks across both experiments | 9/9 full digest matches |
+| Sampled FPGA temperature and core voltage during the eight-ticket batch | 34.7 °C; 0.812 V |
+| External pool submissions | 0; no pool share or proof acceptance measured |
+
+The rate uses the eight-ticket batch wall only; the first ticket is not included in its numerator. Separate active-core time, warm-up, total configuration-to-release wall, host OS, publicly disclosed exact image/source identity, and board/system power are unavailable in the public summary. The implementation, vectors, image and loading details are retained privately. This is a physical functional diagnostic, not full mining search, sustained mining hashrate, a matched speedup, efficiency or GPU-assisted performance. It does not replace any historical FP8 chart or external-miner measurement. See [qualification limits](qualification-progress.md#december-8-utc--first-physical-fk33-current-prl-diagnostic) and [hardware coverage](hardware/inventory.md#december-8-follow-up--physical-fk33-diagnostic).
