@@ -17,3 +17,13 @@ The Linux, Windows and FPGA inventories below count physical devices separately 
 | Commissioned FK33 hosts | Six cards on one host, two on the other | One active vendor worker owned all six card descriptors. On the other host both cards were present and no matching vendor worker was visible. No per-card rate, shares, watts or temperatures could be verified from the available output. |
 
 The matched FK33 accelerator route passed at a 6.667 ns clock constraint. It is a tool result; it supplies no physical throughput measurement. A separate [current-mainnet V3 host/RTL canary](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7461059000) matched 66 digest/target comparisons and replayed 20 transcripts offline; native ES1 image, restore and mailbox remain open. Details are in [issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7459466034).
+
+## December 8 follow-up — physical FK33 diagnostic
+
+The December 6 inventory above remains a historical snapshot, not current fleet telemetry. One physically tested SQRL FK33 now has the following public functional measurement; no new observation of the remaining seven cards is claimed.
+
+| Hardware/count | Backend and algorithm | Outcome and timing | Work and receipts | Power / temperature | Limits |
+|---|---|---|---|---|---|
+| SQRL FK33 × 1; host OS not disclosed | Native current-PRL host-prepared digest/target diagnostic; exact build identity retained privately | Functional PASS; separate eight-ticket batch wall 1.342 s, 5.961 diagnostic tickets/s; active time, warm-up and full transaction wall not disclosed | 9/9 stock digests across two experiments; eight-ticket target decisions 5 synthetic hits / 3 misses; zero external submissions; no pool or proof qualification | Board/system watts not measured in public summary; sampled 34.7 °C and 0.812 V | Return programming succeeded; final independent return-image identity check outstanding; sustained mining, supported revision and fleet qualification remain open |
+
+[Public evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7530065261) · [Benchmark details](../benchmarks.md#december-8-utc--first-physical-fk33-current-prl-diagnostic). This supplemental coverage row does not modify the generated source-bound measurement ledger: exact diagnostic artifact provenance is retained privately and was not disclosed in the public report. No rate is assigned to the other cards.
