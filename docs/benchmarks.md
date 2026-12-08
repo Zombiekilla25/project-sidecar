@@ -397,3 +397,14 @@ On December 8 UTC the native worker reused each packed resident-B load across tw
 | Local settlement across 64 job inputs | 2,006,272 | 140,160 | 143,369 |
 
 The second comparison timed operand generation, full-offset search, sampled stock checks, winner proof verification, V5.3 encoding and local receipt handling. Both methods produced identical proof and wire hashes, 34 correlated local acknowledgments and six stale jobs with zero writes. Full-wall throughput improved 2.29%. The peer ran locally. This study recorded zero public-pool sends. [Measurement and accounting](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7505210164)
+
+### December 8 UTC — PHK 0310 autonomous nonce-range digital and host timing model
+
+[Board digital result](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7505501422) and [independent host readiness fixture](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7505741461). One 97-byte command payload describes the first nonce, stride, count and job-scoped controls. On-device fresh-A generation, a 256 KiB stock-keyed BLAKE3 commitment, key derivation and full 256-offset search use resident B and the 64-DSP fold. Four contiguous nonces gave 1,024 distinct trials in 4,225,900 simulated core cycles in both quiet and sparse cases; the stock oracle matched four commitments and two sparse winners. Two stride-two sweeps gave 512 trials in 2,112,941 cycles.
+
+| Quiet range | Distinct tiles | Original modeled cold wall | Earlier readiness check modeled cold wall | Reduction (rounded inputs) |
+| --- | ---: | ---: | ---: | ---: |
+| Four contiguous sweeps | 1,024 | 309.65 ms | 101.65 ms | 67.17% |
+| Two stride-two sweeps | 512 | 309.65 ms | 87.65 ms | 71.69% |
+
+Both host models use 100 kHz JTAG with an inert peer and include prescribed waits/scans; an actual ready reply remains required. One- and eight-sweep policies are unchanged. Four-sweep model: 10,074 tiles/s with earlier polling versus 3,307 previously. At intended 155.556 MHz, the digital core cycles alone project to 27.17 ms (~37,694 tiles/s). Generation/commitment/key derivation occupy 2,132,029 cycles (50.45%); removing all other stages would cap this unchanged schedule near 74,712 tiles/s. These are calculations, not physical rates or measured USB latency. The serial TAKE was joined to the existing stock proof and local V5.3 acknowledgment, not a new receipt. Overflow retained four of 256 hits and skipped seven sweeps; fault/cancellation and stale/lost-custody results cannot earn credit. Zero physical or external pool qualification. Exact simulation source/build, elapsed fixture wall and measured power are not supplied in the public evidence. The [0309 production archive](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7504862318) is the ninth; 0310 is digital-only at this gate. No new physical hardware ledger entry or change to the performance graphics.
