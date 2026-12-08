@@ -459,3 +459,17 @@ Restoration readiness: historical single-card vendor Quantus build 065 evidence 
 0310 prefetch archive SHA-256: bitstream `e47f1b350e217a9f401f3a32ec10dcad6e911aaac42ee0187a48051fa412bccd` (28,329,348 bytes); routed checkpoint `e4c0ef786b61831d2ecfaf8720a82181564498e9c0e054f0c6f3b2d6479073db`; BitGen terminal manifest `a39f9197b6d15822302043b79d3e6ce9b5cb9d166363f0cb1ad80e5295fb1648`. [Public archive evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7516130935).
 
 The one-card 0301 PHK admission/transport bridge passed 36 offline tests after two independently reproduced preflight defects were corrected; stock-derived one-ticket miss over 16 fixture scans and inert installed AMD XSDB Tcl adapter passed, with zero physical writes. Separately, a real isolated AMD 2026.1 precheck on one fitted FK33 returned `ISBITFILE=1`, `ISCOMPATIBLE=1`, `IS_REVISION_COMPATIBLE=0` for both the exact retained 0301 and selected Quantus b065 recovery image. Expected exit 78; protected services unchanged and allocation released. The historical b065 commissioning evidence does not clear this native revision refusal. No programming, physical KAT, PRL share, measured physical rate/power or verified restoration. Exact bridge hash and fixture wall duration not supplied. A vendor-supported fitted candidate and same-card recovery path remain required. [Public qualification evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7517436832).
+
+### December 8 UTC — 0310 resident-A RTL and production synthesis
+
+The [matched resident-A experiment](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7517971136) retains raw A on chip during commitment and reuses those bytes for noisy operand generation. Four-sweep digital range cycles fell from **3,249,906 to 2,187,648 (−32.69%)** versus archived 0310 prefetch. A load accounted for all 1,062,258 saved cycles (1,550,562 → 488,304); commitment-key and sweep counts matched. Both arms separately counted 250,729 B-initialization cycles. All 1,024 full tile digests and both winners matched stock; a separate stride case matched 512 results, and injected key fault retained only the completed prefix. The isolated vendor UltraRAM test covered 262,144 bytes and 16,384 permuted 128-bit reads; full-range simulation used a synchronous byte-enable model after matching vendor positive and one-byte corruption cases. An earlier incomplete simulation received no score.
+
+| Production-target synthesis | Prefetch | Resident A |
+| --- | ---: | ---: |
+| UltraRAM | 20 | 28 |
+| LUTs | 38,957 | 38,820 |
+| Flip-flops | 36,811 | 36,562 |
+| DSPs | 64 | 64 |
+| RAMB36 / RAMB18 | 10 / 1 | 10 / 1 |
+
+Synthesized checkpoint SHA-256 `b943e63ba8c19272df6c351af0610d44a9eeb57b86d32ae1fa1b5bf2379153bd`. Placement, routed timing and BitGen remain open for this successor; the eleven previously archived production-target images remain the archive count. Exact RTL build identity, elapsed simulation/synthesis wall, physical transport, card power, pool receipts and mining hashrate are not established in the public evidence. No hardware qualification, new physical ledger entry or change to mining graphics follows from this digital result. Fitted-revision and same-card recovery gates remain in force.
