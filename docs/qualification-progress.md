@@ -400,6 +400,10 @@ At 175 MHz the timing-driven route missed setup by 0.018 ns on three endpoints. 
 
 At a modeled 100 kHz scan clock, the warm zero-winner case takes at least 68.315 ms per 256 offsets including the prescribed waits. USB latency, host work, custody and pool settlement still require physical measurement.
 
+### December 8 UTC — resident-B AVX2 settlement
+
+[Worker completion report](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503482567): one CPU equivalent, 120.028 s full wall, 16,257,024 distinct tiles and 63,504 rotating stock proof checks across 275 diagnostic jobs. Independent joins verified 215 encoded proofs; 186 writes matched local V5.3 acknowledgments, 29 stale jobs were fenced before writing, and 60 windows yielded no winner. Zero external sends; anonymous-pipe peer and diagnostic targets only. A separate matched four-process/one-CPU opening-cache experiment agreed on ordered block hashes across 524,288 tiles per arm, +6.62% throughput from rounded rates. Four-physical-core test remains pending resource admission. Exact source/build, terminal digest and separate active/warm-up/power data remain unavailable in the public report. See [benchmark details](benchmarks.md#december-8-utc--resident-b-avx2-local-settlement-and-opening-cache). No new physical FPGA, distributed proving, public pool or release qualification.
+
 ## Remaining gates
 
 The production-deployment phase is complete. Remaining work is now split between long-running validation and the project’s actual acceleration objective:
