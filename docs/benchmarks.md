@@ -357,22 +357,32 @@ Two disjoint nonce ranges ran in opposite implementation order. Times include re
 
 A separate comparison using the earlier signed folding kernel measured 133,849.43 and 153,134.82 tiles/s on 131,072 tiles per timed arm. The prior 134,135 tiles/s result and the 164-acknowledgment local settlement run retain their original scopes. [Matched CPU and stock-proof evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7498949307)
 
+### December 8 UTC — resident-B AVX2 local settlement and opening cache
 
-### Current-PRL job-to-receipt benchmark, December 8 UTC
+[Completed worker evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503482567). Native current-PRL research, not FP8 or external SRBMiner. One CPU equivalent evaluated 16,257,024 distinct tiles across 63,504 matrices in 120.028 s full wall, including job setup, checks, encoding, settlement and cleanup. Worker-reported rate 135,443 tiles/s (135,443.60 from the rounded wall). Vectorized operand generation, packed B panels and reusable B proof openings were used; every matrix included a rotating stock proof check.
 
-A one-core run kept B resident, generated fresh A matrices, classified all 256 offsets per matrix, and independently checked one rotating offset per matrix. For each selected winner the host rebuilt the openings, checked the full digest with the stock verifier, encoded the V5.3 proof and required an exact local peer receipt for credit.
-
-| Whole-run measure | Result |
+| Local diagnostic outcome | Count / rate |
 | --- | ---: |
-| Elapsed wall time | 120.028 s |
-| Distinct matrices / tiles | 63,504 / 16,257,024 |
-| Distinct tiles per elapsed second | 135,443 |
-| Job windows / checked winner proofs | 275 / 215 |
-| Independent local acknowledgments / stale proofs fenced before write | 186 / 29 |
-| Windows ending without a winner | 60 |
-| Target-weighted expected trials per second credited by the local peer | 112,204 |
-| External submissions | 0 |
+| Jobs | 275 |
+| Encoded proofs independently joined to openings/job | 215 |
+| Writes with matching local V5.3 acknowledgments | 186 |
+| Stale jobs fenced, zero writes | 29 |
+| Windows without a winner | 60 |
+| Target-weighted local credit | 112,204 expected trials/s |
+| External sends | 0 |
 
-In a separate four-worker experiment, caching stock openings increased throughput from 135,222 to 144,179 tiles/s over 524,288 distinct tiles per arm. All four workers shared one CPU core. The broader four-core performance reference remains the earlier measured 302,246 tiles/s. [Experiment and accounting](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503482567)
+The peer was an anonymous pipe and the targets were diagnostic. No independently accepted pool shares or standalone CPU mining qualification. This is a separate workload from the earlier 164-acknowledgment diagnostic run and the 167,044.49 offline tiles/s operand-generation experiment; no matched speedup claim between them.
 
-A separate matched experiment kept the proof encoder resident over multiple authenticated local job sessions. Both paths processed the same 1,080,064 distinct trials, including 4,219 stock checks, 16 local acknowledgments and three stale proofs with zero writes. Including encoding, settlement and process cleanup, throughput increased from **125,101 to 130,161 tiles/s (+4.05%)**. The fixture replayed identical operand nonces across methods while the broker maintained fresh session IDs. [Resident encoder comparison](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503866867)
+A separate matched four-process, one-CPU comparison covered two nonce ranges (524,288 distinct tiles per arm). Reconstructing resident B openings measured 135,222 tiles/s; caching eight openings measured 144,179 tiles/s (**+6.62%** from the published rounded rates). Both arms matched retained ordered block hashes. Startup and reap are included; individual wall times were not reported. The four-physical-core experiment is still queued behind resource admission. Exact CPU model, OS, source/build and terminal hashes, separate active/warm-up durations, measured power and temperature, and cache-comparison share outcomes were not supplied in the public completion report. These supplemental research rows do not overwrite the source-bound generated hardware ledger. Existing FP8 and offline full-sweep graphics remain unchanged.
+
+### December 8 UTC — resident proof encoder and 0309 batched transport research
+
+[Native current-PRL resident encoder evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503866867). A bounded resident encoder reproduced all 215 exact V5.3 envelopes from the earlier local settlement run. Across 32 standalone proof requests per method (startup and reap included), fresh CLI averaged 64.02 ms/request versus 4.18 ms/request for a resident CLI entry point (93.47% lower from rounded values).
+
+The whole-path matched test used a single CPU allocation, 32 identical offline jobs in opposite orders per method, 1,080,064 distinct tiles and 4,219 stock sample checks per method. Fresh CLI reached 125,101 tiles/s versus 130,161 for the resident encoder (+4.04% calculated from published rounded rates; worker reports +4.05%). Each arm recorded 16 matching local acknowledgments, three stale proofs fenced before write, identical ordered proofs and exact wire bytes, and zero external submissions. Full wall includes generation, scanning, verification, encoding, local settlement and cleanup; individual wall times were not supplied. The first attempt detected mismatched candidate streams due to fresh broker session IDs and produced no matched score; the successor used deterministic fixture operand nonces while retaining fresh sessions.
+
+[0309 digital board evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7503769681) and [host preparation evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7503941406). Two fresh A matrices under one job and resident B matched all 512 indexed stock digests. Combined versus split commands used 24 versus 30 simulated scans; corresponding host plans use 16 versus 20 nominal scans. The preceding 0308 cold-plus-warm host plan used 44 nominal scans as recorded in PR #105. With cold startup and fixed waits, modeled 100 kHz transport for 512 quiet trials fell from 190.480 ms (0308 cold plus warm) to 110.690 ms (0309 combined), 41.89% less modeled time. This excludes physical USB, host preparation, verification and submission.
+
+Separate fixed-job ABBA host preparation (two observations per method) produced identical two rooted A descriptors, one shared B and selected stock proof. Median fell from 139.058 to 2.017 ms (98.55% lower); first accelerated batch including library load was 3.135 ms. Serial warm-library preparation plus modeled communication is 112.707 ms per 512 trials, about 4,543 trials/s before physical USB, handback and verification. Internal board simulation took 1,047,169 core cycles; at the design constraint of 155.556 MHz this models 6.732 ms and approximately 76,057 trials/s for that stage only. Per-A 64-byte nonce/key transfer at 100 kHz sets a payload-only upper bound of 50,000 trials/s (256 trials per descriptor), not measured hashrate. Additional DSP lanes alone do not remove that interface limit.
+
+Exact source/build hashes, CPU model/OS for these fixtures, separate active and warm-up times, physical FPGA power and USB latency were not supplied. Neither comparison is public-pool mining, native FP8 or distributed proving. No new physical hardware ledger row is justified; source-bound historical rows and both graphics are preserved.
