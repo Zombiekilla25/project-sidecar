@@ -374,3 +374,5 @@ A one-core run kept B resident, generated fresh A matrices, classified all 256 o
 | External submissions | 0 |
 
 In a separate four-worker experiment, caching stock openings increased throughput from 135,222 to 144,179 tiles/s over 524,288 distinct tiles per arm. All four workers shared one CPU core. The broader four-core performance reference remains the earlier measured 302,246 tiles/s. [Experiment and accounting](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503482567)
+
+A separate matched experiment kept the proof encoder resident over multiple authenticated local job sessions. Both paths processed the same 1,080,064 distinct trials, including 4,219 stock checks, 16 local acknowledgments and three stale proofs with zero writes. Including encoding, settlement and process cleanup, throughput increased from **125,101 to 130,161 tiles/s (+4.05%)**. The fixture replayed identical operand nonces across methods while the broker maintained fresh session IDs. [Resident encoder comparison](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503866867)
