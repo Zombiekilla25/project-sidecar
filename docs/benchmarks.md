@@ -386,3 +386,14 @@ The whole-path matched test used a single CPU allocation, 32 identical offline j
 Separate fixed-job ABBA host preparation (two observations per method) produced identical two rooted A descriptors, one shared B and selected stock proof. Median fell from 139.058 to 2.017 ms (98.55% lower); first accelerated batch including library load was 3.135 ms. Serial warm-library preparation plus modeled communication is 112.707 ms per 512 trials, about 4,543 trials/s before physical USB, handback and verification. Internal board simulation took 1,047,169 core cycles; at the design constraint of 155.556 MHz this models 6.732 ms and approximately 76,057 trials/s for that stage only. Per-A 64-byte nonce/key transfer at 100 kHz sets a payload-only upper bound of 50,000 trials/s (256 trials per descriptor), not measured hashrate. Additional DSP lanes alone do not remove that interface limit.
 
 Exact source/build hashes, CPU model/OS for these fixtures, separate active and warm-up times, physical FPGA power and USB latency were not supplied. Neither comparison is public-pool mining, native FP8 or distributed proving. No new physical hardware ledger row is justified; source-bound historical rows and both graphics are preserved.
+
+### Two-row AVX2 search and local settlement
+
+On December 8 UTC the native worker reused each packed resident-B load across two A rows. Each comparison used one CPU core, the same job inputs in both arms and ABBA execution order. Each trial was a distinct matrix pair and legal tile offset within its arm.
+
+| Workload | Distinct tiles per method | Rank8 tiles/s | Two-row tiles/s |
+| --- | ---: | ---: | ---: |
+| Resident-B search | 524,288 | 170,848 | 174,681 |
+| Local settlement across 64 job inputs | 2,006,272 | 140,160 | 143,369 |
+
+The second comparison timed operand generation, full-offset search, sampled stock checks, winner proof verification, V5.3 encoding and local receipt handling. Both methods produced identical proof and wire hashes, 34 correlated local acknowledgments and six stale jobs with zero writes. Full-wall throughput improved 2.29%. The peer ran locally. This study recorded zero public-pool sends. [Measurement and accounting](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7505210164)
