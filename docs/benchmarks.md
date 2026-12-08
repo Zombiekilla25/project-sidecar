@@ -356,3 +356,21 @@ One logical CPU core processed 8,192 fresh A matrices against a resident B, eval
 Two disjoint nonce ranges ran in opposite implementation order. Times include resident-B setup for each range, fresh-A generation, stock commitments, noising, folding, classification and one independent stock check per matrix. Both implementations reproduced the same root and sampled digest for every matrix. Two additional known-answer matrices matched all 512 ordered digests. The timed workload yielded zero qualifying winners and made zero pool submissions.
 
 A separate comparison using the earlier signed folding kernel measured 133,849.43 and 153,134.82 tiles/s on 131,072 tiles per timed arm. The prior 134,135 tiles/s result and the 164-acknowledgment local settlement run retain their original scopes. [Matched CPU and stock-proof evidence](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7498949307)
+
+
+### Current-PRL job-to-receipt benchmark, December 8 UTC
+
+A one-core run kept B resident, generated fresh A matrices, classified all 256 offsets per matrix, and independently checked one rotating offset per matrix. For each selected winner the host rebuilt the openings, checked the full digest with the stock verifier, encoded the V5.3 proof and required an exact local peer receipt for credit.
+
+| Whole-run measure | Result |
+| --- | ---: |
+| Elapsed wall time | 120.028 s |
+| Distinct matrices / tiles | 63,504 / 16,257,024 |
+| Distinct tiles per elapsed second | 135,443 |
+| Job windows / checked winner proofs | 275 / 215 |
+| Independent local acknowledgments / stale proofs fenced before write | 186 / 29 |
+| Windows ending without a winner | 60 |
+| Target-weighted expected trials per second credited by the local peer | 112,204 |
+| External submissions | 0 |
+
+In a separate four-worker experiment, caching stock openings increased throughput from 135,222 to 144,179 tiles/s over 524,288 distinct tiles per arm. All four workers shared one CPU core. The broader four-core performance reference remains the earlier measured 302,246 tiles/s. [Experiment and accounting](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503482567)
