@@ -28,13 +28,13 @@ Start with the [installation and verification guide](https://github.com/Zombieki
 
 Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its accompanying verification files. GitHub's automatically generated repository source snapshots are not the installer archive.
 
-## Current status — December 8, 2026
+## Current status — December 9, 2026
 
-### Latest development highlights — December 8
+### Latest development highlights — December 8–9
 
 | Development area | Verified progress | Remaining qualification |
 | --- | --- | --- |
-| **FK33 / FPGA research** | One physical FK33 completed **32,768 autonomous candidates** across two fixed jobs. All four expected winners matched the independent stock reference. **25,905 useful candidates/s** over 1.265 s, versus 3,402 in the earlier short trial. The core reached 49,009 candidates/s. [Timing windows and performance graphic](docs/benchmarks.md#physical-fk33-multi-job-benchmark) | Zero pool submissions. Long-duration performance, independently accepted mining work and cooperative speedup remain open. |
+| **FK33 / FPGA research** | Three physical FPGA generations now reach **108,259 core candidates/s** (2.21× the earlier autonomous prototype) and **40,056 useful candidates/s** at the best observed setting. One RTX 3080 + one FK33 achieved **+13.39% best matched acceleration**, **+9.35% pooled** over three completed pairs; GPU board energy fell 17.33% for equal work. [Full measurements and graphic](docs/benchmarks.md#december-9-utc--physical-fk33-architecture-and-cooperative-acceleration) | Short diagnostic workloads; final control arm pending. Combined energy, long-duration repeatability, multi-GPU scaling and independent public-pool acceptance remain open. |
 | **Native current-PRL CPU research** | A two-row AVX2 fold reached **174,681 offline tiles/s** on one core versus 170,848 in the matched search. Across the full local proof and acknowledgment path it reached **143,369 tiles/s** versus 140,160. A subsequent matched four-row fold reached **146,687 full-wall local settlement tiles/s** versus 143,590 (+2.16%). An earlier four-core search reached 302,246 tiles/s. [Matched workloads](docs/benchmarks.md#two-row-avx2-search-and-local-settlement) · [Prefetch and four-row follow-up](docs/benchmarks.md#december-8-utc--0310-prefetch-and-four-row-avx2-follow-up) · [167,044 tiles/s operand-generation run](docs/benchmarks.md#vectorized-current-prl-operand-generation) | Pool-accepted mining rate requires a live trial. |
 | **Native current-PRL CUDA research** | Matched single-core baseline versus the same host core plus RTX 3080: 89,899 → 132,455 candidate tiles/s (**+47.34%**). [Matched CUDA benchmark](docs/benchmarks.md#december-7-utc--matched-resident-b-and-cuda-rank-folding-research) | End-to-end public-pool mining qualification. |
 | **Native PRL job lifecycle** | Resident-B AVX2 local diagnostic run processed **16,257,024 tiles in 120.028 s** (135,443 tiles/s reported), with **186 matching local V5.3 acknowledgments**, 29 stale jobs fenced and zero external sends. Earlier 164-acknowledgment run preserved. A [matched resident encoder fixture](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503866867) increased whole-path throughput from 125,101 to 130,161 tiles/s, with 16 local acknowledgments per method. [Local settlement evidence](docs/benchmarks.md#december-8-utc--resident-b-avx2-local-settlement-and-opening-cache) | Independent external pool acceptance and sustained mining measurements. |
@@ -44,6 +44,8 @@ Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its a
 [![Current PRL offline one-core AVX2 comparison: +55.92% distinct tile throughput](assets/native-prl-search.svg)](docs/benchmarks.md#december-7-utc--matched-avx2-full-sweep-and-local-settlement)
 
 Separate offline current-PRL research graphic; not a replacement for the native FP8 accepted-work chart.
+
+[![Physical FPGA research: 2.21× core throughput and +9.35% pooled matched cooperative acceleration](assets/fk33-physical-progress-2026-12-09.svg)](docs/benchmarks.md#december-9-utc--physical-fk33-architecture-and-cooperative-acceleration)
 
 These results represent separate experiments, not cumulative gains. A manual one-card FPGA diagnostic does not establish vendor-supported fitted-revision qualification or fleet compatibility. FPGA diagnostic tickets/s, native current-PRL tile rates, private FP8 credited work and external-miner TH/s are different measurements.
 
@@ -127,7 +129,7 @@ The Linux source beta is published. **These milestones track beta feedback and f
 | [Public pools — #10](https://github.com/Zombiekilla25/project-sidecar/issues/10) | Private Testnet2 acceptance does not establish independent public-pool compatibility | Separate integration |
 | [Distributed proving — #13](https://github.com/Zombiekilla25/project-sidecar/issues/13) | Protocol tests and remote pilot exist; recent off-host proof and verifier trials stopped before completion. A [stale-receipt fix](https://github.com/Zombiekilla25/project-sidecar/issues/13#issuecomment-7469554401) passed 11/11 offline tests in each of two fixture executions; native concurrent proof and cleanup remain unqualified. No matched multi-host throughput result. [Hardware ledger](docs/hardware/README.md). | Follow-on feature |
 | [Native Windows — #11](https://github.com/Zombiekilla25/project-sidecar/issues/11) | RTX 5060 host ran verified x64 Python 3.12.10; native toolchain identities and an empty bounded Job Object were checked. [Native host milestone](https://github.com/Zombiekilla25/project-sidecar/issues/11#issuecomment-7461776632). Native compilation awaits the CPU-package temperature publisher and fresh allocation; install lifecycle and GPU execution remain unqualified. | Active release track |
-| [FPGA accelerators — #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) | [Physical multi-job benchmark](docs/benchmarks.md#physical-fk33-multi-job-benchmark): 32,768 candidates, four stock-verified winners, restoration and hardware release confirmed. | Measure longer workloads and qualify the path to an independently accepted share. |
+| [FPGA accelerators — #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) | [Physical architecture and cooperative milestone](docs/benchmarks.md#december-9-utc--physical-fk33-architecture-and-cooperative-acceleration): 108,259 core and 40,056 useful diagnostic candidates/s; +9.35% pooled matched GPU/FPGA acceleration across three completed pairs. | Complete repeatability, higher-bandwidth transport, shared multi-GPU qualification and independent pool acceptance. |
 
 ## Development record
 
