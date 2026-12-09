@@ -1,22 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="565" viewBox="0 0 1000 565" role="img" aria-labelledby="title desc">
-<title id="title">Project Sidecar physical FPGA milestones, December 9, 2026</title>
-<desc id="desc">Three physical FPGA generations: core rates 49,009, 72,811 and 108,259 candidates per second; best observed useful rates 25,905, 32,836 and 40,056. Matched RTX 3080 plus FK33 versus GPU only: 9.35 percent pooled and 13.39 percent best speedup, three completed pairs. GPU board energy reduction 17.33 percent, FPGA energy unknown.</desc>
-<rect width="1000" height="565" rx="14" fill="#101923"/>
-<g font-family="system-ui, sans-serif" fill="#f1f5f9">
-<text x="36" y="40" font-size="17" fill="#a5b4c5" letter-spacing="1.5">PROJECT SIDECAR  /  DEC 09, 2026</text>
-<text x="36" y="77" font-size="30" font-weight="700">Physical FPGA acceleration</text>
-<text x="36" y="107" font-size="16" fill="#a5b4c5">Current-PRL diagnostic research · One FK33 · RTX 3080</text>
-<path d="M36 126 H964" stroke="#344351"/>
-<text x="36" y="160" font-size="17" font-weight="600">FPGA architecture progression</text>
-<rect x="575" y="145" width="13" height="13" fill="#54b4e8"/><text x="596" y="157" font-size="13">Core rate</text>
-<rect x="700" y="145" width="13" height="13" fill="#66d4ad"/><text x="721" y="157" font-size="13">Best observed useful rate</text>
-<text x="36" y="200" font-size="15" font-weight="600">Earlier prototype</text><rect x="215" y="184" width="262.8657572727273" height="19" rx="3" fill="#54b4e8"/><text x="487.8657572727273" y="199" font-size="14" font-weight="600">49,009</text><rect x="215" y="209" width="138.94285454545454" height="19" rx="3" fill="#66d4ad"/><text x="363.94285454545457" y="224" font-size="14" font-weight="600">25,905</text><text x="36" y="264" font-size="15" font-weight="600">Second generation</text><rect x="215" y="248" width="390.5321563636364" height="19" rx="3" fill="#54b4e8"/><text x="615.5321563636364" y="263" font-size="14" font-weight="600">72,811</text><rect x="215" y="273" width="176.1218118181818" height="19" rx="3" fill="#66d4ad"/><text x="401.1218118181818" y="288" font-size="14" font-weight="600">32,836</text><text x="36" y="328" font-size="15" font-weight="600">Third generation</text><rect x="215" y="312" width="580.65971" height="19" rx="3" fill="#54b4e8"/><text x="805.65971" y="327" font-size="14" font-weight="600">108,259</text><rect x="215" y="337" width="214.84442363636364" height="19" rx="3" fill="#66d4ad"/><text x="439.8444236363637" y="352" font-size="14" font-weight="600">40,056</text>
-<text x="36" y="387" font-size="13" fill="#a5b4c5">Candidates/s · core from physical cycles and configured clock; useful includes host transport and scheduling.</text>
-<path d="M36 405 H964" stroke="#344351"/>
-<text x="36" y="431" font-size="15" fill="#a5b4c5">MATCHED GPU + FPGA</text>
-<text x="36" y="471" font-size="36" font-weight="700" fill="#66d4ad">+9.35%</text><text x="36" y="493" font-size="14">Pooled speedup · 3 complete pairs</text>
-<text x="374" y="471" font-size="36" font-weight="700" fill="#66d4ad">+13.39%</text><text x="374" y="493" font-size="14">Best matched speedup</text>
-<text x="702" y="471" font-size="36" font-weight="700" fill="#66d4ad">−17.33%</text><text x="702" y="493" font-size="14">GPU board energy only</text>
-<text x="36" y="528" font-size="13" fill="#a5b4c5">Short fixed-job diagnostics; final fourth GPU-only control pending. No pool submissions.</text>
-<text x="36" y="547" font-size="13" fill="#a5b4c5">Not mining hashrate or combined energy efficiency. Programming and restoration excluded from matched timing.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">Project Sidecar: measured GPU and FPGA cooperation, December 9, 2026</title>
+<desc id="desc">Current-PRL fixed-job diagnostic comparison: RTX 3080 alone 230,684.43 candidates/s versus RTX 3080 plus FK33 252,253.42 candidates/s, 9.35% pooled gain across three matched pairs. Each arm 229,376 candidates and 28 independently verified stock proofs. FPGA architecture and GPU board energy are separate observations. No pool submissions.</desc>
+<rect width="1000" height="650" rx="14" fill="#101923"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f1f5f9">
+<text x="36" y="38" font-size="16" letter-spacing="1.5" fill="#a5b4c5">PROJECT SIDECAR / DEC 09, 2026</text>
+<text x="36" y="77" font-size="31" font-weight="700">Physical GPU + FPGA cooperation</text>
+<text x="36" y="106" font-size="16" fill="#a5b4c5">Current-PRL diagnostic research · 1 RTX 3080 vs 1 RTX 3080 + 1 FK33</text>
+<path d="M36 125 H964" stroke="#344351"/>
+<text x="36" y="169" font-size="45" font-weight="700" fill="#66d4ad">+9.35%</text>
+<text x="260" y="151" font-size="18" font-weight="600">Pooled gain · 3 completed matched pairs</text>
+<text x="260" y="176" font-size="15" fill="#a5b4c5">Job preparation through verified proof completion</text>
+<text x="36" y="215" font-size="16">GPU only</text><rect x="245" y="198" width="477.58" height="24" rx="4" fill="#788b9c"/><text x="735" y="216" font-size="17" font-weight="700">230,684.43</text>
+<text x="36" y="254" font-size="16">GPU + FK33</text><rect x="245" y="237" width="522.22" height="24" rx="4" fill="#66d4ad"/><text x="780" y="255" font-size="17" font-weight="700">252,253.42</text>
+<text x="245" y="282" font-size="14" fill="#a5b4c5">Candidates/s · pooled time 2.983 s vs 2.728 s</text>
+<text x="36" y="310" font-size="15">229,376 candidates and 28 stock-verified proofs per arm · 6 paired arms</text>
+<text x="36" y="337" font-size="16" font-weight="600" fill="#66d4ad">Best pair +13.39% · GPU board energy −17.33% for equal paired work</text>
+<path d="M36 355 H964" stroke="#344351"/>
+<text x="36" y="385" font-size="19" font-weight="700">Separate standalone FPGA diagnostic rates</text>
+<text x="36" y="410" font-size="14" fill="#a5b4c5">Candidates/s · core rate vs best observed useful rate (includes host transport)</text>
+<text x="36" y="440" font-size="14" fill="#a5b4c5">Architecture</text><text x="410" y="440" font-size="14" fill="#54b4e8">Core</text><text x="660" y="440" font-size="14" fill="#66d4ad">Useful</text>
+<text x="36" y="468" font-size="16">Earlier prototype</text><text x="410" y="468" font-size="18">49,009</text><text x="660" y="468" font-size="18">25,905</text>
+<text x="36" y="498" font-size="16">Second generation</text><text x="410" y="498" font-size="18">72,811</text><text x="660" y="498" font-size="18">32,836</text>
+<text x="36" y="528" font-size="16">Third generation</text><text x="410" y="528" font-size="18" font-weight="700" fill="#54b4e8">108,259</text><text x="660" y="528" font-size="18" font-weight="700" fill="#66d4ad">40,056</text>
+<path d="M36 547 H964" stroke="#344351"/>
+<text x="36" y="571" font-size="14" fill="#a5b4c5">Short fixed-job tests; 7/8 arms completed. Missing GPU-only control excluded.</text>
+<text x="36" y="592" font-size="14" fill="#a5b4c5">No pool submissions. Not mining hashrate; programming/recovery excluded from paired timing.</text>
+<text x="36" y="613" font-size="14" fill="#a5b4c5">FPGA/system energy unknown. Exact prototype build identities retained privately.</text>
+<text x="36" y="634" font-size="14" fill="#66d4ad">Evidence: issue #4 (Dec 9) · PR #119 · docs/benchmarks.md</text>
 </g></svg>
