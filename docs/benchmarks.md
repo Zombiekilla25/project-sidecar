@@ -486,3 +486,36 @@ One FK33 completed 32,768 autonomous current-PRL diagnostic candidates across tw
 | Cold compute session including initialization | 1.405624 s | 23,312 | 2,225 candidates/s |
 
 The useful rate improved 7.61× across these differently sized trials and reached 52.86% of the core rate. This comparison includes changes in workload size and host scheduling. The complete two-job owner operation, including transfer, configuration, restoration and release, took 115.625 s (283 candidates/s). The useful workload window lasted 1.265 s. Both trials made zero pool submissions. Long-duration throughput and independently accepted mining hashrate remain unmeasured.
+
+## December 9 UTC — physical FK33 architecture and cooperative acceleration
+
+[Public milestone report](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7554069029).
+
+One physical FK33 advanced through three autonomous current-PRL diagnostic architectures. The two newer images each completed 32,768 candidates across two fixed jobs at 100 kHz, matched four expected stock winners and completed the recovery lifecycle. Core rates derive from the physical cycle counts and configured computation clock; useful rates include host communication and result drain. Later transport and scheduling experiments used the same fixed-work scope. These are separate measurement windows, not interchangeable mining rates.
+
+![Physical FPGA core and useful workload throughput, and matched GPU/FPGA acceleration](../assets/fk33-physical-progress-2026-12-09.svg)
+
+| Architecture | Physical core candidates/s | Best observed useful candidates/s |
+| --- | ---: | ---: |
+| Earlier autonomous prototype | 49,008.87 | 25,904.60 |
+| Second-generation prototype | 72,811.08 | 32,836.27 |
+| Third-generation prototype | **108,258.59** | **40,055.74** |
+
+The third-generation core ran 47,083,972 cycles (0.302683 s) for 32,768 candidates, a 2.21× core rate relative to the earlier 49,008.87 result. Its first 100 kHz useful rate was 23,719.99 candidates/s. A separate six-stage clock/readiness comparison passed all stages, with zero extra polls and verified same-card recovery after each. The best measured useful rate was 40,055.74 candidates/s. This improvement includes transport and scheduling changes and must not be attributed solely to arithmetic. The fastest setting has not yet undergone a long-duration soak.
+
+A separate CPU proof-service replay using the same retained winners improved from 95.87 to 697.38 verified proofs/s (approximately 7.27×; arithmetic means of two runs per method). This result covers proof reconstruction and independent verification, not the complete mining pipeline. The optimized native proof path was used in both arms of the latest cooperative comparison.
+
+### Matched GPU and FPGA cooperation
+
+One RTX 3080 versus the same GPU plus one FK33. Each arm evaluated 229,376 fixed-job diagnostic candidates and verified 28 stock proofs. The matched interval begins with job-specific preparation and ends with verified proof completion; physical configuration and recovery are excluded. The completed pairs used identical work and proof sets within each pair.
+
+| FPGA workload allocation | GPU-only seconds | Cooperative seconds | GPU-only candidates/s | Cooperative candidates/s | Speedup |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 9.82% | 0.973670 | 0.901181 | 235,578.84 | 254,528.31 | +8.04% |
+| 12.50% | 1.012095 | 0.892614 | 226,634.93 | **256,971.09** | **+13.39%** |
+| 14.29% | 0.997220 | 0.934129 | 230,015.50 | 245,550.77 | +6.75% |
+| **Pooled completed pairs** | **2.982984** | **2.727923** | **230,684.43** | **252,253.42** | **+9.35%** |
+
+Pooled speedup is the sum of GPU-only durations divided by the sum of cooperative durations, minus one. Across the six paired arms, 1,376,256 candidate evaluations and 168 proof checks completed. GPU board energy across the three completed comparisons was 266.119 J for GPU-only and 219.991 J for cooperative work (17.33% lower). FPGA and combined system energy are unmeasured; these figures do not establish total energy efficiency.
+
+Seven of eight planned arms completed, and all four FPGA windows verified recovery and hardware release. A final GPU-only arm was not admitted after the last FPGA window. The unmatched cooperative result of 249,026.74 candidates/s is excluded from the pooled calculation. The missing control, repeatability of the best allocation, longer-duration operation, higher-bandwidth transport and one-FPGA/multi-GPU qualification remain open. These are short diagnostic workloads with zero pool submissions, not independently accepted FPGA mining work, sustained mining hashrate or a new software release. No proprietary RTL, bitstreams or private runtime evidence are published here.

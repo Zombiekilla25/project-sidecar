@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="565" viewBox="0 0 1000 565" role="img" aria-labelledby="title desc">
+<title id="title">Project Sidecar physical FPGA milestones, December 9, 2026</title>
+<desc id="desc">Three physical FPGA generations: core rates 49,009, 72,811 and 108,259 candidates per second; best observed useful rates 25,905, 32,836 and 40,056. Matched RTX 3080 plus FK33 versus GPU only: 9.35 percent pooled and 13.39 percent best speedup, three completed pairs. GPU board energy reduction 17.33 percent, FPGA energy unknown.</desc>
+<rect width="1000" height="565" rx="14" fill="#101923"/>
+<g font-family="system-ui, sans-serif" fill="#f1f5f9">
+<text x="36" y="40" font-size="17" fill="#a5b4c5" letter-spacing="1.5">PROJECT SIDECAR  /  DEC 09, 2026</text>
+<text x="36" y="77" font-size="30" font-weight="700">Physical FPGA acceleration</text>
+<text x="36" y="107" font-size="16" fill="#a5b4c5">Current-PRL diagnostic research · One FK33 · RTX 3080</text>
+<path d="M36 126 H964" stroke="#344351"/>
+<text x="36" y="160" font-size="17" font-weight="600">FPGA architecture progression</text>
+<rect x="575" y="145" width="13" height="13" fill="#54b4e8"/><text x="596" y="157" font-size="13">Core rate</text>
+<rect x="700" y="145" width="13" height="13" fill="#66d4ad"/><text x="721" y="157" font-size="13">Best observed useful rate</text>
+<text x="36" y="200" font-size="15" font-weight="600">Earlier prototype</text><rect x="215" y="184" width="262.8657572727273" height="19" rx="3" fill="#54b4e8"/><text x="487.8657572727273" y="199" font-size="14" font-weight="600">49,009</text><rect x="215" y="209" width="138.94285454545454" height="19" rx="3" fill="#66d4ad"/><text x="363.94285454545457" y="224" font-size="14" font-weight="600">25,905</text><text x="36" y="264" font-size="15" font-weight="600">Second generation</text><rect x="215" y="248" width="390.5321563636364" height="19" rx="3" fill="#54b4e8"/><text x="615.5321563636364" y="263" font-size="14" font-weight="600">72,811</text><rect x="215" y="273" width="176.1218118181818" height="19" rx="3" fill="#66d4ad"/><text x="401.1218118181818" y="288" font-size="14" font-weight="600">32,836</text><text x="36" y="328" font-size="15" font-weight="600">Third generation</text><rect x="215" y="312" width="580.65971" height="19" rx="3" fill="#54b4e8"/><text x="805.65971" y="327" font-size="14" font-weight="600">108,259</text><rect x="215" y="337" width="214.84442363636364" height="19" rx="3" fill="#66d4ad"/><text x="439.8444236363637" y="352" font-size="14" font-weight="600">40,056</text>
+<text x="36" y="387" font-size="13" fill="#a5b4c5">Candidates/s · core from physical cycles and configured clock; useful includes host transport and scheduling.</text>
+<path d="M36 405 H964" stroke="#344351"/>
+<text x="36" y="431" font-size="15" fill="#a5b4c5">MATCHED GPU + FPGA</text>
+<text x="36" y="471" font-size="36" font-weight="700" fill="#66d4ad">+9.35%</text><text x="36" y="493" font-size="14">Pooled speedup · 3 complete pairs</text>
+<text x="374" y="471" font-size="36" font-weight="700" fill="#66d4ad">+13.39%</text><text x="374" y="493" font-size="14">Best matched speedup</text>
+<text x="702" y="471" font-size="36" font-weight="700" fill="#66d4ad">−17.33%</text><text x="702" y="493" font-size="14">GPU board energy only</text>
+<text x="36" y="528" font-size="13" fill="#a5b4c5">Short fixed-job diagnostics; final fourth GPU-only control pending. No pool submissions.</text>
+<text x="36" y="547" font-size="13" fill="#a5b4c5">Not mining hashrate or combined energy efficiency. Programming and restoration excluded from matched timing.</text>
+</g></svg>
