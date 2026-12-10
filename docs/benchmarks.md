@@ -519,3 +519,19 @@ One RTX 3080 versus the same GPU plus one FK33. Each arm evaluated 229,376 fixed
 Pooled speedup is the sum of GPU-only durations divided by the sum of cooperative durations, minus one. Across the six paired arms, 1,376,256 candidate evaluations and 168 proof checks completed. GPU board energy across the three completed comparisons was 266.119 J for GPU-only and 219.991 J for cooperative work (17.33% lower). FPGA and combined system energy are unmeasured; these figures do not establish total energy efficiency.
 
 Seven of eight planned arms completed, and all four FPGA windows verified recovery and hardware release. A final GPU-only arm was not admitted after the last FPGA window. The unmatched cooperative result of 249,026.74 candidates/s is excluded from the pooled calculation. The missing control, repeatability of the best allocation, longer-duration operation, higher-bandwidth transport and one-FPGA/multi-GPU qualification remain open. These are short diagnostic workloads with zero pool submissions, not independently accepted FPGA mining work, sustained mining hashrate or a new software release. No proprietary RTL, bitstreams or private runtime evidence are published here.
+
+## December 10 UTC — physical PCIe-connected FK33 PRL diagnostic
+
+[Public milestone report](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7574795105) (December 9 Eastern). A combined native current-PRL computation and PCIe transport prototype ran on one physical FK33. The following are separate diagnostic workloads, not matched mining-rate comparisons.
+
+| Physical workload | Candidate evaluations | Complete-workload wall | Complete-workload candidates/s | Range candidates/s |
+| --- | ---: | ---: | ---: | ---: |
+| Single known-answer workload | 1,024 | Not separately reported | 66,428.53 | 100,274.20 |
+| 1,000 repeated known-answer workloads | 1,024,000 | 16.155 s | 63,385.08 | 98,232.29 |
+| Two-job diverse resident-matrix workload | 32,768 | 0.3322 s | **98,637.44** | **105,409.34** |
+
+The repeated campaign completed 6,000 commands and matched all 2,000 expected winner responses. It reused mathematical inputs under new generations; 1,024,000 evaluations are not 1,024,000 distinct candidates. The diverse campaign completed 16 ranges across two job generations, matched all four expected full winner digests and both expected stale-command rejections, and reproduced all 16 reference range cycle counts. The independent all-digest comparison belongs to the preceding simulation: the physical interface returns the candidate census and retained winners, not every digest.
+
+PCIe error counters were unchanged during each scored benchmark. Cleanup, original-image restoration and device release passed. The earlier 30-minute JTAG baseline was 29,516.99 candidates/s; the diverse PCIe diagnostic rate is approximately 3.34 times that observed rate, but differing workloads and durations prevent a matched acceleration or live mining claim. Separate active-search duration, warm-up, complete owner-operation wall, host OS, exact prototype image/build identity, and measured board/system power and temperature are not publicly reported. No external pool submissions or independently accepted FPGA mining shares are reported. Long-duration PCIe stability, multi-engine performance, multi-GPU cooperation over PCIe and fleet qualification remain open.
+
+The earlier matched GPU/FK33 graphic and FP8 accepted-work graphic are preserved: this result is a standalone physical transport/compute measurement, not a replacement for either matched comparison. See [qualification](qualification-progress.md#december-10-utc--physical-pcie-connected-fk33-prl-diagnostic) and [hardware coverage](hardware/inventory.md#december-10-utc--physical-pcie-connected-fk33-prl-diagnostic).
