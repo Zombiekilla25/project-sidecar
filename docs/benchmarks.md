@@ -550,3 +550,31 @@ The earlier matched GPU/FK33 graphic and FP8 accepted-work graphic are preserved
 The observed complete-workload rate ratio is 1.8046803× (+80.47% from the reported rates); the ratio to the earlier 30-minute JTAG rate of 29,516.99 candidates/s is 6.03073×. These are historical diagnostic comparisons with different clock/workload conditions and durations, not a matched sustained-mining or GPU-cooperation speedup. Timing at the actual 140 MHz PLL configuration: setup slack +0.316 ns, reported hold slack 0.000 ns, pulse-width slack +0.066 ns, zero routing errors. PCIe error counters were unchanged during the scored test; original-image restoration and device cleanup passed. No permanent flash writes, external pool submissions or fleet deployment occurred.
 
 Exact source/build/image identifiers, host OS, separate warm-up and active-compute wall, complete owner-operation wall, board/system power and temperature are not publicly reported. Short attended single-card qualification only; physical reset/disconnect recovery, remaining reset CDC findings, repeatability, sustained operation, energy efficiency, fleet scaling and independent public-pool acceptance remain open. The existing matched GPU/FK33 and historical FP8 graphics are preserved because no new matched cooperative or accepted-work comparison was reported. [Qualification](qualification-progress.md#december-10-utc--physical-dual-engine-fk33-pcie-diagnostic) · [Hardware coverage](hardware/inventory.md#december-10-utc--physical-dual-engine-fk33-pcie-diagnostic).
+
+## December 10 UTC — physical four-engine FK33 PCIe diagnostic
+
+[Public milestone report](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7598754877). On one physical FK33 at 127.272727 MHz, four independent computation engines processed 32,768 current-PRL diagnostic candidates (8,192 per engine). All four concurrent rounds passed. An independent host response audit matched all 32 expected command responses, including four expected winning digests. This is a candidate-census and retained-winner check, not a full physical digest readback or accepted pool share count.
+
+![Measured FK33 diagnostic throughput progression](../assets/fk33-pcie-scaling-2026-12-10.svg)
+
+| Observed physical measurement | Result |
+| --- | ---: |
+| Complete workload | **278,674.805 candidates/s** |
+| Concurrent computation rounds | **318,764.262 candidates/s** |
+| Complete-workload wall (rounded) | 0.117585 s |
+| Prior dual-engine PCIe diagnostic, 140 MHz | 178,009.046 candidates/s |
+| Prior single-engine PCIe diagnostic, 155.56 MHz | 98,637.442 candidates/s |
+
+The complete-workload rate is 1.5655× the dual-engine result, 2.8252× the single-engine result and 9.4412× the earlier 30-minute JTAG rate (29,516.99 candidates/s). These are historical comparisons spanning different clocks, schedules and durations, not matched sustained mining comparisons or GPU speedups. The timed diagnostic excludes physical configuration and recovery; it does not include independent pool acceptance or production proof settlement.
+
+| Routed resource | Used / available | Utilization |
+| --- | ---: | ---: |
+| LUTs | 172,588 / 439,680 | 39.25% |
+| Registers | 167,006 / 879,360 | 18.99% |
+| Block RAM tiles | 75 / 672 | 11.16% |
+| UltraRAM blocks | 112 / 320 | 35.00% |
+| DSPs | 256 / 2,880 | 8.89% |
+
+Reported setup, hold and pulse-width slack: +0.316, +0.010 and +0.066 ns respectively; zero failing timing endpoints, 327,908 fully routed nets and zero routing errors. The scored PCIe error-counter gate, original-image restoration and device release passed. All three experimental accelerator images were checksum-verified after the trial. No permanent flash writes, external pool submissions or fleet deployment occurred.
+
+Short attended single-card diagnostic only. Long-duration operation, reset/disconnect recovery, remaining reset CDC findings, power and whole-system efficiency, multi-card scaling and independent public-pool acceptance remain open. The published beta and the separate matched cooperative GPU/FPGA and FP8 accepted-work evidence are unchanged. Proprietary implementations, bitstreams and raw logs remain private.
