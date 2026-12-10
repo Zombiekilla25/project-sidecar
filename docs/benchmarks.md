@@ -535,3 +535,18 @@ The repeated campaign completed 6,000 commands and matched all 2,000 expected wi
 PCIe error counters were unchanged during each scored benchmark. Cleanup, original-image restoration and device release passed. The earlier 30-minute JTAG baseline was 29,516.99 candidates/s; the diverse PCIe diagnostic rate is approximately 3.34 times that observed rate, but differing workloads and durations prevent a matched acceleration or live mining claim. Separate active-search duration, warm-up, complete owner-operation wall, host OS, exact prototype image/build identity, and measured board/system power and temperature are not publicly reported. No external pool submissions or independently accepted FPGA mining shares are reported. Long-duration PCIe stability, multi-engine performance, multi-GPU cooperation over PCIe and fleet qualification remain open.
 
 The earlier matched GPU/FK33 graphic and FP8 accepted-work graphic are preserved: this result is a standalone physical transport/compute measurement, not a replacement for either matched comparison. See [qualification](qualification-progress.md#december-10-utc--physical-pcie-connected-fk33-prl-diagnostic) and [hardware coverage](hardware/inventory.md#december-10-utc--physical-pcie-connected-fk33-prl-diagnostic).
+
+## December 10 UTC — physical dual-engine FK33 PCIe diagnostic
+
+[Public milestone report](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7584715704). One physical FK33 ran two independent current-PRL diagnostic computation engines concurrently over PCIe at 140 MHz. Both engines passed the concurrent-busy gate for all eight paired ranges. The two-job workload evaluated 32,768 candidates (16,384 per engine), matched four expected winner responses and completed all 26 commands.
+
+| Observed diagnostic measurement | Result |
+| --- | ---: |
+| Complete workload | **178,009.046 candidates/s** |
+| Paired computation ranges | **185,924.662 candidates/s** |
+| Complete workload wall (reported, rounded) | 0.184081 s |
+| Prior single-engine PCIe complete workload at 155.56 MHz | 98,637.442 candidates/s |
+
+The observed complete-workload rate ratio is 1.8046803× (+80.47% from the reported rates); the ratio to the earlier 30-minute JTAG rate of 29,516.99 candidates/s is 6.03073×. These are historical diagnostic comparisons with different clock/workload conditions and durations, not a matched sustained-mining or GPU-cooperation speedup. Timing at the actual 140 MHz PLL configuration: setup slack +0.316 ns, reported hold slack 0.000 ns, pulse-width slack +0.066 ns, zero routing errors. PCIe error counters were unchanged during the scored test; original-image restoration and device cleanup passed. No permanent flash writes, external pool submissions or fleet deployment occurred.
+
+Exact source/build/image identifiers, host OS, separate warm-up and active-compute wall, complete owner-operation wall, board/system power and temperature are not publicly reported. Short attended single-card qualification only; physical reset/disconnect recovery, remaining reset CDC findings, repeatability, sustained operation, energy efficiency, fleet scaling and independent public-pool acceptance remain open. The existing matched GPU/FK33 and historical FP8 graphics are preserved because no new matched cooperative or accepted-work comparison was reported. [Qualification](qualification-progress.md#december-10-utc--physical-dual-engine-fk33-pcie-diagnostic) · [Hardware coverage](hardware/inventory.md#december-10-utc--physical-dual-engine-fk33-pcie-diagnostic).
