@@ -53,6 +53,36 @@ Build browser-based cluster monitoring for enrolled devices, capabilities, healt
 
 Continue reusable FPGA infrastructure, mining acceleration, AI inference feasibility, and PCIe/HBM integration separately from the Linux beta. Qualify software-reference parity, resource use, routed timing, recovery, and end-to-end verified benefit before making performance claims. The detailed accelerator milestone is [issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4).
 
+### 8. Future multi-algorithm mining and acceleration
+
+Status: PLANNED RESEARCH — not current release support. Pearl (PRL) optimization, FPGA qualification and independent pool validation remain the immediate priorities. These additional algorithms are follow-on work, not blockers for the Pearl beta or its subsequent releases.
+
+| Research track | Intended scope | Initial qualification |
+| --- | --- | --- |
+| NEB | Native GPU optimization, with CPU and FPGA feasibility studies | Reproduce independent reference calculations and compare against existing miners on matched hardware, settings and power measurements. |
+| NOID | Independent native FK33/VU33P implementation as a separate experimental side project; GPU optimization and CPU feasibility where useful | Establish public algorithm reference parity, review source and redistribution rights, then assess resource usage, timing, safe board-specific settings and pool acceptance. Do not assume an E300 or other board's bitstream or voltage settings are interchangeable with FK33. |
+| Quantus (QTC) | Native FK33 acceleration, coordinated multi-card operation, and GPU/CPU feasibility as appropriate | Establish algorithm and pool-protocol compatibility, independently verified results, sustained per-card throughput, and measured energy efficiency. Existing third-party miners do not establish native Sidecar support. |
+
+Reuse Sidecar's algorithm-independent device discovery, scheduling, PCIe transport, workload verification and recovery components where appropriate. Keep independent algorithm backends and their tests separate from the qualified Pearl path. Use documented public algorithms and independently developed or appropriately licensed implementations; maintain proprietary accelerator work privately until release rights and qualification are established.
+
+For every new algorithm, require reference parity, exact-artifact hardware qualification, stable operation, measured power and useful work, verified pool integration, and appropriate release/security review before claiming support. Compare like-for-like workloads, distinguish miner-reported hashrate from independent pool acceptance, and report any third-party developer fees separately. Sidecar's own no-developer-fee goal remains unchanged.
+
+#### NEB third-party comparison reference
+
+Maintainer-supplied screenshot of Rabid's NEB overclock-settings video chapter (10:59 of 14:27, Suprminer results, received December 10, 2026). These are third-party reported values, not measurements performed or independently verified by Sidecar. No original video URL was supplied. Clock values are MHz; voltage and crossbar adjustments shown are RabidOS-specific.
+
+| GPU | Core lock | Core offset | Memory lock | mV drop | XBAR drop | Reported rate | Reported power |
+| --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| RTX 4090 | 2400 | +200 | 5001 | none | none | 1,918 MH/s | 389 W |
+| RTX 5070 Ti | 2610 | +400 | 810 | -50 mV | 90% to 67% | 895 MH/s | 147 W |
+| RTX 3080 | 1650 | +300 | 810 | none | none | 692 MH/s | 180 W |
+| RTX 3070 | 1500 | +200 | 810 | none | none | 427 MH/s | 118 W |
+| RTX 3060 Ti | 1560 | +300 | 810 | none | none | 371 MH/s | 90 W |
+| RTX 3060 | 1665 | +300 | 810 | none | none | 282 MH/s | 84 W |
+| RTX A2000 | 1635 | +300 | 810 | -15 mV | none | 247 MH/s | 68 W |
+
+These settings are comparison inputs, not recommended defaults, validated profiles or guaranteed performance. Start hardware qualification at existing safe settings; vary one control at a time within device limits and monitor temperatures, errors and stability. Leave overclocking and power tuning to the user's existing tools; Sidecar does not apply these settings automatically.
+
 ## Historical FK33 implementation phases
 
 The following phase list preserves earlier accelerator milestone records. Its PASS and READY labels describe the listed work at that time, not current physical deployment readiness or engineering-sample entitlement. In particular, Phase 2 readiness covers offline implementation; its one-card hardware canary remains a separate qualification step. Consult [FPGA issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) for current blockers. These phases do not change the Linux beta release gate.
