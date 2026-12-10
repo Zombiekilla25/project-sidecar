@@ -62,3 +62,13 @@ These results do not increase the physical inventory count or establish the stat
 | Same FK33 × 1 | Same prototype, diverse resident-matrix workload | PASS; 0.3322 s complete workload, 98,637.44 complete-workload and 105,409.34 range candidates/s | 32,768 evaluations, 16 ranges, two job generations; four expected winner digests, two expected stale rejections and 16 reference cycle counts matched; zero public-pool submissions | Not reported | Physical census and winners only; all-digest check was simulation. No separate active/warm-up or full owner-operation wall. |
 
 PCIe error counters unchanged in each scored benchmark; cleanup, original-image restoration and device release passed. No independent pool acceptance, sustained PCIe rate, multi-engine result or new fleet/device inventory implied. The prior 30-minute JTAG rate of 29,516.99 candidates/s is not a matched comparison. Supplemental coverage preserves the generated source-bound ledger because exact source and host identities remain private.
+
+## December 10 UTC — physical dual-engine FK33 PCIe diagnostic
+
+[Public evidence](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7584715704) · [Benchmark details](../benchmarks.md#december-10-utc--physical-dual-engine-fk33-pcie-diagnostic).
+
+| Hardware/count | Backend and algorithm | Outcome and timing | Work and receipts | Power / temperature | Limits |
+| --- | --- | --- | --- | --- | --- |
+| FK33 × 1; two concurrent engines; 140 MHz; host OS not publicly reported | Native current-PRL diagnostic over PCIe; exact prototype source/image not public | PASS; 0.184081 s complete workload, 178,009.046 complete-workload and 185,924.662 paired-range candidates/s | 32,768 evaluations (16,384 per engine), two jobs, eight concurrent-busy paired ranges, four expected winner responses matched, 26/26 commands; zero external pool submissions | Not reported | Short attended single-card experiment; no separate warm-up, active-compute wall or full owner-operation wall reported; not a mining rate. |
+
+At actual PLL configuration, setup +0.316 ns, reported hold 0.000 ns and pulse width +0.066 ns, zero routing errors. PCIe error counters unchanged; original image restored and device cleanup passed. No permanent flash writes or fleet deployment. Reset/disconnect recovery, remaining reset CDC findings, long-duration operation, efficiency, fleet and independent public-pool qualification remain open. Two engines are not two cards; inventory count and generated source-bound ledger remain unchanged. The prior single-engine result retains its own clock, duration and scope.
