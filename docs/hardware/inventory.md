@@ -141,3 +141,16 @@ Exact proprietary revisions retained privately. Host OS, warm-up, active and ful
 | FK33 target; 0 physical devices exercised | Separate Quantus Goldilocks square RTL | 4,291 reference vectors matched at ten-stage simulated latency; nine vs eleven DSP-sized product expressions | Synthesis and fitted/physical performance NOT TESTED for this square; no measured clock, rate, watts or shares; commercial hold |
 
 Exact proprietary source identities remain private. Warm-up, scored/active/full wall, offline RTL host OS, measured temperatures and board/system power unreported or not applicable. Prior Fast66 model and historical third-party miner telemetry are separate, not new ledger measurements. Generated measurement ledger unchanged.
+
+## December 11 UTC — guarded PRL offload and CPU readiness
+
+[Checkpoint details](../benchmarks.md#december-11-utc--guarded-prl-offload-and-cpu-readiness). No inventory additions or scored physical measurements.
+
+| Target / observed hardware | Backend and algorithm | Status and outcomes | Limits |
+| --- | --- | --- | --- |
+| Ubuntu 24.04; one observed RTX 3080, 0 device workloads | Native current-PRL SM86 guarded parity and enrollment | 17 offline CUDA and six enrollment tests; eight prior host parity cases and compile-only PASS | Physical parity/timing NOT TESTED; read-only 32 °C and configured 340 W cap, not measured draw; swap admission BLOCKED |
+| One-GPU/one-FK33 modeled split; eight historical FK33 identities reconciled; 0 physical workloads | Native current-PRL PCIe descriptor, queue, split and readback intake | 13 offline controls + 128 quiet settlements; eight split controls; four prior restoration terminals matched and six file-only intake controls PASS | 19.60 ms modeled warm overhead budget, not measured speedup; same-boot identity, resident image and safe client still BLOCKED |
+| Ubuntu host; no runtime device workload | Unsigned R6 and CUDA physical admission | 108.813 MiB occupied swap vs 96 MiB ceiling; guarded owner refresh prepared, prechecks passed | BLOCKED; no installation or swap change |
+| CPU target; no scored CPU work | Separate RandomX, official XMRig 6.26.0 pool-free 250K benchmark configuration | Binary provenance and config dry run PASS; 58 preceding offline platform tests; user-manager scope exited 218 before workload | Attended system-manager carrier qualification pending; no CPU mining rate, active/scored wall, watts, temperature or shares |
+
+Warm-up, full benchmark wall and measured system power unreported or not applicable. Historical proofs/recoveries are not new results. Exact proprietary source/artifact identities retained privately; generated measurement ledger unchanged.
