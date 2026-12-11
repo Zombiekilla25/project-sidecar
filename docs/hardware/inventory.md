@@ -117,3 +117,15 @@ No generated source-bound hardware ledger entry added because no hardware benchm
 | FK33 target; 0 physical devices exercised | Stock-compatible NOID GF64/S-box research | Offline 4,096 basis and 512 random products, independent digest and strict-equality checks PASS; polynomial full-field and 13 stock digests PASS; modeled 0.33% S-box density gain | Larger ragged simulations timed out; polynomial and subfield models did not improve whole-engine cost; implementation queued, hold unresolved, no fitted clock or physical rate/power/shares |
 
 Host OS, active/full wall and warm-up unreported or not applicable. Exact proprietary source/evidence identities remain private. No generated measurement-ledger row added; previous inventory and physical benchmarks remain unchanged.
+
+## December 11 UTC — PRL capture scoring and FPGA feasibility screening
+
+[Checkpoint details](../benchmarks.md#december-11-utc--prl-capture-scoring-and-fpga-feasibility-screening). No additional physical hardware or scored measurements.
+
+| Target / actual hardware | Backend and algorithm | Status and outcomes | Limits |
+| --- | --- | --- | --- |
+| NVIDIA SM86 target; 0 physical devices exercised | Native current-PRL CUDA capture scoring and PCIe timing diagnostics | Offline 9 CUDA tests, 8 pinned host parity cases, SM86 compile-only, 25 PCIe tests PASS | Actual device parity and timing NOT TESTED; no measured rate, power or receipts |
+| FK33 target; 0 physical devices exercised | NOID split scheduling and DSP packing RTL | Offline 8 official digests, 8 stale suppressions, 32,768 tile inputs matched; stock-FK33 feasibility gate not met | Standalone implementation on hold; 2.18 MH/s model at 175 MHz before other costs; no fitted clock, physical rate, power or shares |
+| FK33 target; 0 physical devices exercised | Proxima aligned-tail RTL | Offline 60 independent digests at simulated II 25, backpressure/cancellation and 120-vector layout check PASS; commercial hold | 0.613/0.744 GH/s arithmetic-only models at 175 MHz; no fitted or physical result, power or shares; no hardware lease or implementation request |
+
+Exact proprietary revisions retained privately. Host OS, warm-up, active and full wall, measured temperature and system power unreported or not applicable. Generated measurement ledger unchanged.
