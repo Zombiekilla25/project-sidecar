@@ -28,9 +28,9 @@ Start with the [installation and verification guide](https://github.com/Zombieki
 
 Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its accompanying verification files. GitHub's automatically generated repository source snapshots are not the installer archive.
 
-## Current status — December 10, 2026
+## Current status — December 11, 2026
 
-### Latest development highlights — December 8–10
+### Latest development highlights — December 8–11
 
 | Development area | Verified progress | Remaining qualification |
 | --- | --- | --- |
@@ -40,6 +40,8 @@ Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its a
 | **Native PRL job lifecycle** | Resident-B AVX2 local diagnostic run processed **16,257,024 tiles in 120.028 s** (135,443 tiles/s reported), with **186 matching local V5.3 acknowledgments**, 29 stale jobs fenced and zero external sends. Earlier 164-acknowledgment run preserved. A [matched resident encoder fixture](https://github.com/Zombiekilla25/project-sidecar/issues/49#issuecomment-7503866867) increased whole-path throughput from 125,101 to 130,161 tiles/s, with 16 local acknowledgments per method. [Local settlement evidence](docs/benchmarks.md#december-8-utc--resident-b-avx2-local-settlement-and-opening-cache) | Independent external pool acceptance and sustained mining measurements. |
 | **Next Linux customer release** | Unsigned R6 dual-mode candidate passed two final native builds, matching all five output roles, and CPU ABI checks; two further inert runtime fixtures passed, as did the [archive-backed watchdog and explicit-restart fixture](https://github.com/Zombiekilla25/project-sidecar/issues/15#issuecomment-7496798716). [R6 milestone](https://github.com/Zombiekilla25/project-sidecar/issues/15#issuecomment-7492979973) | Clean installation, runtime qualification, rights clearance and signing. Current signed beta remains unchanged. |
 | **Native FP8 Testnet2 research** | Four- to eight-thread proof comparison: 20,138.55 → 41,299.12 independently credited expected work/s (**+105.07%**). [FP8 results](docs/benchmarks.md#december-67-utc--native-fp8-serial-live-proof-thread-scaling) | Replication and exact-build qualification; no independent public-pool claim. |
+
+**December 11 offline checkpoints:** native current-PRL CUDA preparation matched eight host-side reference fixtures and compiled for SM86; enrollment and PCIe telemetry regressions passed. Separate experimental NOID RTL matched 40 reference digests, but remains unqualified on physical FK33 hardware. R6 host admission was refused at the existing swap ceiling. These are correctness and admission results, not new mining performance. [Checkpoint details](docs/benchmarks.md#december-11-utc--offline-prl-and-noid-research-checkpoints).
 
 [![Current PRL offline one-core AVX2 comparison: +55.92% distinct tile throughput](assets/native-prl-search.svg)](docs/benchmarks.md#december-7-utc--matched-avx2-full-sweep-and-local-settlement)
 
