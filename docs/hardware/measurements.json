@@ -1249,6 +1249,168 @@
       "cgroup_peak_bytes": 8879603712,
       "evidence": "a70d5d31b8e465e756fc161266f2b798a28c85b120406515c1f7d66a971f9641",
       "note": "Counts and credited rate follow the originating search cohort. Pending and unknown outcomes are reported separately. GPU board power excludes system and remote peer draw."
+    },
+    {
+      "id": "i9-stock-fp8-4t-reference-20261206",
+      "hardware": "Core i9-9900K",
+      "scope": "offline dense FP8 proof and verification",
+      "status": "pass",
+      "backend": "stock Pearl FP8 CPU prover and independent verifier",
+      "source": "4b80ba1e09fdf319210608c3866ef283cbd6c1fa6915d60d93cf4160529c33bc",
+      "evidence": "cbc2708353b8f7eaadd6ff309898776f4c8e5fb86fcbc8bfabe2ad8434d8f364",
+      "utc": "2026-12-06T23:25:13.028785+00:00",
+      "settings": "Ubuntu 24.04, 4 Rayon threads and CPU equivalents, 14 GiB, zero cgroup swap, 128 tasks",
+      "wall_seconds": 154.80343984498177,
+      "metrics": [
+        {
+          "metric": "Independently verified",
+          "value": 1.16276485961972,
+          "unit": "proofs/min"
+        }
+      ],
+      "counts": {
+        "witnesses": 3,
+        "verified": 3,
+        "corrupted_proof_refusals": 3
+      },
+      "average_board_w": null,
+      "peak_observed_temperature_c": 71.0,
+      "setup_s": 8.860882432025392,
+      "cold_proof_s": 48.91688753297785,
+      "resident_proof_s": [
+        38.62434330402175,
+        39.034895306045655
+      ],
+      "verifier_process_s": [
+        8.974475983995944,
+        9.400348045979626,
+        9.328995000978466
+      ],
+      "cpu_seconds": 575.107882,
+      "cgroup_peak_bytes": 8640835584,
+      "note": "Three matched distinct witnesses. Wall time runs from first proof entry through completion of separate verifier processes, corruption controls and final guard observation. Temperature is the CPU package."
+    },
+    {
+      "id": "i9-stock-fp8-6t-reference-20261206",
+      "hardware": "Core i9-9900K",
+      "scope": "offline dense FP8 proof and verification",
+      "status": "pass",
+      "backend": "stock Pearl FP8 CPU prover and independent verifier",
+      "source": "4b80ba1e09fdf319210608c3866ef283cbd6c1fa6915d60d93cf4160529c33bc",
+      "evidence": "f46cdaecc0c761abdfbafa8898a2686a9ec45fcb1a275e0444ff55f6e61176bb",
+      "utc": "2026-12-06T23:29:58.575037+00:00",
+      "settings": "Ubuntu 24.04, 6 Rayon threads and CPU equivalents, 14 GiB, zero cgroup swap, 128 tasks",
+      "wall_seconds": 116.02207698102575,
+      "metrics": [
+        {
+          "metric": "Independently verified",
+          "value": 1.55142887184684,
+          "unit": "proofs/min"
+        }
+      ],
+      "counts": {
+        "witnesses": 3,
+        "verified": 3,
+        "corrupted_proof_refusals": 3
+      },
+      "average_board_w": null,
+      "peak_observed_temperature_c": 73.0,
+      "setup_s": 7.123766933975276,
+      "cold_proof_s": 35.3610479470226,
+      "resident_proof_s": [
+        28.289755613019224,
+        28.827289101027418
+      ],
+      "verifier_process_s": [
+        7.426497571985237,
+        7.478904979012441,
+        7.392270363983698
+      ],
+      "cpu_seconds": 614.112221,
+      "cgroup_peak_bytes": 8763863040,
+      "note": "Three matched distinct witnesses. Wall time runs from first proof entry through completion of separate verifier processes, corruption controls and final guard observation. Temperature is the CPU package."
+    },
+    {
+      "id": "rtx3060-12gb-remote-native-rollover-first-20261206",
+      "hardware": "RTX 3060 12 GiB + Core i9-9900K",
+      "scope": "private Testnet2, multi-job rollover canary",
+      "backend": "Jammy native B200-profile search with RGB stock CPU proof",
+      "source": "2ec88f14ce8a2f6544ea3af3e36ae5dbe18f3f67661bc6b5653a04bb3b96de69",
+      "evidence": "77db1ae164219fd80b3f4a25a8773c5490af34bcd37b7d2878b63ff473645541",
+      "status": "partial",
+      "settings": "170 W existing cap, 4-thread separate CPU prover, 32 attempts/4 width per child",
+      "wall_seconds": 217.85383987426758,
+      "metrics": [
+        {
+          "metric": "Independently credited over canary",
+          "value": 24066.066510604785,
+          "unit": "expected work units/s"
+        }
+      ],
+      "counts": {
+        "child_searches": 5,
+        "attempts_checked": 19,
+        "accepted": 5,
+        "distinct_jobs": 1,
+        "unresolved_sends": 0,
+        "uncredited_new_rows": 0
+      },
+      "average_board_w": null,
+      "peak_observed_temperature_c": 34.0,
+      "utc": "2026-12-06T23:35:09Z",
+      "board_samples": 5,
+      "board_coverage_s": 0,
+      "eligible_normalized_work_per_s": null,
+      "note": "Required two distinct assignments. Five fresh winners on one job cleared independent peer verification, then the rollover canary exited 1. Five isolated board samples have no covered interval."
+    },
+    {
+      "id": "fp8-serial-six-thread-20261207",
+      "utc": "2026-12-07T00:09:09.802431+00:00",
+      "hardware": "RTX 3080 10 GiB / Core i9-9900K",
+      "scope": "Private Testnet2 V4, serial six-thread proof",
+      "backend": "Native packed-warp SM86, one six-thread stock prover",
+      "status": "pass",
+      "source": "83beb6563aac8b4d3854c2f69e8cb784ff565dd204b94e31976311518380b18a",
+      "settings": "Ubuntu 24.04, GPU cap 340 W, four-thread search, six CPU equivalents, 14 GiB cgroup, zero swap, 128 tasks, 16×16×1024 tile, 5-minute warm-up and 30-minute admission window with drain",
+      "wall_seconds": 1801.915585363051,
+      "metrics": [
+        {
+          "metric": "Eligible normalized work",
+          "value": 35933.7410286921,
+          "unit": "work units/s"
+        },
+        {
+          "metric": "Independently credited expected work",
+          "value": 28514.250843606864,
+          "unit": "expected work units/s"
+        }
+      ],
+      "average_board_w": 14.779579319170853,
+      "system_power_w": null,
+      "peak_observed_temperature_c": 41.0,
+      "runtime_sha256": "8ad6072066c21e6aa35a76d104db31c1016db84b2540ec9a03f8ebb0435d2420",
+      "stock_extension_sha256": "4b80ba1e09fdf319210608c3866ef283cbd6c1fa6915d60d93cf4160529c33bc",
+      "search_worker_sha256": "44f8b7dd35435a644f2a139168a26be42a534e0a6783149072d5f76ae0c2ffde",
+      "counts": {
+        "accepted": 49,
+        "rejected": 0,
+        "stale_acknowledgments": 0,
+        "unknown_acknowledgments": 0,
+        "eligible_tickets": 247
+      },
+      "unresolved_run_sends": 0,
+      "uncredited_durable_receipts": 0,
+      "overlap_s": 0,
+      "proof_ms_for_accepted": {
+        "min": 27368,
+        "median": 29655,
+        "max": 39721
+      },
+      "board_coverage_s": 1801.915585363051,
+      "largest_board_gap_s": 1.1884587380336598,
+      "cgroup_peak_bytes": 8894447616,
+      "evidence": "6e8d5b25ecac8cc2a50454871d61af0120b9092b75641db5fd5f3e1944148259",
+      "note": "One six-thread window compared with a historical four-thread serial control. Counts and credit use the originating search cohort. Retired proofs are separate from stale acknowledgments. Board power excludes the host and remote verifier. The earlier zero-exit measurement error is excluded."
     }
   ]
 }
