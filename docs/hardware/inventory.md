@@ -106,3 +106,14 @@ Separate retained-winner verification passed for all four archived physical winn
 | FK33 target; physical device count 0 in this checkpoint | Experimental separate NOID functional RTL; exact source private | Offline reference parity PASS; fitted implementation and hardware NOT TESTED; commercial density gate not met | 65,536 byte products, 40 reference digests, 273 simulated clocks/nonce; three simulated JTAG tests and nine-request stream fixture | No fitted clock (175 MHz constraint only), wall, power, temperature or shares; unresolved hold and compatible image remain gates |
 
 No generated source-bound hardware ledger entry added because no hardware benchmark occurred. Existing physical results and inventories remain unchanged.
+
+## December 11 UTC — GPU-resident PRL preparation and NOID arithmetic follow-up
+
+[Checkpoint details](../benchmarks.md#december-11-utc--gpu-resident-prl-preparation-and-noid-arithmetic-follow-up). No new physical hardware measurements or inventory additions.
+
+| Target / actual hardware | Backend and algorithm | Status and outcomes | Limits |
+| --- | --- | --- | --- |
+| NVIDIA SM86 target; 0 physical devices exercised | Native current-PRL GPU-resident A/seed launch plan | Offline four launch-plan tests, eight stock parity cases, SM86 compile-only PASS | Device parity/timing NOT TESTED; attended retest staged; no measured rate, power, wall or receipts |
+| FK33 target; 0 physical devices exercised | Stock-compatible NOID GF64/S-box research | Offline 4,096 basis and 512 random products, independent digest and strict-equality checks PASS; polynomial full-field and 13 stock digests PASS; modeled 0.33% S-box density gain | Larger ragged simulations timed out; polynomial and subfield models did not improve whole-engine cost; implementation queued, hold unresolved, no fitted clock or physical rate/power/shares |
+
+Host OS, active/full wall and warm-up unreported or not applicable. Exact proprietary source/evidence identities remain private. No generated measurement-ledger row added; previous inventory and physical benchmarks remain unchanged.
