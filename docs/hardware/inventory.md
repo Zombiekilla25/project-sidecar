@@ -129,3 +129,15 @@ Host OS, active/full wall and warm-up unreported or not applicable. Exact propri
 | FK33 target; 0 physical devices exercised | Proxima aligned-tail RTL | Offline 60 independent digests at simulated II 25, backpressure/cancellation and 120-vector layout check PASS; commercial hold | 0.613/0.744 GH/s arithmetic-only models at 175 MHz; no fitted or physical result, power or shares; no hardware lease or implementation request |
 
 Exact proprietary revisions retained privately. Host OS, warm-up, active and full wall, measured temperature and system power unreported or not applicable. Generated measurement ledger unchanged.
+
+## December 11 UTC — Quantus square datapath and PRL readiness
+
+[Checkpoint details](../benchmarks.md#december-11-utc--quantus-square-datapath-and-prl-readiness). No additional physical hardware benchmarks or inventory changes.
+
+| Target / actual hardware | Backend and algorithm | Status and outcomes | Limits |
+| --- | --- | --- | --- |
+| NVIDIA SM86 target; 0 physical devices exercised | Native current-PRL guarded module-packet preparation | Nine offline CUDA tests, eight pinned host parity cases and SM86 compile-only PASS | Physical parity/timing NOT TESTED; attended retest staged; no rate or receipts |
+| Ubuntu 24.04 host; no device workload | Unsigned R6 R2 proof/install readiness | Three tests and both manifests PASS; read-only admission BLOCKED at 108.590 MiB swap vs 96 MiB ceiling | Ten-second read-only observation showed no swap activity or memory PSI; no install or runtime |
+| FK33 target; 0 physical devices exercised | Separate Quantus Goldilocks square RTL | 4,291 reference vectors matched at ten-stage simulated latency; nine vs eleven DSP-sized product expressions | Synthesis and fitted/physical performance NOT TESTED for this square; no measured clock, rate, watts or shares; commercial hold |
+
+Exact proprietary source identities remain private. Warm-up, scored/active/full wall, offline RTL host OS, measured temperatures and board/system power unreported or not applicable. Prior Fast66 model and historical third-party miner telemetry are separate, not new ledger measurements. Generated measurement ledger unchanged.
