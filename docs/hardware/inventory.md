@@ -95,3 +95,14 @@ Reported timing: setup/hold/pulse-width +0.316/+0.010/+0.066 ns, zero failing ti
 
 Separate retained-winner verification passed for all four archived physical winners using reconstructed matching proof bytes and the original stock verifier; not new live shares. Warm-up, separate active-compute duration and full owner-operation wall are unreported. True pool-issued turnover, sustained operation, end-to-end submission/independent credit, fleet scaling and energy efficiency remain open. Supplemental public inventory only; the generated source-bound ledger remains unchanged.
 
+## December 11 UTC — offline PRL and NOID research checkpoints
+
+[Checkpoint details](../benchmarks.md#december-11-utc--offline-prl-and-noid-research-checkpoints). No additional physical device inventory or scored hardware measurements were established.
+
+| Target / actual hardware | Backend and algorithm | Status and scope | Work / outcomes | Power and limits |
+| --- | --- | --- | --- | --- |
+| NVIDIA SM86 target; physical device count 0 in this checkpoint | Native current-PRL CUDA preparation and enrollment; exact build private | Offline correctness and compile-only PASS; device parity NOT TESTED | 32 focused enrollment tests, eight stock host parity fixtures, final kernels compiled with zero reported stack/spills; 23 offline PCIe telemetry tests | No physical rate, measured wall, power or temperature; attended retest and same-card PCIe qualification pending |
+| Ubuntu 24.04 host; no device workload | Unsigned R6 proof/install adapter; exact source private | Source seal PASS; read-only admission BLOCKED | Occupied swap exceeded existing 96 MiB ceiling; no payload launched or services changed | No runtime, share or proof qualification |
+| FK33 target; physical device count 0 in this checkpoint | Experimental separate NOID functional RTL; exact source private | Offline reference parity PASS; fitted implementation and hardware NOT TESTED; commercial density gate not met | 65,536 byte products, 40 reference digests, 273 simulated clocks/nonce; three simulated JTAG tests and nine-request stream fixture | No fitted clock (175 MHz constraint only), wall, power, temperature or shares; unresolved hold and compatible image remain gates |
+
+No generated source-bound hardware ledger entry added because no hardware benchmark occurred. Existing physical results and inventories remain unchanged.
