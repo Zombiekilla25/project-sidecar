@@ -141,6 +141,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **Quantus and PRL readiness follow-up:** separate Quantus Goldilocks square RTL matched 4,291 vectors at the existing ten-stage latency with nine rather than eleven DSP-sized product expressions. No fitted/physical improvement or commercial qualification; the standalone candidate remains on hold. The native current-PRL guarded GPU parity packet support passed offline checks; unsigned R6 host admission remains blocked. [Details](docs/benchmarks.md#december-11-utc--quantus-square-datapath-and-prl-readiness).
 
+**Guarded PRL offload and CPU readiness:** native SM86 parity adapter reached 17 offline CUDA and six enrollment tests; the one-GPU/one-FK33 asynchronous split passed eight offline controls. The modeled warm parallel offload overhead budget is 19.60 ms, not a measured speedup; physical PCIe identity and safe readback remain gated. A separate RandomX CPU benchmark carrier has a verified XMRig 6.26.0 binary and successful configuration dry run but no scored work. R6 and physical CUDA remain blocked by the unchanged occupied-swap gate. [Details](docs/benchmarks.md#december-11-utc--guarded-prl-offload-and-cpu-readiness).
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
