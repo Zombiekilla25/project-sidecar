@@ -578,3 +578,19 @@ The complete-workload rate is 1.5655× the dual-engine result, 2.8252× the sing
 Reported setup, hold and pulse-width slack: +0.316, +0.010 and +0.066 ns respectively; zero failing timing endpoints, 327,908 fully routed nets and zero routing errors. The scored PCIe error-counter gate, original-image restoration and device release passed. All three experimental accelerator images were checksum-verified after the trial. No permanent flash writes, external pool submissions or fleet deployment occurred.
 
 Short attended single-card diagnostic only. Long-duration operation, reset/disconnect recovery, remaining reset CDC findings, power and whole-system efficiency, multi-card scaling and independent public-pool acceptance remain open. The published beta and the separate matched cooperative GPU/FPGA and FP8 accepted-work evidence are unchanged. Proprietary implementations, bitstreams and raw logs remain private.
+
+## December 11 UTC — physical FK33 live-job PCIe integration
+
+[Public milestone report](https://github.com/Zombiekilla25/project-sidecar/issues/4#issuecomment-7608086392) (December 10 Eastern) records the physically qualified four-engine FK33 PCIe image exercised by a dynamic host scheduler with independently allocated work. This is one-card current-PRL development integration, distinct from the preceding fixed-work diagnostic and matched GPU/FK33 experiment.
+
+| Physical or verification stage | Reported work | Timing / rate | Outcome |
+| --- | ---: | --- | --- |
+| Fixed reference job, dynamic scheduler | 16,384 candidates | 198,499.582 candidates/s; exact wall not published | Both expected winners returned |
+| Archived physical winner reconstruction | Four prior four-engine winners | Not reported | 4/4 matching proof bytes passed original stock proof verifier; not new live shares |
+| First live-job physical canary | 2,064,384 evaluations; 252 rounds | 9.236037 s measured trial; 223,514.045 candidates/s | Certificate-verified TLS pool authentication and a current PRL job; zero qualifying winners; coordinator requested stop, incomplete canary |
+| Follow-on resident physical trial | 7,774,208 evaluations; five hardware epochs | Duration and rate not reported | Fresh work allocations without reprogramming between epochs; zero genuine pool-job replacements; submission disabled |
+
+The first canary's physical computation, cleanup, original-image restoration and device release passed; the exact coordinator exception cause remains unresolved. The follow-on physical trial, scored PCIe error-counter gate and recovery passed. Its deliberate fresh allocations are not pool-issued job rollover. No independently accepted or credited pool share is established; first-trial submission counters are not separately reported.
+
+Exact public scheduler/source/build/image hashes, host OS, actual live-run clock readback, warm-up, separate active-compute time and full owner-operation wall, board/system power and temperatures are not reported. The prior 127.272727 MHz clock is from the fixed diagnostic, not a new live-run readback. True pool-issued job turnover, sustained operation, end-to-end submission and independent pool credit, fleet scaling and energy efficiency remain open. These are candidate evaluation rates, not pool-accepted mining hashrate. No matched performance improvement is inferred; the historical FP8, matched GPU/FK33 and standalone diagnostic graphics remain unchanged. Proprietary implementation and raw evidence remain private.
+
