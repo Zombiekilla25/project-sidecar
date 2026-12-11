@@ -43,6 +43,8 @@ Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its a
 
 **December 11 offline checkpoints:** native current-PRL CUDA preparation matched eight host-side reference fixtures and compiled for SM86; enrollment and PCIe telemetry regressions passed. Separate experimental NOID RTL matched 40 reference digests, but remains unqualified on physical FK33 hardware. R6 host admission was refused at the existing swap ceiling. These are correctness and admission results, not new mining performance. [Checkpoint details](docs/benchmarks.md#december-11-utc--offline-prl-and-noid-research-checkpoints). Follow-up GPU-resident PRL preparation and stock-compatible NOID arithmetic passed additional offline checks; physical device validation and NOID fitted implementation remain pending. [Follow-up details](docs/benchmarks.md#december-11-utc--gpu-resident-prl-preparation-and-noid-arithmetic-follow-up).
 
+**Further offline feasibility screening:** current-PRL capture scoring and PCIe diagnostics passed additional regression checks; NOID and separate Proxima standalone FK33 research passed functional controls but did not clear the performance/commercial gates. No new fitted or physical rate is claimed. [Details](docs/benchmarks.md#december-11-utc--prl-capture-scoring-and-fpga-feasibility-screening).
+
 [![Current PRL offline one-core AVX2 comparison: +55.92% distinct tile throughput](assets/native-prl-search.svg)](docs/benchmarks.md#december-7-utc--matched-avx2-full-sweep-and-local-settlement)
 
 Separate offline current-PRL research graphic; not a replacement for the native FP8 accepted-work chart.
