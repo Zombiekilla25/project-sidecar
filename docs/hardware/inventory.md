@@ -192,3 +192,17 @@ Warm-up, scored/active and full campaign wall durations and system watts not est
 | FK33 PCIe intake | BLOCKED; historical fitted V1.1 trial no L0/function, restored b065; distinct prior Gen1 x1 enumeration on other card/image | Historical evidence only; no current physical action | Visual slot confirmation and exact endpoint custody needed; separate authorization for same-slot control |
 
 Exact proprietary source/artifact and raw evidence retained privately. OS, warm-up, scored/active/full campaign wall duration and measured board/system watts not restated where applicable. Generated historical measurement ledger unchanged.
+
+## December 12 UTC — R6 managed install and updated V4 physical witness
+
+[Evidence and limits](../benchmarks.md#december-12-utc--r6-managed-install-and-updated-v4-physical-witness). Existing enrolled hardware; no new inventory count.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| RTX 3080 × 1 (SM86), unsigned R6 installed native FP8 fixture | Install/wizard PASS, 33,920 words matched; 200 local attempts, installed proof FAIL (no certificate); uninstall and independent release PASS | Search 0.715031 s / 279.71 fixture attempts/s, peak 33 °C, estimated 26.27 J in 0.742 s sampled coverage; proof deadline 140 s | Full installed runtime FAILED, not sustained hashrate or shares; no whole-system energy |
+| CPU worker, pinned V4 Python gateway, B200 stock fixture | Fresh wrapped proof independently accepted; corruption refused; exit 0/release PASS | Prove 104.845 s, verification/refusal each 0.047 s, complete test 105.019 s; unit wall 186.581 s incl build; peak memory 7.8 GiB, zero cgroup swap | B200 semantics fixture, no B200 GPU execution or network shares |
+| Same RTX 3080-origin witness, CPU V4 replay | Original local plain proof accepted; wrapped proof independently accepted; one-byte mutation refused; exit 0/release PASS | Wrap 83.463 s incl setup; verify/refuse 43.7/42.3 ms; total replay 83.624 s; 200% CPU quota | Offline one witness, different toolchain/quota than installed R6 (120%); not matched speedup or pool credit |
+| CPU target, XMRig 6.26.0 RX/0 full-memory 250K, two threads | STOPPED before dataset readiness, no checksum; exit 1/release PASS | 16,576 host direct-scan pages/0.657 s; cgroup ~333 MiB, host swap 72.308 MiB, >44.28 GiB available, 42 °C | No valid rate; requested allocation not proven resident; guard unchanged |
+| FK33 PCIe/V4 grind research | BLOCKED current endpoint residency/ABI; historical Gen1 x1 recovery review and timing hooks prepared | No new physical work | No FPGA or distributed proving gain |
+
+OS and CPU model not restated in this handoff; warm-up/scored windows, full R6/RandomX campaign wall time and whole-system watts not reported. No external share counts. Generated historical mining-rate ledger unchanged.
