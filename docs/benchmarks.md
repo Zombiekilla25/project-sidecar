@@ -657,3 +657,34 @@ Developer-reported December 11 checkpoints after PR #130. Exact proprietary sour
 | Separate RandomX CPU research (XMRig 6.26.0) | Publisher signature, archive and exact static binary verified privately; pool-free fixed 250K offline benchmark configuration; 58 offline platform tests at preceding runner checkpoint. Inert network-gate check and config dry run exited 0 and were collected. System-manager unprivileged-worker carrier staged. | User-manager scope exited 218 before workload and was reaped; attended scope check pending. Zero benchmark work, no rate, shares, live fee collection or mining qualification. |
 
 No scored or active benchmark duration, new proof latency, measured board/system power or new pool receipts reported. The ten-second admission observation is not a benchmark. No production mining, dashboard deployment, signed release or graphics change. See [native PRL #49](https://github.com/Zombiekilla25/project-sidecar/issues/49), [FPGA #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) and [beta #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+
+## December 12 UTC — physical PRL enrollment retest
+
+A developer-scored physical current-PRL diagnostic retest (one RTX 3080, plus one FK33 over USB/JTAG in each joint arm) reconciled the three retained arm files with the coordinator copies, READY/GO/DONE chain, exact receipts and result hashes. Result manifest SHA-256 `9205336a5ebe432cb0f56b328ad668852fac20f265a0aabccdae399f97de8239`; proprietary scoring source and raw arm archives retained privately. This is the deferred-enrollment comparison previously staged, not the separate experimental GPU-resident CUDA preparation parity test, FP8 Testnet2 or external SRBMiner pool mining.
+
+| Metric | GPU-only | Early joint | Late joint |
+| --- | ---: | ---: | ---: |
+| GPU candidates (112 sweeps) | 28,672 | 28,672 | 28,672 |
+| Verified GPU proof records | 2 | 2 | 2 |
+| Additional independently assigned FPGA candidates | — | 4,096 | 4,096 |
+| Verified FPGA winner digests | — | 2 | 2 |
+| GPU READY age | 28.301 ms | 24.730 s | 3.460 s |
+| First native open | 1.096 ms | 36.464 ms | 0.494 ms |
+| First native begin | 0.750 ms | 1.001 ms | 1.122 ms |
+| First preparation join | 0.369 ms | 0.021 ms | 1.339 ms |
+| GPU candidates/s through GPU verification | 221,578.26 | 177,300.90 | 186,579.48 |
+| Total candidates/s through all verification | 221,578.26 | 140,065.42 | 138,230.21 |
+| Candidate load to both verified | — | 3.718460 s | 3.913103 s |
+| GO to both verified | — | 233.948 ms | 237.054 ms |
+| GPU board energy | 6.824 J | 10.482 J | 17.790 J |
+| Energy measurement interval | 0.135 s | 0.246 s | 0.241 s |
+
+Each arm matched the same GPU proof records; joint arms matched the same two FPGA winners. The late READY dwell met the 8 s ceiling (early exceeded 10 s); first native open fell by 35.970 ms and conservative measured overlap was 120.938 ms. However, load-to-both-verified increased by 194.643 ms, failing the end-to-end gate. Late GPU-local rate was 5.23% above early but 15.80% below solo; aggregate late rate was 37.62% below solo. The joint arms include additional FPGA work, not an equal-total-candidate repeat of the historical three-pair benchmark. No repeatability or acceleration go decision; preserve the historical +9.35% pooled diagnostic result within its original scope.
+
+Each joint arm performed 5,885,610 FPGA cycles (37.836 ms at the qualified core clock), 38 JTAG scans (132.138/132.275 ms). All three GPU arms exited successfully, released their resources and read back the original 340 W cap. Both FPGA arms verified same-card volatile b065 restoration and USB release. Zero pool submissions or fee collection. Exact runtime build/host OS/CPU allocation, separate active/warm-up and full campaign wall time, temperatures, mean measured board watts and FPGA/system energy were not restated in the scored handoff; the reported subsecond intervals and board joules do not establish system efficiency or sustained mining throughput.
+
+PCIe remains separately blocked: the earlier same-boot topology export lacked the expected XDMA endpoint and preceded the JTAG image windows. No qualified current resident-image/BDF/status-client binding or PCIe measurement. The next native CUDA preparation parity carrier requires its own admission. R6 installation remains separately gated; do not infer fresh swap admission from this completed run.
+
+Separate RandomX CPU research: after scope verification, the XMRig 6.26.0 pool-free 250K benchmark unit exited 1 after 13.489 s, with inactive/PID 0/no cgroup and no miner or shared lease remaining. No failing guard sample or child terminal output was retained, so exact failure predicate and completed work are unknown; no successful benchmark score or mining rate. The diagnostic successor passed 59 offline tests, retains the existing limits and adds predicate-level diagnostics, partial output and terminal evidence. Retry and persistent localhost dashboard deployment remain pending; live fee collection remains disabled.
+
+[Current PRL #49](https://github.com/Zombiekilla25/project-sidecar/issues/49) · [FPGA #4](https://github.com/Zombiekilla25/project-sidecar/issues/4).
