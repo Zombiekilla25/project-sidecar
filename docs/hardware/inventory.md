@@ -295,3 +295,17 @@ CPU model/OS and measured board/system watts not restated. Historical mining-rat
 | V4 CPU proof records / R9 no-device discriminator | Four retained verified proofs; five offline tests passed | Combined auxiliary and trace LDE/leaf 18.317–18.752 s, 21.34–21.52% of verified wall | Retained profiling only, no embedded GPU execution |
 
 Exact model/OS, new active/full wall, warm-up and board/system power not restated. No changed physical hardware rates.
+
+## December 12 UTC — R6 CPU ABI and NOID mapped density
+
+[Evidence and limits](../benchmarks.md#december-12-utc--r6-cpu-abi-and-noid-mapped-density). Existing inventory unchanged.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU worker, unsigned exact frozen R6 ABI | Stock validate-only PASS; wrong digest exit 2; overall exit 0/release PASS; separate supervisor patch five tests | 10.376 s full unit | No search/proof, installed runtime or GPU qualification |
+| CPU synthesis worker / experimental NOID FK33-targeted generic Yosys mapping | First baseline timeout 124; R3 matched exit 0; banked arm exit 0; all released; both successors miss density gate | 120 s timeout; R3 arms 171/164 s, 1.5 GiB peak, zero swap; banked 105.551 s | No physical card, fitted timing, measured clock or mining rate; retained baseline |
+| CPU RTL simulation / NOID | Resident and banked 40 stock digests per mode; 273 clocks/nonce | Simulation duration not reported | No physical throughput |
+| R9 no-device / V4 CPU oracle | Mask pre-exec 226 reproduced; scopes released; 112 digests matched across seven widths | Wall time not reported | CUDA successor staged, uncompiled LDE source; no embedded GPU qualification |
+| Native PRL kit / Zecnero telemetry | Offline kit PASS, 35 regression tests; 16 ZMR tests including final ACK drain | No live run | No new accepted shares, rate or payout |
+
+Exact host CPU model/OS, separate warm-up/scored durations and measured board/system power not restated. Historical physical hardware rates unchanged.
