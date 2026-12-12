@@ -163,6 +163,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **First Zecnero PPLNS share and frozen R6 build (December 12 UTC):** one bounded two-thread CPU canary exited 0 and released after 101.335 s manager wall; a read-only exact-worker pool record independently matched a share within that interval. Local logging was empty: no qualified per-run rate, share total or payout. The pool's ten-minute 125 H/s estimate is not a scored run. Separately, the corrected R6 isolated CPU-only build exited 0 after 14 min 9 s and matched all frozen outputs. Managed install and installed runtime remain separate gates. No new release or matched mining speedup. [Evidence and limits](docs/benchmarks.md#december-12-utc--first-zecnero-pool-share-and-frozen-r6-build).
 
+**R6 carrier diagnosis and public intake control (December 12 UTC):** two bounded user-manager mount controls refused before execution (226); the frozen build is retained, and a separate CPU-only ABI carrier is staged, not run. Zecnero's public-only signed-identity and fresh pool evidence gate passed (14 software tests, no payout access or mining authorization). Four retained V4 proof records put combined auxiliary and trace LDE/leaf work at 18.317–18.752 s; this is profiling, not a new accelerator result. [Evidence and limits](docs/benchmarks.md#december-12-utc--r6-carrier-diagnosis-and-public-intake-control).
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
