@@ -145,6 +145,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **Physical PRL enrollment retest (December 12 UTC):** one RTX 3080 plus one FK33 over USB/JTAG completed the early/late joint diagnostics with matched proof/winner records and verified restoration. Late enrollment improved first native open and demonstrated overlap, but failed the end-to-end timing gate: 138,230.21 combined verified candidates/s versus 221,578.26 GPU-only. No new acceleration or pool qualification. The separate RandomX retry stopped without a valid score; improved diagnostics passed 59 offline tests. [Measured scope and limits](docs/benchmarks.md#december-12-utc--physical-prl-enrollment-retest).
 
+**RandomX guard diagnosis and R6 readiness (December 12 UTC):** the second pool-free CPU benchmark stopped on a recorded memory-pressure window after 12.856 s, without a valid score; the existing guard remains unchanged. A separate unsigned R6 read-only host preflight passed at 69.531 MiB occupied swap, below the existing 96 MiB ceiling. Runtime admission, proof and installation remain unqualified; the attended RTX 3080 CUDA parity carrier is staged, not executed. [Details](docs/benchmarks.md#december-12-utc--randomx-guard-diagnosis-and-r6-preflight).
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
