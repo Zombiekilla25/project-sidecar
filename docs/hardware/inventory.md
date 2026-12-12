@@ -247,3 +247,15 @@ CPU model/OS, separate warm-up where not given, CPU power and full-system energy
 | CPU build worker, R6 | Read-only preflight PASS; attended smoke not executed | 62.580 MiB occupied swap, zero swap-in/out over 10 s | No new installed qualification |
 
 Exact OS/CPU models, measured board/system power and separate warm-up/scored durations not reported beyond above. No new Windows, AMD, FK33 or distributed hardware results. Historical mining-rate ledger unchanged.
+
+## December 12 UTC — V4 in-memory integration and CPU fallback
+
+[Evidence and limits](../benchmarks.md#december-12-utc--v4-in-memory-integration-and-cpu-fallback). Existing hardware, no new inventory count.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU proof worker, R9 stock V4 | Full proof independently verified; corruption refused; release PASS | Stage 13.180 s, native proof 85.488 s, verification and negative control 86.109 s | One retained witness, no mining |
+| Same R9 extension, SM86 CUDA-designated carrier | Device selection FAIL (304), actual CPU fallback proof verified and corruption refused; release PASS | Stage 13.155 s, native proof 85.340 s, verification and negative control 86.065 s | GPU identity not established; zero GPU speed credit |
+| CUDA startup-only diagnostic | First trace stopped before CUDA; corrected trace reproduced listener refusal, exit 0 and release PASS | No kernel or proof; duration not reported | Isolation successor not executed; policy unchanged |
+
+Exact OS, CPU model/allocation, warm-up, full guarded unit walls and measured power not restated. No shares, new FK33, Windows, AMD or distributed qualification. Historical mining-rate ledger unchanged.

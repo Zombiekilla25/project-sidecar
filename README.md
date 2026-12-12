@@ -157,6 +157,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **Physical V4 wire Merkle qualification (December 12 UTC):** one RTX 3080 reproduced a full proof-bound stock tree in 2.379272 s from ready rows including cold initialization, transfers and differential verification, versus 13.289959 s stock CPU tree time (5.586×, 82.1% shorter at the measured stage boundaries). All 2,097,136 ordered digests and 48 sampled openings matched. Capture ingest through verification took 7.083642 s; complete GPU scope 18.703304 s. Embedded full-proof acceleration and mining throughput remain unmeasured. Native V3 local broker replay and signed-job delivery controls passed; no live pool credit. [Evidence and limits](docs/benchmarks.md#december-12-utc--physical-v4-wire-merkle-and-signed-job-replay).
 
+**V4 in-memory proof integration (December 12 UTC):** R9 built the real in-memory stage-1 wrapper with the previously qualified SM86 CUDA Merkle tree and unchanged CPU fallback. Both matched full proofs independently verified and both corruption controls were refused. The CUDA-designated arm failed device selection (304) and ran on CPU; verification-and-negative-control wall 86.109 s stock versus 86.065 s fallback, not a GPU speedup. Corrected startup-only trace reproduced listener refusal under the unchanged carrier policy; no kernel or proof executed. Standalone 5.586× stage comparison remains separate. [Evidence and limits](docs/benchmarks.md#december-12-utc--v4-in-memory-integration-and-cpu-fallback).
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
