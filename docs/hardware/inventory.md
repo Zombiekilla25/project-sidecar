@@ -309,3 +309,17 @@ Exact model/OS, new active/full wall, warm-up and board/system power not restate
 | Native PRL kit / Zecnero telemetry | Offline kit PASS, 35 regression tests; 16 ZMR tests including final ACK drain | No live run | No new accepted shares, rate or payout |
 
 Exact host CPU model/OS, separate warm-up/scored durations and measured board/system power not restated. Historical physical hardware rates unchanged.
+
+## December 12 UTC — Zecnero live canary and sustained guard stop
+
+[Evidence and limits](../benchmarks.md#december-12-utc--zecnero-live-canary-and-sustained-guard-stop). Existing inventory; no new devices.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU × 1, Core i9-9900K / Ubuntu 24.04 inventory host, two threads, pinned XMRig Zecnero rx/zecnero2 PPLNS | Corrected canary PASS, 5 jobs, 1 protocol accepted / 0 rejected, worker activity corroborated | 43.663 s full wall; 12.236 s dataset ready; 830.9 H/s 10-second sample, 63 °C peak | No qualified memory peak, payout, full-window rate or watts |
+| CPU × 1, two-thread Zecnero sustained qualification | Released partial, exit 1, direct reclaim +575 pages; 13 jobs, 7 protocol accepted / 0 observed rejected; worker share corroborated | 119.351 s vs intended 600 s, 11.730 s dataset ready, final 979.0 H/s 10-second sample, 59 °C peak, 2.31 GiB kernel peak, sampled swap 0 | Exact host/OS not restated; no sustained pass, complete final counts, payout or watts |
+| R6 build worker / V4 no-device CUDA | R6 pair lock refusal before build; CUDA nested mount refusal; release verified | R6 0.827 s; CUDA duration not reported | No installed runtime or GPU execution |
+| CPU trace worker / Zecnero v2 light-mode interpreter | Three stock digests/commitments passed, 24 programs/49,152 iterations, exit 0/release | 13.841 s unit, 1.13 s driver, 268,024 KiB RSS; native compiler p95 81.3 µs/program | FPGA 160.08 H/s modeled only, no physical FPGA/combined acceleration |
+| CPU RTL simulation / NOID | Hybrid and cube-square stock parity, released; density gate missed | 273 clocks/nonce retained in simulation; no runtime restated | No fit, card or power measurements |
+
+No separate productive/scored duration, stale counts or measured system power reported for live CPU runs; no matched gain or new hardware count.
