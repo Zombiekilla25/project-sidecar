@@ -166,3 +166,16 @@ Warm-up, full benchmark wall and measured system power unreported or not applica
 | CPU target; XMRig 6.26.0 RandomX pool-free 250K | Retry exited 1, clean release, exact guard unknown; diagnostic successor 59 offline tests PASS | Unit wall 13.489 s; scored/active duration and completed work unknown | No successful CPU benchmark, measured rate, watts, temperature or shares; retry pending |
 
 Result manifest SHA-256 `9205336a5ebe432cb0f56b328ad668852fac20f265a0aabccdae399f97de8239`; private build and raw evidence retained by the worker. No modification to the generated historical measurement ledger; these three diagnostic arms are recorded in the readable ledger rather than mixing them with mining-rate rows.
+
+## December 12 UTC — RandomX guard diagnosis and R6 preflight
+
+[Evidence and limits](../benchmarks.md#december-12-utc--randomx-guard-diagnosis-and-r6-preflight). No additional inventoried devices or scored mining measurements.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU target (model/count/OS not restated), XMRig 6.26.0 RandomX pool-free 250K | Second retry STOPPED, exit 1, inactive/PID 0/no cgroup; no valid score | Unit wall 12.856 s; subsecond trigger 18,744 direct-scan pages, 12 swap-out pages, 42.18 GiB available, full PSI 0.00, 42 °C, no OOM increment | No live cgroup attribution; no completed-work count, scored/active duration, measured watts or shares; unchanged guard |
+| RTX 3080 target × 1, native current-PRL CUDA parity | Eight-case attended carrier staged; 19 offline tests/manifests PASS | No device dispatch | Physical parity NOT TESTED; no rate, power or settlement |
+| Host, unsigned R6 stock-proof retry | Read-only preflight PASS at 69.531 MiB occupied swap vs 96 MiB ceiling | No runtime measurement | Runtime admission/proof/install NOT TESTED in this follow-up |
+| FK33 target, PCIe intake | Same-boot topology still lacks expected XDMA endpoint; resident image/client not bound | Read-only topology only | BLOCKED; no PCIe endpoint work or physical performance |
+
+Warm-up, scored/active and full campaign wall durations and system watts not established; exact proprietary source and raw evidence retained privately. Generated measurement ledger unchanged.
