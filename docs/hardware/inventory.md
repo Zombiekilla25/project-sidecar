@@ -233,3 +233,17 @@ OS/CPU model, separate warm-up, full CPU benchmark service wall, measured board/
 | CPU build worker, unsigned R6 isolated compiler capture | Historical bytes matched; capture FAIL at path virtualization | Attended read-only smoke staged, no execution receipt | Installed runtime not qualified |
 
 CPU model/OS, separate warm-up where not given, CPU power and full-system energy not restated. Source checkpoints and seals in benchmark summary; generated historical mining ledger unchanged.
+
+## December 12 UTC — physical V4 wire Merkle and signed-job replay
+
+[Evidence and limits](../benchmarks.md#december-12-utc--physical-v4-wire-merkle-and-signed-job-replay). Existing enrolled hardware, no inventory count change.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU proof worker, stock V4 R8 recursive wire Merkle | Proof-bound 1,048,576 × 135 row capture; full CPU proof independently verified, corruption refused; release PASS | Stock tree 13.289959 s from ready rows, capture I/O outside interval | CPU class/OS/allocation, full proof wall and power not restated; no pool work |
+| RTX 3080 × 1, SM86 CUDA V4 recursive wire Merkle | PASS 2,097,136 ordered digests/cap, 48 stock-verified openings, exit 0/release PASS | Cold init 0.180836 s, allocation/transfers/kernels/cleanup 1.832310 s; ready rows to verified 2.379272 s; ingest 7.083642 s; full GPU scope 18.703304 s; 31–35 °C, 340 W cap | One cold offline stage fixture, no warm/scored mining interval, board/system watts or full GPU-accelerated proof |
+| Separate one-CPU stock oracle | Full reference array supplied | Tree 26.528 s; GPU + golden guarded scope sum 50.894131 s | Not speed baseline, no new device count |
+| Native V3 local broker and signed-job delivery | One local stock proof, synthetic response, 35/35 offline pool tests | No new physical benchmark or live share count | Operator target/enrollment pending |
+| CPU build worker, R6 | Read-only preflight PASS; attended smoke not executed | 62.580 MiB occupied swap, zero swap-in/out over 10 s | No new installed qualification |
+
+Exact OS/CPU models, measured board/system power and separate warm-up/scored durations not reported beyond above. No new Windows, AMD, FK33 or distributed hardware results. Historical mining-rate ledger unchanged.
