@@ -220,3 +220,16 @@ OS and CPU model not restated in this handoff; warm-up/scored windows, full R6/R
 | CPU proof worker, unsigned R6 exact stock controls | 120% and 200% both proof/negative control/release PASS; separate 200% install refused before Quick | 157.355/90.675 s proof; 186.669/107.461 s full unit; failed install 4.1 GiB peak, zero swap limit | Installed runtime not qualified; confirmed compiler drift, exact output cause unknown |
 
 OS/CPU model, separate warm-up, full CPU benchmark service wall, measured board/system watts not restated where applicable. Exact artifact pins and evidence seals in benchmark summary; generated historical mining-rate ledger unchanged. Windows, AMD and FK33 qualification unchanged.
+
+## December 12 UTC — matched warmed CUDA and V4 proof profile
+
+[Evidence and limits](../benchmarks.md#december-12-utc--matched-warmed-cuda-and-v4-proof-profile). Existing hardware, no inventory count change.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| RTX 3080 × 1, native V3 host vs CUDA-resident | PASS 4 arms × 1,572,864 repeated fixture candidates, 192 independently verified proof outcomes each; release PASS | Host 276,275 / resident 816,267 candidates/s; 11.386 / 3.854 s pooled scored walls (rounded); respective board energy 1,097.6 / 413.2 J; arm warm-ups 226.4/40.1/42.6/129.4 ms; shared setup 336.6 ms; session 15.684 s; full service 27.825 s; release 37 °C, cap 340 W | Fixed repeated stock work; sparse resident board samples; no shares or whole-system energy |
+| RTX 3080 × 1, native V3 local pool mailbox | PASS 9,984 candidates to expected stock winner, independent reconstruction after release; separate synthetic ack | GPU interval 10.1395 ms, setup 100.9663 ms; full service/warm-up and power unreported | No live pool contact, submission or credit |
+| CPU proof worker, retained SM86-origin V4 witness | Two offline generated proofs independently verified, corruption refused and release PASS | Verification wall 87.191325/87.684 s; proof unit 89.659/90.218 s; build 161.679/161.875 s | No new GPU/FK33 work, distributed comparison or mining rate |
+| CPU build worker, unsigned R6 isolated compiler capture | Historical bytes matched; capture FAIL at path virtualization | Attended read-only smoke staged, no execution receipt | Installed runtime not qualified |
+
+CPU model/OS, separate warm-up where not given, CPU power and full-system energy not restated. Source checkpoints and seals in benchmark summary; generated historical mining ledger unchanged.
