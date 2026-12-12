@@ -625,3 +625,11 @@ R6 corrected attended compiler smoke PASS; isolated CPU-only build PASS in 14 mi
 R6 frozen build retained; two bounded user-manager file-bind controls both failed pre-exec 226 (mount namespacing unsupported), with verified release. Separate frozen CPU ABI staging passed, execution pending. A reviewed manager-bound installer contract is required; installed GPU runtime remains unqualified.
 
 Zecnero public-only signed chain/pool intake passed (canonical block age 398 s within 600 s gate, 14 software tests); no payout access, mining authorization or new session. Four retained verified V4 proofs identify combined LDE/leaf work at 18.317–18.752 s. Five offline no-device discriminator tests passed; actual mount isolation and embedded CUDA still held. No new mining throughput or physical accelerator qualification. [Evidence and limits](benchmarks.md#december-12-utc--r6-carrier-diagnosis-and-public-intake-control).
+
+## December 12 UTC — R6 CPU ABI and NOID mapped density
+
+R6 exact frozen CPU worker ABI PASS (10.376 s, stock validate-only fixture accepted, wrong digest exit 2, overall exit 0 and independent release). No search/proof. Five isolated internal system-manager patch tests passed; successor package, carrier, clean-user install, installed GPU quick/uninstall and signing remain separate. Frozen release retained.
+
+NOID FK33-targeted matched generic mapping completed after a prior 120 s timeout. Resident and banked stock simulation parity at 273 clocks/nonce; baseline/candidate mapped counts 26,297/40,383/27,149 logic LUTs respectively. Banked FFs 4,534→1,605, 30 RAMB18E2 inferred, but modeled density falls 3.14%; resident falls 34.88%. Both rejected, baseline retained; no fitted timing, Vivado escalation or physical FK33 qualification.
+
+V4 no-device mask discriminator reproduced 226 and released; successor held. Stock CPU LDE oracle 112 digests across seven widths, CUDA source uncompiled. Native PRL kit offline PASS; operator target/enrollment pending. Zecnero final ACK log drain 16 tests passed, no new live run. No new distributed, Windows or AMD hardware result. [Evidence and limits](benchmarks.md#december-12-utc--r6-cpu-abi-and-noid-mapped-density).
