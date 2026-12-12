@@ -179,3 +179,16 @@ Result manifest SHA-256 `9205336a5ebe432cb0f56b328ad668852fac20f265a0aabccdae399
 | FK33 target, PCIe intake | Same-boot topology still lacks expected XDMA endpoint; resident image/client not bound | Read-only topology only | BLOCKED; no PCIe endpoint work or physical performance |
 
 Warm-up, scored/active and full campaign wall durations and system watts not established; exact proprietary source and raw evidence retained privately. Generated measurement ledger unchanged.
+
+## December 12 UTC — physical CUDA parity and R6 stock proof
+
+[Evidence and limits](../benchmarks.md#december-12-utc--physical-cuda-parity-and-r6-stock-proof). Existing hardware only; no new inventory entries.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| RTX 3080 × 1, native current-PRL CUDA preparation | Physical parity PASS: 8/8 stock cases, 40 captured file hashes; clean exit/release | Median synchronized prep 0.141 ms; diagnostic capture 2.334 ms | No matched search rate, pool settlement, measured watts or temperature |
+| Unsigned R6 exact stock-proof retry (hardware allocation not restated) | Proof PASS; isolated peer accepted and rejected corrupted control; scope released | Proof phase 56.298 s | Install/customer runtime pending; no public pool credit |
+| CPU target (model/count not restated), XMRig 6.26.0 RandomX pool-free light-mode 250K | TIMEOUT, no completed checksum; last 81,622/250,000; PID 0/no cgroup after release | 600.151 s timeout; last progress at 540.542 s; 926 samples; peak cgroup 284.50 MiB; peak CPU 60 °C; zero local/global memory-pressure increments as described in benchmark | Negative control only; no final hash rate or measured watts; forced-full retry staged, 65 offline tests PASS |
+| FK33 PCIe intake | BLOCKED; historical fitted V1.1 trial no L0/function, restored b065; distinct prior Gen1 x1 enumeration on other card/image | Historical evidence only; no current physical action | Visual slot confirmation and exact endpoint custody needed; separate authorization for same-slot control |
+
+Exact proprietary source/artifact and raw evidence retained privately. OS, warm-up, scored/active/full campaign wall duration and measured board/system watts not restated where applicable. Generated historical measurement ledger unchanged.
