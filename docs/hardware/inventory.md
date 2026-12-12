@@ -271,3 +271,15 @@ Exact OS, CPU model/allocation, warm-up, full guarded unit walls and measured po
 | R9 no-device isolation control | Systemd setup FAIL (226), before child execution; release verified | No GPU or proof execution | Embedded acceleration not qualified |
 
 Exact CPU model, OS, active/full wall, warm-up and power not reported for these controls. No new measured mining throughput, GPU/FPGA/distributed hardware qualification or signed asset change.
+
+## December 12 UTC — first Zecnero pool share and frozen R6 build
+
+[Evidence and limits](../benchmarks.md#december-12-utc--first-zecnero-pool-share-and-frozen-r6-build). Existing hardware, no new inventory count.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU worker × 1, two threads, official pinned Zecnero rx/zecnero2 miner, PPLNS | Live exact-worker share independently observed; exit 0/release PASS; local log empty | Intended 90 s canary; manager wall 101.335 s, CPU 179.655 s, peak memory 2.3 GiB, zero swap, 61 °C peak, 171 host samples | No qualified local rate, productive/warm-up interval, per-run share totals, watts or payout; 125 H/s ten-minute pool estimate is not run score |
+| CPU build worker, unsigned R6 isolated namespace | Corrected smoke PASS; frozen build PASS, 959 staged files, no artifact mismatches, strict receipt verification and clean release | 14 min 9 s elapsed, 14 min 7.895 s CPU, 4.3 GiB peak, zero swap; 200% CPU, 14 GiB cap | No managed install, GPU execution, installed runtime or signing in this run |
+| R9 no-device control | Network-only test reached child; exact mount set still FAIL 226 before child; release PASS | No GPU or proof execution; duration not reported | No embedded acceleration |
+
+CPU model/OS and measured board/system watts not restated. Historical mining-rate ledger unchanged; no new GPU, FPGA, distributed or Windows hardware performance.
