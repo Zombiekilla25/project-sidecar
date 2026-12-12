@@ -283,3 +283,15 @@ Exact CPU model, OS, active/full wall, warm-up and power not reported for these 
 | R9 no-device control | Network-only test reached child; exact mount set still FAIL 226 before child; release PASS | No GPU or proof execution; duration not reported | No embedded acceleration |
 
 CPU model/OS and measured board/system watts not restated. Historical mining-rate ledger unchanged; no new GPU, FPGA, distributed or Windows hardware performance.
+
+## December 12 UTC — R6 carrier diagnosis and public intake control
+
+[Evidence and limits](../benchmarks.md#december-12-utc--r6-carrier-diagnosis-and-public-intake-control). Existing inventory unchanged.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU build worker, unsigned R6 user-manager carrier | Two no-device bind controls FAIL pre-exec 226; PID 0/empty cgroup; frozen CPU ABI staging PASS | ABI planned 1 CPU equivalent, 1 GiB, zero swap; no execution | Managed install, ABI retest and installed runtime pending |
+| CPU Zecnero rx/zecnero2 intake | Public-only identity and chain/pool gate PASS; 14 tests passed | Block age 398 s, not mining runtime | No new miner, shares, rate or payout |
+| V4 CPU proof records / R9 no-device discriminator | Four retained verified proofs; five offline tests passed | Combined auxiliary and trace LDE/leaf 18.317–18.752 s, 21.34–21.52% of verified wall | Retained profiling only, no embedded GPU execution |
+
+Exact model/OS, new active/full wall, warm-up and board/system power not restated. No changed physical hardware rates.
