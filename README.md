@@ -167,6 +167,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **R6 CPU ABI and NOID mapping (December 12 UTC):** exact frozen R6 worker passed stock validate-only ABI and wrong-digest rejection in 10.376 s; no search/proof ran. Separate internal system-manager supervisor patch passed five tests, not a qualified install. Experimental NOID FK33-targeted generic mapping rejected both resident and banked candidates: banked FFs fell 64.60% but logic LUTs rose 3.24% at unchanged simulated 273 clocks/nonce, reducing modeled attempts/s/LUT by 3.14%. Baseline retained; no new FPGA timing or physical rate. Native CUDA isolation diagnosis and Zecnero shutdown telemetry advanced without a new mining run. [Evidence and limits](docs/benchmarks.md#december-12-utc--r6-cpu-abi-and-noid-mapped-density).
 
+**Zecnero live CPU follow-up (December 12 UTC):** corrected two-thread canary logged 830.9 H/s (10-second sample), 1 protocol acceptance and 0 rejects; independent pool worker activity corroborated. A subsequent intended 600 s run stopped after 119.351 s on host direct reclaim (+575 pages), with 7 protocol acceptances, 0 observed rejects and a final 979.0 H/s 10-second sample. Both released; payout credit and sustained qualification remain unverified. No matched performance gain. [Evidence and limits](docs/benchmarks.md#december-12-utc--zecnero-live-canary-and-sustained-guard-stop).
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
