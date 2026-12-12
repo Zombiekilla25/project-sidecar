@@ -862,3 +862,29 @@ Developer checkpoint `687ec344a70efe121f91d11f86ce530bc16d772e` (December 12 UTC
 - **V4 profiling and R9:** four retained independently verified proof records show combined auxiliary and trace LDE/leaf stages 18.317–18.752 s (21.34–21.52% of verified wall); retained profile seal `5b6d56365297f560f0c17ff877049a6ad15c354a8c815e95e0ce17aec3ae89ba`. Additive no-device mount discriminator sealed with five offline tests passed; seal `69594d2bc80de30ebc2a9de9f1bd2629ef3da11411079625c99ef27155ea1138`. Neither control qualifies GPU access; no new physical run or integrated speedup. The standalone 5.586× Merkle stage remains separate.
 
 Exact hardware model/OS, active and full wall times for new controls, warm-up and measured power not restated. No new physical FPGA, distributed, AMD or Windows qualification. [Beta #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) · [FP8 #12](https://github.com/Zombiekilla25/project-sidecar/issues/12).
+
+## December 12 UTC — R6 CPU ABI and NOID mapped density
+
+Developer checkpoints `9e456fa954a45236850a58c164bb847ba1978cba`, `333493b5bc9a25f23e70e935cb90609290638dc9`, and `58ab81573f65dea49db12e760d1ce035ab8a4a58`. Private terminal records and source changes reviewed; no independent rerun.
+
+- **Unsigned R6 exact frozen CPU ABI:** one CPU-only scope completed in 10.376 s, exit 0, stock validate-only fixture accepted and wrong-job-digest control exited 2. Exact worker SHA-256 `50f69bc5613ade35f5aff8e4824afb018cb273b5689a8cf53075d1520a637de1`; terminal seal `d91a561a8ba0bc80890d847c86795ad6193df345a538f0b250442ccfb1746833`, ABI receipt `6904fca54863b47f20f69da4ada336775fd975db6a631889d5d577fe11e57188`. Inactive/PID 0/no cgroup confirmed. No search or proof executed. Separate unsigned system-manager binding patch against exact frozen installer source `0d5c879c2826fe19f40214d0ca914d2eed87bd9c84081e0b93a2be0638155e60` passed five isolated tests (binding, stale/malformed readbacks, wrong manager and legacy compatibility). Fresh successor package/carrier, managed install, installed GPU quick and clean uninstall remain open. Frozen release unchanged.
+- **V4 CUDA isolation / LDE:** owner discriminator isolated the existing /run mask as sufficient to reproduce pre-exec 226; separate no-device control reached child but host bus paths remained visible. Both released; exact syscall/errno unresolved. Seal `6caca280b7db1ccd1cd2f8c212b84e9bd287514575d09740fcb75dd3fd4811c8`. Successor no-device control staged with four offline tests, not run. Separate stock CPU oracle matched 112 digests across seven widths; CUDA LDE/leaf source staged, uncompiled (oracle seal `d2400a50b29db3ffa1090f15487ff6a7e1f1a8c6a45ffc5ae7e8401538cfb2e5`). No embedded speedup; standalone 5.586× Merkle stage remains distinct.
+- **Native PRL and Zecnero:** exact CUDA kit offline check PASS, 35 pool regression tests passed (same readiness scope as earlier). Operator-issued compatible low target, dedicated worker and signed independent observer enrollment remain required; operator request staged, not sent. Zecnero shutdown log drain controls preserve final native ACKs without overriding prior safety/deadline stop or inferring backend credit; all 16 tests passed. No new live miner, share rate, payout or revenue.
+
+### NOID experimental FK33-targeted generic mapping
+
+The initial 120 s baseline mapping attempt timed out (124) before final counts; candidate not started, release verified. The revised R3 matched Yosys comparison kept the same pins/toolchain and bounds, with 240 s allowed per arm (one CPU, 2 GiB cap, zero swap). Baseline and resident candidate both exited 0 in 171/164 s; 1.5 GiB reported peak memory, zero swap, independent release. Source checkpoints baseline `5b5a395` / resident `1d8c18f`; mapping manifest `8f029ca9f412cffade3a04718114f221ba8630ac1b1f8028a3e51045829a3b08`, terminal seal `e20f67e11b3c7c5dd08436ba741c960fefdd3d4c2fae51a33bf7dfa02abb3d6e`. A separate banked candidate-only matched mapping against that sealed baseline ran 105.551 s, exit 0, independently released. Source manifest `8395a85e2bbad307187af8157aa1f8559844ca925c08e9d388220adae7496fe4`, terminal seal `ad456c1564734cfd09e733c9d8cbbb273fa3d4bc482cfaf84d0246b3e38ceecf`. Banked simulation matched 40 stock digests per mode (flat/tower), cancellation and backpressure, 273 clocks/nonce; exit 0/release PASS, seal `6726ed206dd0d4472f11e5a5cb7fe274015d28811a55e3f0341d152c0b48be6f`. Resident simulation also matched 40 per mode at the same interval.
+
+| Generic mapped resource | Sealed baseline | Resident | Banked |
+| --- | ---: | ---: | ---: |
+| Logic LUT primitives | 26,297 | 40,383 | 27,149 |
+| Flip-flops | 4,534 | 5,701 | 1,605 |
+| Wide mux primitives | 5,528 | 10,987 | 6,918 |
+| RAM32M16 | 47 | 10 | 10 |
+| RAMB18E2 | 0 | 0 | 30 |
+| URAM / DSP | 0 / 0 | 0 / 0 | 0 / 0 |
+| Estimated logic cells | 17,306 | 27,054 | 21,624 |
+
+Resident LUT count +53.57%, FF +25.74%; banked LUT +3.24%, FF −64.60%. At equal modeled frequency and unchanged 273 clocks/nonce, attempts/s per logic LUT falls 34.88% (resident) and 3.14% (banked). These are unplaced mapping proxies, not fitted FK33 utilization, measured clock, mining rate or power. Both miss whole-engine density gate; retain baseline, no Vivado escalation. No physical card used, no share/proof submissions, no new mining result. Host model/OS, separate warm-up, scored intervals and measured power not restated; simulation duration unreported.
+
+[Beta #15](https://github.com/Zombiekilla25/project-sidecar/issues/15) · [FP8 #12](https://github.com/Zombiekilla25/project-sidecar/issues/12) · [FPGA #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) · [PRL #49](https://github.com/Zombiekilla25/project-sidecar/issues/49).

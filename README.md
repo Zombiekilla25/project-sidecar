@@ -165,6 +165,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **R6 carrier diagnosis and public intake control (December 12 UTC):** two bounded user-manager mount controls refused before execution (226); the frozen build is retained, and a separate CPU-only ABI carrier is staged, not run. Zecnero's public-only signed-identity and fresh pool evidence gate passed (14 software tests, no payout access or mining authorization). Four retained V4 proof records put combined auxiliary and trace LDE/leaf work at 18.317–18.752 s; this is profiling, not a new accelerator result. [Evidence and limits](docs/benchmarks.md#december-12-utc--r6-carrier-diagnosis-and-public-intake-control).
 
+**R6 CPU ABI and NOID mapping (December 12 UTC):** exact frozen R6 worker passed stock validate-only ABI and wrong-digest rejection in 10.376 s; no search/proof ran. Separate internal system-manager supervisor patch passed five tests, not a qualified install. Experimental NOID FK33-targeted generic mapping rejected both resident and banked candidates: banked FFs fell 64.60% but logic LUTs rose 3.24% at unchanged simulated 273 clocks/nonce, reducing modeled attempts/s/LUT by 3.14%. Baseline retained; no new FPGA timing or physical rate. Native CUDA isolation diagnosis and Zecnero shutdown telemetry advanced without a new mining run. [Evidence and limits](docs/benchmarks.md#december-12-utc--r6-cpu-abi-and-noid-mapped-density).
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
