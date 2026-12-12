@@ -154,3 +154,15 @@ Exact proprietary source identities remain private. Warm-up, scored/active/full 
 | CPU target; no scored CPU work | Separate RandomX, official XMRig 6.26.0 pool-free 250K benchmark configuration | Binary provenance and config dry run PASS; 58 preceding offline platform tests; user-manager scope exited 218 before workload | Attended system-manager carrier qualification pending; no CPU mining rate, active/scored wall, watts, temperature or shares |
 
 Warm-up, full benchmark wall and measured system power unreported or not applicable. Historical proofs/recoveries are not new results. Exact proprietary source/artifact identities retained privately; generated measurement ledger unchanged.
+
+## December 12 UTC — physical PRL enrollment retest
+
+[Evidence and limits](../benchmarks.md#december-12-utc--physical-prl-enrollment-retest). Existing hardware only; no inventory additions.
+
+| Hardware / backend | Status and measured outcomes | Time and energy | Limits |
+| --- | --- | --- | --- |
+| RTX 3080 × 1, native current-PRL fixed diagnostic | GPU-only: 28,672 candidates, 2 verified GPU proof records; 221,578.26 candidates/s through verification | READY age 28.301 ms; 6.824 J GPU board over 0.135 s | No pool submissions; full campaign wall, active/warm-up, exact OS/build/CPU and temperature not restated |
+| RTX 3080 × 1 + FK33 × 1, native current-PRL USB/JTAG | Early/late joint: 28,672 GPU + 4,096 FPGA candidates each; 2 GPU proof records + 2 verified FPGA winner digests each; aggregate 140,065.42 / 138,230.21 candidates/s | GO-to-both-verified 233.948 / 237.054 ms; load-to-both-verified 3.718460 / 3.913103 s; GPU board 10.482 / 17.790 J over 0.246 / 0.241 s | Correctness and restoration PASS; end-to-end gate FAIL; no sustained rate, pool submissions, FPGA/system energy or PCIe qualification |
+| CPU target; XMRig 6.26.0 RandomX pool-free 250K | Retry exited 1, clean release, exact guard unknown; diagnostic successor 59 offline tests PASS | Unit wall 13.489 s; scored/active duration and completed work unknown | No successful CPU benchmark, measured rate, watts, temperature or shares; retry pending |
+
+Result manifest SHA-256 `9205336a5ebe432cb0f56b328ad668852fac20f265a0aabccdae399f97de8239`; private build and raw evidence retained by the worker. No modification to the generated historical measurement ledger; these three diagnostic arms are recorded in the readable ledger rather than mixing them with mining-rate rows.
