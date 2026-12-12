@@ -206,3 +206,17 @@ Exact proprietary source/artifact and raw evidence retained privately. OS, warm-
 | FK33 PCIe/V4 grind research | BLOCKED current endpoint residency/ABI; historical Gen1 x1 recovery review and timing hooks prepared | No new physical work | No FPGA or distributed proving gain |
 
 OS and CPU model not restated in this handoff; warm-up/scored windows, full R6/RandomX campaign wall time and whole-system watts not reported. No external share counts. Generated historical mining-rate ledger unchanged.
+
+## December 12 UTC — resident CUDA crossover and CPU controls
+
+[Evidence and limits](../benchmarks.md#december-12-utc--resident-cuda-crossover-and-cpu-controls). Existing hardware; no new device inventory.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| RTX 3080 × 1, native current-PRL CUDA/AVX2 preparation | PASS 64/64 stock checks | Median device-ready 1.134 ms host, 0.136 ms resident; final 32 °C, 340 W cap | Prep-only; no measured power |
+| RTX 3080 × 1, native current-PRL V3 resident search | PASS four arms × 32,768 candidates, four stock proofs verified each; release PASS | Resident pooled 781,502 candidates/s over 83.859 ms, warm host 281,375 over 116.457 ms; all-host 190,587 over 343.864 ms; shared setup 321.334 ms; full unit 11.667 s; final 33 °C, 340 W cap | Cold-start asymmetry, insufficient energy coverage, no pool shares |
+| CPU target, official Zecnero rx/zecnero2 full JIT/base pages, two lanes | Offline 250K checksum PASS; exit 0/release | 815.5 H/s over 306.547 s compute; 636.387 CPU s; peak 63 °C, 2.313 GiB, zero cgroup swap | No live mining, no whole-system power |
+| CPU target, Monero rx/0 full JIT/base pages, two lanes | 250K checksum PASS, carrier timeout/exit 1; release PASS | 935.8 H/s over 267.146 s compute; 558.994 CPU s; ~320 s exit prompt | Not qualified full-wall result; no live mining |
+| CPU proof worker, unsigned R6 exact stock controls | 120% and 200% both proof/negative control/release PASS; separate 200% install refused before Quick | 157.355/90.675 s proof; 186.669/107.461 s full unit; failed install 4.1 GiB peak, zero swap limit | Installed runtime not qualified; confirmed compiler drift, exact output cause unknown |
+
+OS/CPU model, separate warm-up, full CPU benchmark service wall, measured board/system watts not restated where applicable. Exact artifact pins and evidence seals in benchmark summary; generated historical mining-rate ledger unchanged. Windows, AMD and FK33 qualification unchanged.
