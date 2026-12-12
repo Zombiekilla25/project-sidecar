@@ -259,3 +259,15 @@ Exact OS/CPU models, measured board/system power and separate warm-up/scored dur
 | CUDA startup-only diagnostic | First trace stopped before CUDA; corrected trace reproduced listener refusal, exit 0 and release PASS | No kernel or proof; duration not reported | Isolation successor not executed; policy unchanged |
 
 Exact OS, CPU model/allocation, warm-up, full guarded unit walls and measured power not restated. No shares, new FK33, Windows, AMD or distributed qualification. Historical mining-rate ledger unchanged.
+
+## December 12 UTC — Zecnero mainnet intake and attended smoke controls
+
+[Evidence and limits](../benchmarks.md#december-12-utc--zecnero-mainnet-intake-and-attended-smoke-controls). Existing hardware, no new inventory count.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU, pinned Zecnero miner | Two network-denied configuration dry runs exit 0/release PASS; chain and payout intake verified in developer evidence | 90 s live scope staged, not executed | Owner payout authorization pending; no live shares or rate; historical offline benchmark unchanged |
+| CPU build worker, unsigned R6 | Attended smoke exit 1; original fixture reproduced one PID-limit hit; single-thread fixture exit 0/zero hits; release verified | Same 16 tasks, 25% CPU, 256 MiB for matched fixture | Smoke-only, corrected attended full smoke and installed runtime not qualified |
+| R9 no-device isolation control | Systemd setup FAIL (226), before child execution; release verified | No GPU or proof execution | Embedded acceleration not qualified |
+
+Exact CPU model, OS, active/full wall, warm-up and power not reported for these controls. No new measured mining throughput, GPU/FPGA/distributed hardware qualification or signed asset change.
