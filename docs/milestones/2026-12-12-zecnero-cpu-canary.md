@@ -12,4 +12,4 @@ On December 12, 2026, Project Sidecar completed an attended, bounded Zecnero mai
 | Time to dataset readiness | 12.236 s |
 | Peak sampled CPU temperature | 63 °C |
 
-The miner logged the full session and the run released its resources cleanly. Sidecar's CPU developer fee and the miner donation were both 0%. Independent worker accounting and payout credit remain unverified. The rate is a short live measurement on the tested host. Continuous operation and longer performance comparisons remain separate qualification steps.
+The miner logged the full session and the run released its resources cleanly. Sidecar's CPU developer fee and the miner donation were both 0%. A later read-only pool record corroborated activity for the same worker within the canary window. Payout credit remains unverified. The rate is a short live measurement on the tested host. Continuous operation and longer performance comparisons remain separate qualification steps.
