@@ -31,7 +31,7 @@ Use this reference only through a repository identity you trust. It is published
 
 Publication was a separate owner action after signature verification. The signed index retains its original `publication_authorized: false` field; the subsequent publication event did not modify those signed bytes.
 
-The signed verification index has the expiry above. A renewed index and signature will be needed before that deadline for continued release verification. This is release-verification maintenance, not a claim that already-installed software stops at that time.
+**December 13, 2026 status:** The published sequence-2 verification index expired at the time above. The original published assets retain their recorded digests; continued current release verification requires a separately authorized renewed index and signature. This notice does not claim that already-installed software stops at expiry. No renewed index, signature or replacement release is published as part of this documentation update.
 
 ### Exact public assets
 
