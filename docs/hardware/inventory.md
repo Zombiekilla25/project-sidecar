@@ -349,3 +349,13 @@ No additional device count, AMD, Windows or distributed throughput established.
 | CPU / RandomX stock-derived crossover | Compile-only exit 0, released | 14.115 s full unit | No scored CPU workload or displacement rate |
 
 Offline two-job replay 11/11 and warm suite 21/21; retained 28,672 eligible tiles, three proof identities, no new physical rollover. No new accepted/rejected/stale pool counts, hardware power or sustained active/scored windows. No new AMD, Windows or distributed-host result.
+
+## December 13 UTC — R6 installed RTX 3080 qualification
+
+[Evidence and limits](../benchmarks.md#december-13-utc--r6-installed-rtx-3080-qualification). Existing physical inventory unchanged; one card tested, not a new device count.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| One RTX 3080 / exact unsigned R6 native FP8 installed offline fixture; OS version and CPU not restated | PASS, exit 0; 200 attempts, one fresh wrapped proof independently verified, corrupted control refused; managed uninstall, empty final GPU roster, absent cgroup, five free locks | 0.715 s search; 129.121 s full invocation; existing 340 W cap preserved | No separate warm-up/scored or proof-only duration, measured watts/temperature, live shares or sustained rate reported; no public-pool or other hardware qualification |
+
+Exact archive SHA-256 `f5345b3a9ea1a4ccafea2534581aac4471bfc58bfe494b79ee81e64db285a1a8`. Prior installed CHECK failure preserved; superseded by the completed scoped run. No new AMD, Windows, FK33 or distributed-host benchmark. Nine package tests and release review readiness are software/maintainer gates, not hardware scores.
