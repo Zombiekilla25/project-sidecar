@@ -179,6 +179,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **RandomX arithmetic and finite-memory gate (December 13 UTC):** matched host RTL simulations and generic Yosys mapping qualified a packed divide/square-root ring (II 11 versus 55 serial; 1.57× ideal issue per mapped LUT). A further radix-4 simulation halved transfer latency to 28 clocks, II 10. However, finite stock-trace HBM replay with host/link/init costs reached only 145.69–145.71 modeled H/s at assumed 60-clock HBM latency; even the best uncharged case (147.70) misses the 160.08 H/s/card design gate. No fitted radix-4 or physical FPGA performance. Paired split/fused SM86 comparator compiled and scorer controls passed, but GPU execution remains held. [Evidence and limits](docs/benchmarks.md#december-13-utc--randomx-arithmetic-and-finite-memory-gate).
 
+**RandomX mapped resource gate and CUDA isolation (December 13 UTC):** matched generic radix-4 map uses 6,346 LUT vs 7,249 for radix-2, with simulated II 10 vs 11 (+25.65% ideal issue/LUT at equal clock). Causal replay models 147.981 H/s/card at assumed 60-clock HBM latency; eight-controller map plus three arithmetic rings gives a partial 41,465 LUT / 22,518 FF subtotal. Physical aperture is short and separate hot-bank inference failed before primitive verification; full fit, routed timing, actual power and FPGA throughput unqualified. Read-only CUDA isolation diagnostic passed; cleanup and device admission remain pending, new indexer ELF held after static acceptance failure. No new comparable mining result. [Evidence and limits](docs/benchmarks.md#december-13-utc--randomx-mapped-resource-gate-and-cuda-isolation).
+
 
 ## Development record
 

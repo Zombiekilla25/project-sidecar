@@ -383,3 +383,17 @@ No new measured FPGA, AMD, Windows, distributed-host or integrated CUDA performa
 | CPU compile worker / V4 split/fused SM86 comparator | Compile exit 0, split/fused symbols and runtime linkage verified, cleanup; four offline scorer controls plus three receipt-binding controls PASS | Compile/full wall, CPU/OS and power not restated; planned 16 alternating pairs per role not executed | No GPU access or measured device acceleration; isolation and device admission pending |
 
 No new measured AMD, Windows, distributed-host or physical FPGA benchmark. Historical graphic unchanged.
+
+## December 13 UTC — RandomX mapped resource gate and CUDA isolation
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-mapped-resource-gate-and-cuda-isolation). No new inventoried physical devices.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX v2 21-context causal replay and cache census | PASS, 590,306 ordered retirements, equal matched traffic; cache only 10/5,898 reuse | 4.189 s replay, 0.448 s census; hypothetical 200 MHz, 60/120 HBM clocks, charged model 147.981/115.107 H/s | No actual card, watts or pool counts; host model/OS and warm-up not restated |
+| CPU host / Yosys xcup radix-2 vs radix-4 | Both exit 0, 688 vectors, 7,249/6,346 LUT and 2,833/1,813 FF; released | 38.215 s GO to release; simulated transfer 56/28, II 11/10 | Not routed frequency or physical rate; no measured watts |
+| CPU host / AXI3 HBM and integrated context/arithmetic | Synthetic protocol PASS; 17 integrated ordered retirements; octant map PASS 22,427 LUT/17,079 FF/88 RAM32M16; hot-bank inference FAIL before primitive verification | 142 directed integration cycles; octant GO to release 18.111 s; other wall times not restated | Eight logical ports not physical qualification; capacity shortfall, hot-bank coverage and full fit open; no shares or watts |
+| CPU host / V4 SM86 qualification | Read-only OCI inspector exit 0; four fence controls PASS; new ELF static acceptance exit 1 held | Eight-second inspector; compile/warm/scored time and watts not restated | No GPU execution, cleanup or acceleration; earlier ELF retained |
+
+No new AMD, Windows, CPU mining, distributed-host or physical FPGA performance rows. Prior physical ledger and historical graphic unchanged.
+

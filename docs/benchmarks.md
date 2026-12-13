@@ -999,3 +999,43 @@ Three-station exact radix-4 RTL passed 688 vectors plus residual, rounding, hold
 At 60 clocks coloring cut full-channel refusals 78.7% with no meaningful throughput improvement. HBM replies accounted for 42.09% / 63.83% of no-progress context cycles in respective controls. Best uncharged rate 147.70 H/s remains below the 160.08 design gate. Charge includes initialization, host service and link serialization. Replay seal `726a2239a27089d77dedc1fa73240b2ff62d9f3b8b2c2de23690189779ab82eb`. Preserve radix-4 RTL; hold mapping escalation, Vivado and further coloring until a dependent request-to-reply latency improvement passes exact stock trace and finite queue controls. No physical FPGA was programmed or measured. Exact host CPU/OS, elapsed/warm/scored wall and watts not restated; no pool shares. Earlier conditional combined CPU+FPGA projections remain historical models, not validated rates.
 
 **V4 paired SM86 comparator:** guarded closed-device/no-network compile exit 0; split and fused symbols in SM86 cubins and CUDA runtime linkage verified; manager/cgroup release checked. Exact ELF SHA-256 `c7ed38b4a0dbd76933da109c33b6f66fc0dafbc63ad39667b4e0c87668a59617`; terminal seal `82fac138ce6452b94f275959b9dd1afa4b7112c761674114741555296a86aedb`. Host shim exact parity, partial work/absent custody refusal and four offline scorer controls passed. Planned same-context 1×256 trace / 3×256 auxiliary shapes, 16 alternating pairs per role, shared buffers/events, cold init separated, synchronized transfer-through-digest and device spans; not executed on GPU. Scorer binds exact ELF and post-compile receipt, refuses invocation replay; three focused controls passed, seal `e68435072cb5924ed25fa7c98032c4fa63157d4ad81f5ea97050080d87750ba8`. No GPU timing, hardware count, CPU/OS, compile duration or power restated. Authenticated no-device OCI residual read, isolation qualification and separate device admission remain required. No integrated acceleration claim. R6 review and native PRL operator target/enrollment gates unchanged; no new AMD, Windows or distributed-host result, no release/signature change. Source and sealed artifacts retained privately; this documentation review did not rerun hardware.
+
+## December 13 UTC — RandomX mapped resource gate and CUDA isolation
+
+Developer-reported results through 12:21 UTC, cross-checked against independently reviewed source-bound handoffs and retained commit records. All new RandomX results below are CPU-host simulation/replay or generic xcup mapping, not measured FK33 execution. Exact host hardware/OS and watts not restated. No pool shares or proofs.
+
+**Causal memory replay:** current-iteration dataset read advanced only at its derivable address boundary; 590,306 ordered retirements and matched payload traffic preserved. Host-only run exit 0 in 4.189 s; 21 contexts, hypothetical 200 MHz, host/link/init charged. Separate cancel control charges a discarded 64-byte payload and retains queue occupancy. No future-address oracle.
+
+| Assumed HBM latency | Control modeled H/s | Causal overlap modeled H/s | Modeled gain |
+| --- | ---: | ---: | ---: |
+| 60 clocks | 145.708 | 147.981 | 1.56% |
+| 120 clocks | 112.495 | 115.107 | 2.32% |
+
+Retain causal overlap; private-tail reuse census only 10/5,898 prior words (0.170%, exit 0 in 0.448 s), park that cache. Replay revision `311acdf6838478d72c494b8bbe6678237e08af17`, seal `2be49b1017282cf131751b53d3202c08ff71492a5dbe3a62744821b116b721ef`; census seal `745d500d94f6002f71458f187532b2a22f29cd14406462d8c320ddd76f01e3ea`. The original 160.08 H/s design point remains a planning reference, not a cooperative economic break-even threshold.
+
+**Matched radix-4 map:** lowered RTL passed 688 vectors and exact cancel/hold/reset controls. Both guarded Yosys xcup arms exit 0; 38.215 s from GO to terminal/release, three locks independently released. Exact retained radix-2 control reproduced.
+
+| Primitive | Transfer / II (simulated clocks) | Logic LUT | FDRE | CARRY4 | MUXF7–9 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Radix-2 | 56 / 11 | 7,249 | 2,833 | 255 | 437 |
+| Radix-4 | 28 / 10 | 6,346 | 1,813 | 555 | 1,315 |
+
+Both use zero DSP in this map. Radix-4 uses 12.46% fewer LUTs and 36.00% fewer FF; LUT×II falls 20.42%, equivalent to 25.65% higher ideal issue/LUT at equal clock and utilization. Carry and wide-mux growth may constrain routed frequency. No placed timing or board test. Source-bound map record `cb68dae7463991625d7c8bd5bf346aa8ef233dea`, seal `907c9cd0fd0b1ff641e362839f7627f39c7dcb6e542eb33c3f1c6c3fe9518007`.
+
+**Ordered HBM/context protocol:** standalone four-outstanding-read AXI3 RTL synthetic-peer simulation exit 0: 11 AR, four AW, four W, eight valid host retirements, ordered write/read fencing, cancel and malformed/late replies. Seal `0da772567cf1ef86ff1efa31da7c50f147ff49cb565e37ca80ac14e686e60bb9`. Standalone xcup map exit 0, released: 2,555 logic LUT, 2,134 FF, 11 RAM32M16, four carry, 50 wide mux; seal `442e2f0a9c6c45c759fcc690f6db570293ecdfb890cb86e03815e6a56accbc01`. Integrated eight-logical-channel Icarus fixture exit 0: eight simultaneous stock-derived dataset replies, tagged exact arithmetic, hot-context isolation, cold RAW, cancellation and late/idle poison controls; 17 retirements in 142 directed cycles. Synthetic peer and one-issue/four-retire-slot fixture, not stock VM hash execution. Revision `e346506d2174fe3b34c6bff7a5f5516786269416`, seal `b0095820257e20a5cfe6ffb7782f1bb77d5d820ba90bd408be5ec849dd1f2458`.
+
+Separate octant-only map exit 0, independently released, 18.111 s GO to terminal; shared top 1,763 logic LUT/7 FF, eight-controller hierarchy 22,427 logic LUT/17,079 FF/88 RAM32M16, 37 carry/603 wide mux. Delta versus eight standalone controllers 1,987 LUT (1,763 shared + 224 child remapping). Add three separately mapped radix-4 rings: partial component subtotal 41,465 logic LUT, 22,518 FF, 88 RAM32M16, 1,702 carry and 4,548 wide mux; not a full integrated map. Record `f5bc670a9a99e40c947ba57cb4b09015a1aa95fd`, seal `637aacdaba2457cc3cf020228eed8a589fe3a63cc6b0b9142a5200f38e3bfa38`. The dataset + 21 cold tails need 2,219,573,184 bytes before other state; eight 256 MiB physical windows total 2,147,483,648 bytes, short by 72,089,536 bytes. Eight logical ports require qualified larger physical aperture/interleave. Separate 86,016×64-bit byte-masked hot-bank inference **failed**, exit 1 before primitive techmap/structural verification (19 internal wrappers vs assertion of 21); neither is a mapped URAM count. Released; seal `5943fe451f49a166692c68cd73601495d2016634ca5864c8332b6462faf62172`. Verify retained row/byte coverage before a correction. Remaining FP/AES/VM, context/hot banks, CDC, fitted HBM/PCIe, full resource fit, timing and useful work remain open.
+
+**Conditional power gate:** derived from the already published physical CPU crossover with simulated FK workloads, no new physical measurement. At hypothetical 148 H/s/card, modeled gains holding the other CPU core at its control rate are 10.72–10.82% (one) and 21.48–21.84% (two). Conservative minimum H/s per card for equal system hashes/J across both matched comparisons:
+
+| Added total wall power | One card | Two cards |
+| ---: | ---: | ---: |
+| 5% | 89.95 | 59.15 |
+| 10% | 140.69 | 86.10 |
+| 15% | 191.43 | 113.05 |
+| 25% | 294.25 | 166.95 |
+
+Model revision `9d0644d0e4f3cb7c2ba473cc41c43be453c5e4bd`; actual incremental watts, cooling, accepted work, fitted rate and alternative workload economics unmeasured. No full Vivado/device escalation justified from these components alone.
+
+**V4 CUDA isolation:** attended read-only eight-second OCI inspector exit 0: one stable empty residual, no matching or unreadable process or device entry; original terminal inactive and cgroup absent independently confirmed. Four offline release-fence controls passed; empty runtime list alone insufficient when residual bytes remain. Scoped cleanup staged, not performed in the reviewed handoff. New shift/mask indexer CPU parity passed and NVCC produced ELF, but static acceptance exit 1 (capture limit and calls remained in both fused bodies); new ELF held. Prior paired ELF preserved; no GPU execution or timing. Isolation and device admission still required. No new R6 release, PRL operator enrollment, Windows/AMD or distributed-host qualification. No raw logs, device/host identifiers or private links published. This review did not rerun hardware.
+
