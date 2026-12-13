@@ -1134,3 +1134,48 @@ All successful prefix fixtures exited 0 and released. Retained evidence manifest
 
 CPU model/OS, full wall times outside the specified map, measured watts/temperature, mining warm-up/scored interval, proofs and shares not reported or inapplicable. Full resident VM and dataset gate, physical memory capacity, full-card mapping, fitted timing, real link, actual rate and power remain unqualified. The prior attended CUDA no-device diagnostic allocation expired without new execution evidence; fresh attended receipt, isolation and separate GPU admission remain necessary. No new physical PRL, FP8, Windows, AMD, distributed proof or release result. Historical graphic preserved; review of retained evidence did not rerun experiments.
 
+## December 13 UTC — RandomX resident stock bytecode image
+
+December 13, 15:23–16:21 UTC: One complete captured stock RandomX v2 program-0 decoded bytecode image retired in resident CPU-host RTL simulation: **384 instructions in 2,487 simulation clocks**. Four directed cases matched 1,104 full architectural banks and 78 accepted STORE effects in 7,688 total simulation clocks. Nine-bit PC crossed 255→256 and held at image-end PC384 without extra issue or wrap. Behavioral cold reads and masked AW-before-W write with stable data/strobes and matching B passed; error/cancel controls suppressed unpublished state. This is one bytecode image, not a full RandomX iteration, hash, mining rate or hardware result.
+
+The retained native oracle and CPU simulator fixtures progressively extend the same captured stock image. Counts are across each row's directed arms; prefixes overlap and must not be summed as independent work. Positive clocks measure open-to-stop, not wall time or fitted frequency. Successful runners exited 0. The final positive arm also checked cold reads at PCs288/308/367. Exact source and evidence manifest SHA-256 identifiers below retain provenance without exposing raw private logs or build availability.
+
+| Retained source revision | Newly joined scope and controls | Exact banks / accepted stores | All fixture clocks | Positive clocks / next stop |
+| --- | --- | ---: | ---: | --- |
+| `604ad349a31e198f1c8aad29e46c5ad5ceba6ca1` | PC14 FADD_M, PC15 branch; tagged signed conversion, three-clock add, error and cancel controls | 58 / 9 | 495 | 131 / PC16 |
+| `8904ecb553b075f972f6a8a7267eb4fbb795de77` | PC16 atomic ISWAP_R; both words and PC commit together, cancel and prior load error fenced | 47 / 7 | 390 | 132 / PC17 |
+| `68a5c8a1ce9d320be756f072f68a106799d8c03d` | PC17 FSUB_R, branch and cold IMUL_M through PC19; three-clock subtract, held cancel | 51 / 7 | 430 | 150 / PC20 |
+| `1d2ddb6e0aec143eee3838611c8349c8a084e24b` | PC20 IADD_M tagged hot reply; failed load/cancel fenced; prior fixture checked wrong fault PC, identical DUT on correction | 61 / 7 | 475 | 155 / PC21 |
+| `100fbc07d320fea374bf4c3f15c595dbf2ee3063` | PC21 direct FSQRT_R (28 clocks, no load), PC22 FADD_M; distinct divide phases; held/in-flight cancel | 65 / 7 | 611 | 207 / PC23 |
+| `d0ca45bf67d98258f1ef36e35b099f748cb1f053` | PC23 IADD_RS exact scale and displacement control, through PC29; held cancel | 53 / 5 | 513 | 271 / PC30 |
+| `5b48a261877db547390ffd249e741cbe6edd4566` | PC30 unsigned IMULH_R distinct from signed, PC31 ISUB_M; held cancel | 62 / 5 | 589 | 281 / PC32 |
+| `e48dbf2b18d4210898d020be09166e3af20a9f35` | PC32 IXOR_M through PC45; four arms, 12 modeled cold reads/replies, SLVERR and accepted-AR cancel drain; two fixture-only EOF/loader-width failures, identical DUT | 142 / 10 | 1,240 | 369 / PC46 |
+| `02cefe7b6e70478aa693ef8ee2a17820c0102349` | PC46 FMUL_R, frozen multiplier, three-clock return; three arms, stale/held/in-flight cancel checks | 139 / 12 | 1,179 | 378 / PC47 |
+| `ca4a22bd9cc90df56853ad2773808c4044803f46` | PC47 stock IMUL_RCP lowers to reciprocal low product, through PC55; three arms, held/pre-issue cancel, original precompile capture syntax refusal | 150 / 13 | 1,242 | 418 / PC56 |
+| `a2db55f6e039e20a66d6688cec247e29745f00bc` | PC56 atomic FSWAP_R through PC61; three arms, malformed descriptors and cancellation | 174 / 15 | 1,353 | 446 / PC62 |
+| `3f0747c09a9b252b5c6949271e5cd77b693d50ac` | PC62/68 INEG_R through PC112; three arms, seven-bit PC crossing, cancellation; two fixture path-score failures, identical DUT | 243 / 17 | 1,758 | 719 / PC113 |
+| `29418fdd35faad59620e99bda7e2746b6ededa23` | PC113 FSUB_M through PC146; four arms, eight-bit PC crossing, tagged error and cancels; two fixture failures (missing variables and error-payload expectation), identical DUT | 486 / 32 | 3,300 | 966 / PC147 |
+| `a5ef9586899da4e1900fbd53e29d849fad810cef` | PC147 IMULH_M through PC217; six arms, stock and separate synthetic high-bit control; cold load PC163 and masked cold STORE PC205; wrong tag, error, cancel, prior oracle immediate-rotate refusal | 953 / 72 | 6,568 | 1,449 / PC218 |
+| `41064c8d4be4de2027e7b7e1acee920c4e9570ed` | PC218 IROL_R through PC239; three arms, stock count20 and separate directed zero-count image, malformed descriptor/cancel controls, cold read and masked write | 676 / 52 | 5,008 | 1,600 / PC240 |
+| `c63c7d48cb90e8968c7d505f3cdde9139cd366c0` | PC240/248 ISMULH_M signed distinct from unsigned; four arms, nine-bit PC crosses 255→256; full captured decoded image retires, held image-end with no extra fetch/dispatch; correlated hot error and held/load cancel fenced | 1,104 / 78 | 7,688 | 2,487 / image-end PC384 |
+
+Manifest identifiers in the same order:
+
+- `604ad34`: `81b5fb32a112029026684fa29b0956d22e2ba144156e0d50d4db8d254532b2bb`
+- `8904ecb`: `3a53f53a7996e776dbf318046415169da5211fb6c168b6a548b713fb07d4990a`
+- `68a5c8a`: `e07ab500ef324b8b38c4850c9b45f64aaec331621e9a80b36720c076bb4099a5`
+- `1d2ddb6`: `d82ae2650d0dfd4b4069dc3d627f314d449aa8e01c0933cb2ca6eccdedd6cdab`
+- `100fbc0`: `b84eead86dd92bbb9318cbd17f3f7af9a643233e45638edc8911ddde45e77aa7`
+- `d0ca45b`: `90ecffc4081de952f76100e99950daf69e1a42397cc3ed3428e98b8bdcc42cb8`
+- `5b48a26`: `c29ca8d21f1bf8b9213b7e10a89211251f9441be831de9520c7ef630c05c6771`
+- `e48dbf2`: `11c28a7fc7c9040ec116a24a6ec0cf5b0d49638969ed5ca3d6bee125c305c340`
+- `02cefe7`: `afe3f3bb8e26425f66399d0f1b1a02e11b124537ff319ff7cf892b67dcf9c106`
+- `ca4a22b`: `2de94edadd1d1783ccfe05f2bf3fac764960ea049782014957aeef993e47f5d7`
+- `a2db55f`: `19fdbe89f42e1a8e951b1ae540a27f07ddaacb0bdc642146da62061e8beebc74`
+- `3f0747c`: `c1d45c30b260bf742cdf77982dfa331594004c1f8acedf9e6a7cc3943e318c22`
+- `29418fd`: `3d53074d632776ea69e7ca1e42ad4d616536d53b808014073a2a9853535d0f65`
+- `a5ef958`: `448bf7eaa47208da9c8bff6b7821a612da5131a1afc9d442b5ee98a7cef4ead6`
+- `41064c8`: `ed6b71e6fc8c4672d26e8bfb8bb4566f698330749c2f113fe9e352578f803dc5`
+- `c63c7d4`: `178a6cc09ddc5d43cab50f4527c8880917823c4f39f1e4502ae9b14cf762ca62`
+
+No DATASET join, scratchpad epilogue, repeated iteration, full hash, full-card mapping, fitted timing, physical HBM or FK33 device run established. CPU model/OS, wall time, mining warm-up/scored interval, watts, temperature, proof/share outcomes not reported or inapplicable. No new physical PRL, FP8, Windows, AMD or distributed-host qualification; historical graphic and signed releases unchanged. Review of retained developer/coordinator evidence and source handoffs did not independently rerun experiments.

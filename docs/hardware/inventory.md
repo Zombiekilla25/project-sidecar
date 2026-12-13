@@ -438,3 +438,12 @@ No measured watts, temperature, host model/OS, mining warm-up/scored period, sha
 
 CPU model/OS, watts, temperature, mining warm-up/scored duration, shares and proofs not reported/applicable to these scopes. No new physical FPGA, GPU, AMD, Windows or distributed-host benchmark. Historical graphic unchanged.
 
+## December 13 UTC — RandomX resident stock bytecode image
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-resident-stock-bytecode-image). No new physical inventory.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX v2 resident RTL with behavioral AXI peer | PASS one captured decoded image; 384 positive retirements, four cases, 1,104 exact banks, 78 accepted STORE effects; PC384 holds, error/cancel controls pass | 2,487 positive simulation clocks; 7,688 across four cases; wall time and power not reported | Not complete VM iteration, DATASET, hash, FPGA mapping, physical HBM or mining |
+
+No DATASET join, scratchpad epilogue, repeated iteration, full hash, full-card mapping, fitted timing, physical HBM or FK33 device run established. CPU model/OS, wall time, mining warm-up/scored interval, watts, temperature, proof/share outcomes not reported or inapplicable. No new physical PRL, FP8, Windows, AMD or distributed-host qualification; historical graphic and signed releases unchanged.
