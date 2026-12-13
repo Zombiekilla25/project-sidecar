@@ -474,3 +474,16 @@ Host model/OS, watts, temperature, warm-up/scored mining intervals, proof and sh
 | CPU host / SM86 compile/static and no-device OCI diagnostic | Compact ELF/cubins emitted, disassembly SIGSYS then static verifier refusal; compact variant parked. R2 exit 1 missing pids.max before GO, release confirmed; seven offline coverage checks pass | Full wall not restated | No GPU execution, isolation verdict or device admission |
 
 CPU model/OS, actual watts/temperature, active/full wall, mining warm-up/scored interval and proof/share outcomes not reported or inapplicable. No new physical GPU, AMD, Windows, CPU mining, distributed proving or FK33 benchmark.
+
+## December 13 UTC — RandomX full scratch and shared AES ingress
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-full-scratch-and-shared-aes-ingress). No new physical inventory.
+
+| Hardware / backend | Outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX v2 scratch/init/prologue RTL | Full 2 MiB stock match, 65,536 writes and ACKs; integrated first stock iteration 384 banks, 99 operations, 24 stores, four exit ACKs | Isolated fill about 111 s wall; integrated fill report 417,806 modeled clocks | Behavioral hot/cold memory, host stock metadata; no physical HBM |
+| CPU host / Yosys xcup shared ingress | Cast refusal, OOM at 2 GiB, then matched successful maps 23,072→11,608 LUT and 13,611→5,950 FF | Full replay identical 4,325,100,000 ps simulated time; mapping wall not restated | Ingress only, excludes scratch, HBM and VM; no routed clock or watts |
+| CPU host / stock RandomX v2 light oracle and host lowering | 12/12 official hashes; eight diagnostic frames, 3,072 descriptors; eight terminal CPU boundaries exact | Median light hash 168.11 ms; five cache seeds 1.542 s overall; full wall not restated | Not sustained mining or full RTL chain |
+| CPU host / HashAes1Rx4 RTL prefix finalizer | 64/64 output bytes match, negative controls pass; separate exact 2 MiB terminal CPU scratch | 12 clocks after final beat; full wall not restated | Full-length RTL finalizer not run; no FPGA hash |
+
+CPU model/OS, actual watts/temperature, warm-up/scored mining intervals and share/proof outcomes not reported or inapplicable. No new physical AMD, NVIDIA, Windows, distributed proving or FK33 mining qualification.
