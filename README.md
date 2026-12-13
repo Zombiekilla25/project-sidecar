@@ -169,6 +169,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **Zecnero live CPU follow-up (December 12 UTC):** corrected two-thread canary logged 830.9 H/s (10-second sample), 1 protocol acceptance and 0 rejects; independent pool worker activity corroborated. A subsequent intended 600 s run stopped after 119.351 s on host direct reclaim (+575 pages), with 7 protocol acceptances, 0 observed rejects and a final 979.0 H/s 10-second sample. Both released; payout credit and sustained qualification remain unverified. No matched performance gain. [Evidence and limits](docs/benchmarks.md#december-12-utc--zecnero-live-canary-and-sustained-guard-stop).
 
+**Cooperative PRL audit and R6 successor (December 13 UTC):** four retained matched GPU-only/GPU+FPGA pairs independently audited, equal 1,310,720 candidates and 160 stock-verified proofs per mode. +9.58% useful-window throughput (7.389 vs 6.744 s), but total custody/recovery/evidence wall 52.484 vs 416.910 s; no sustained or end-to-end mining gain, combined energy unknown. Unsigned R6 successor reproducibility pair and CPU ABI passed; build-free import/uninstall passed disposable fixture, actual managed install and installed GPU runtime pending. [Evidence and limits](docs/benchmarks.md#december-13-utc--cooperative-prl-audit-and-r6-successor).
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
