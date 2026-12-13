@@ -177,6 +177,9 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **RandomX host crossover and fused CUDA compile (December 13 UTC):** stock-digest-checked two-core CPU baseline 924.0/939.6 H/s; two simulated FK33 loads 914.7/931.8 H/s (1.01%/0.83% displacement), six 10 s arms, full 84.442 s. Conditional combined 1,189.12–1,206.25 H/s is a model, not physical FPGA performance. Paired native scheduler rejected on higher CPU cost per timely slot. Fused SM86 LDE/leaf compile-only passed; no GPU execution or new proof acceleration. [Evidence and limits](docs/benchmarks.md#december-13-utc--randomx-host-crossover-and-fused-cuda-compile).
 
+**RandomX arithmetic and finite-memory gate (December 13 UTC):** matched host RTL simulations and generic Yosys mapping qualified a packed divide/square-root ring (II 11 versus 55 serial; 1.57× ideal issue per mapped LUT). A further radix-4 simulation halved transfer latency to 28 clocks, II 10. However, finite stock-trace HBM replay with host/link/init costs reached only 145.69–145.71 modeled H/s at assumed 60-clock HBM latency; even the best uncharged case (147.70) misses the 160.08 H/s/card design gate. No fitted radix-4 or physical FPGA performance. Paired split/fused SM86 comparator compiled and scorer controls passed, but GPU execution remains held. [Evidence and limits](docs/benchmarks.md#december-13-utc--randomx-arithmetic-and-finite-memory-gate).
+
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:

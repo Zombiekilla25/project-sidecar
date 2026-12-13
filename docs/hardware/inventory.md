@@ -371,3 +371,15 @@ Exact archive SHA-256 `f5345b3a9ea1a4ccafea2534581aac4471bfc58bfe494b79ee81e64db
 | CPU compile worker / V4 fused SM86 LDE/leaf | Compile exit 0, three cubins, both fused symbols and runtime linkage verified, manager/cgroup release | Duration, CPU/OS, watts not restated | Compile-only, zero GPU execution; no physical acceleration |
 
 No new measured FPGA, AMD, Windows, distributed-host or integrated CUDA performance. Existing card inventory and performance graphic unchanged.
+
+## December 13 UTC — RandomX arithmetic and finite-memory gate
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-arithmetic-and-finite-memory-gate). Existing physical inventory unchanged.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| Host-only RandomX v2 Icarus / generic Yosys xcup primitive | 688 vectors per serial/ring arm PASS; first mapping frontend failure, corrected mapping both exit 0; serial/ring LUT 2,280/7,249, FF 795/2,833; three locks released | Simulated transfer 56 clocks, II 55/11; no wall/warm-up or power reported | CPU/OS not restated; no fitted clock, physical FPGA or shares |
+| Host-only RandomX radix-4 RTL and finite HBM replay | 688 vectors PASS; 21-context replay 1,536 samples / 590,306 ordered retirements retained in four arms; exit 0 | Simulated 28-clock transfer, II 10; assumed 200 MHz and 60/120 HBM clocks; charged 145.71/145.69 and 112.50/115.09 H/s modeled | No radix-4 mapping, actual card throughput, hardware watts, wall/warm-up or pool counts; misses 160.08 target |
+| CPU compile worker / V4 split/fused SM86 comparator | Compile exit 0, split/fused symbols and runtime linkage verified, cleanup; four offline scorer controls plus three receipt-binding controls PASS | Compile/full wall, CPU/OS and power not restated; planned 16 alternating pairs per role not executed | No GPU access or measured device acceleration; isolation and device admission pending |
+
+No new measured AMD, Windows, distributed-host or physical FPGA benchmark. Historical graphic unchanged.
