@@ -323,3 +323,15 @@ Exact host CPU model/OS, separate warm-up/scored durations and measured board/sy
 | CPU RTL simulation / NOID | Hybrid and cube-square stock parity, released; density gate missed | 273 clocks/nonce retained in simulation; no runtime restated | No fit, card or power measurements |
 
 No separate productive/scored duration, stale counts or measured system power reported for live CPU runs; no matched gain or new hardware count.
+
+## December 13 UTC — cooperative PRL audit and R6 successor
+
+[Evidence and limits](../benchmarks.md#december-13-utc--cooperative-prl-audit-and-r6-successor). Existing inventory unchanged; retained physical evidence audited, no new device run.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| GPU-only vs GPU+FPGA, native cooperative current-PRL diagnostic; exact models/count, OS and prototype build not restated | Four matched pairs (8 arms); 1,310,720 candidates and 160 independently verified stock proofs per mode; report and 102 inputs checked locally | GO→last proof 7.389 vs 6.744 s pooled, +9.58%; full evidence wall 52.484 vs 416.910 s; useful-bracket GPU board energy 640.434 vs 575.192 J | No new run, sustained mining or exact pool counts; FPGA/host/system energy, temperatures, warm-up and active-search wall not reported. Full evidence wall is not release timestamp. |
+| CPU build/ABI worker, exact unsigned R6 successor | Both builds exit success; 5 outputs match, release verified; 24 hash-locked deps; 17 regressions; positive/wrong-digest ABI PASS, exit 0/released; disposable managed import/uninstall fixture PASS | Durations, CPU model/OS, power not restated | No installed GPU or real system-manager installation qualification |
+| No-device V4 OCI / offline LDE-FRI scorer | Positive SIGABRT, PID 0/empty cgroup; negative not started; 3 tests PASS, 128 openings, 22,912 field evaluations | No runtime or power restated | No integrated CUDA or new physical rate |
+
+No additional device count, AMD, Windows or distributed throughput established.
