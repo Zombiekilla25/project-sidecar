@@ -335,3 +335,17 @@ No separate productive/scored duration, stale counts or measured system power re
 | No-device V4 OCI / offline LDE-FRI scorer | Positive SIGABRT, PID 0/empty cgroup; negative not started; 3 tests PASS, 128 openings, 22,912 field evaluations | No runtime or power restated | No integrated CUDA or new physical rate |
 
 No additional device count, AMD, Windows or distributed throughput established.
+
+## December 13 UTC — R6 managed installation and offline accelerator controls
+
+[Evidence and limits](../benchmarks.md#december-13-utc--r6-managed-installation-and-offline-accelerator-controls). Existing device inventory unchanged.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU worker / exact unsigned R6 successor | Actual no-device managed import, stock preflight, help and uninstall PASS; exit 0, seal verified, PID 0/cgroup absent; earlier predispatch refusal and two failed invocations retained | PASS 22.135 s full unit; failed units 0.123 s and 16.118 s | CPU/OS and power not restated; no GPU work |
+| One RTX 3080 / R6 installed qualification | Exact package imported; CHECK exit 2, overall exit 1/released; no quick or proof; scoped fix six tests PASS offline | Existing 340 W cap unchanged; wall and measured watts/temperature not restated | Blocked before GPU work; no installed GPU runtime score or pool work |
+| CPU / V4 LDE stock shadow and host ABI | 7 groups, 35 refusals, 128 openings and 128 corrupted-leaf refusals; separate C11 20,512 values/416 digests, ten negative controls; Rust/C 17,296 words/144 digests/128 openings, async four cases | Time/power not restated | CPU-only parity, no integrated CUDA, hardware/OS not restated |
+| CPU / current-PRL retained compact crossover | Five paired repeats, 6,144 ordered digests and three proof hashes per repeat; native AVX2 32.623 ms median vs local service 12.261 ms excluding transport/core | Archived FPGA core 56.755 ms at 155.556 MHz, six exchange intervals 191.580 ms including core; modeled serial sum 203.841 ms | No new FPGA run, model/OS/watts/warmup not reported; no matched overall improvement; warm PCIe held |
+| CPU / RandomX stock-derived crossover | Compile-only exit 0, released | 14.115 s full unit | No scored CPU workload or displacement rate |
+
+Offline two-job replay 11/11 and warm suite 21/21; retained 28,672 eligible tiles, three proof identities, no new physical rollover. No new accepted/rejected/stale pool counts, hardware power or sustained active/scored windows. No new AMD, Windows or distributed-host result.
