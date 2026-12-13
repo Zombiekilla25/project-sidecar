@@ -514,3 +514,17 @@ Host model/OS, watts, temperature, mining warm-up/scored intervals, proof/share 
 | CPU host / vendor URAM models and modeled AXI00 | Two 19-URAM banks, six behavioral siblings, 13 accepts/11 retires; high-aperture observer six beats/24 refusals; scoped tail three typed returns/two publications | Dual issue both arms 10 retirement clocks; other wall not reported | No physical high-aperture result; old low-block archive not a new run |
 
 Model/OS, measured watts/temp, mining warm-up/scored window, shares/proofs and active/full wall not reported or inapplicable. No new physical device qualification.
+
+
+## December 13 UTC — RandomX eight-bank context and shared keyed AES
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-eight-bank-context-and-shared-keyed-aes). No new physical inventory.
+
+| Hardware / backend | Outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX v2 modeled AXI00 and RTL | Stock tail/full bank match, four ACKs before commit; shared endpoint error/cancel and owner handoff pass; queue three writes/two ACKs both arms | Last input 41→6 clocks; final ACK 58→57, first route 24 both | Not physical HBM or safe full-dataset ID reuse |
+| CPU host / xcup component maps and keyed AES RTL | 42→16 DSP per VM; shared AES 14,844→9,658 LUT, 2,102→1,076 FF; exact two banks/four ACKs | 33→50 pair simulated clocks, 22-clock second owner wait; mapping wall not reported | Area/latency tradeoff; no mining rate |
+| CPU host / disjoint component inventory | 155,198/158,934 LUT, 133 RAM32M16 each; separate intake 4,123 LUT/1,407 FF | Mapping wall not restated | Not whole-card fit or two-owner intake |
+| CPU host / eight vendor-model URAM banks | 21 logical owners, 16 masked writes, 149 retires, two cancellations, 152 logical URAM instances | Compile 4.55 s, simulate 8.36 s; stage RSS 850,912/305,808 KiB | Physical routing, timing and complete stock vendor-model integration pending |
+
+Host model/OS, board/system watts, temperature, active/full wall except stated stages, mining warm-up/scored interval, proofs/shares not reported or inapplicable. No new hardware benchmark; R6 physical result remains the previously qualified one-RTX-3080 offline run, not a new measurement.
