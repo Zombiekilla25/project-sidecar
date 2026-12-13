@@ -680,3 +680,11 @@ Stock-derived five-instruction and dual-context RTL integer states match native,
 
 V4 exact empty OCI residual cleanup and independent absence check **PASS**; new no-device diagnostic staged, not run in reviewed evidence. Full isolation and separate physical CUDA admission remain. No R6 release, PRL enrollment, Windows, AMD, distributed-host or live qualification change. [Evidence and limits](benchmarks.md#december-13-utc--randomx-vendor-bank-and-stock-vm-context).
 
+## December 13 UTC — RandomX resident contexts and owner-local reads
+
+Packed FP add/sub generic size map exited 0 and released but **FAIL area screen** (4,136 versus 3,173 logic LUT); reduction required. Memory-word conversion and packed multiply matched stock (520 + 304 conversion checks, 784 multiply pairs / 1,568 words), shared queue 21 exact ordered retirements and two cancellations. Stock FP architectural writeback, CFROUND/FSQRT, MUL/FSQRT arbitration and FDIV_M load-to-writeback all passed bounded fixtures; multiply/shared resources and complete VM integration remain unqualified.
+
+Stock decoded CBRANCH and autonomous resident branch/integer-memory fetch **PASS**, including cancellation and already-accepted STORE side effect retained. Two independent resident stock contexts: 24 exact GPR retirements, six terminals, two drops, zero stale publication; initial checker census failure retained. Matched owner-local read A/B **PASS**: younger reply retirement 9→3 clocks live older read, 21→3 canceled older read; both arms 24 exact banks and barrier controls pass, nine added logical metadata bits, no payload added. First barrier checker refusal retained. Matched response/control cone frontend **PASS** with identical 52 ports and memory cuts; size-only run staged, not executed. Full-card mapping, physical memory and fitted timing, actual rate and power remain open.
+
+No new native PRL enrollment, physical CUDA, R6 release, Windows, AMD or distributed-host results. [Evidence and limits](benchmarks.md#december-13-utc--randomx-resident-contexts-and-owner-local-reads).
+
