@@ -528,3 +528,16 @@ Model/OS, measured watts/temp, mining warm-up/scored window, shares/proofs and a
 | CPU host / eight vendor-model URAM banks | 21 logical owners, 16 masked writes, 149 retires, two cancellations, 152 logical URAM instances | Compile 4.55 s, simulate 8.36 s; stage RSS 850,912/305,808 KiB | Physical routing, timing and complete stock vendor-model integration pending |
 
 Host model/OS, board/system watts, temperature, active/full wall except stated stages, mining warm-up/scored interval, proofs/shares not reported or inapplicable. No new hardware benchmark; R6 physical result remains the previously qualified one-RTX-3080 offline run, not a new measurement.
+
+
+## December 13 UTC — RandomX continuous vendor-bank execution and paired exits
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-continuous-vendor-bank-execution-and-paired-exits). No new physical inventory or hardware qualification.
+
+| Hardware/backend scope | Outcome | Duration | Limits |
+|---|---|---|---|
+| CPU host / stock RandomX v2 Icarus RTL, eight vendor hot-bank models | One continuous two-iteration session, 768 retirements, 198 scratch events, eight ACKs | VVP 55.39 s; fences 2,486 clocks each; exit clocks 2,538/2,554 | Modeled cold backing; one OPEN, no reseed; not physical FK33 |
+| CPU host / two logical RandomX v2 RTL contexts, same eight banks and modeled cold peer | Paired bytecode through stock epilogues; 768 retirements, eight typed ACKs, both exact banks | VVP 47.57 s; bytecode 3,302 clocks, exit stage 347 clocks | No scratch restore; two contexts not two devices; paired continuation open |
+| CPU host / stock reference helper | Both paired next-entry witnesses bound; missing lane independently matches 2,050 bits | Wall not restated | Reference only; no paired RTL continuation yet |
+
+Host model/OS, full-wall time beyond reported stages, measured watts and temperature not restated/not measured; mining warm-up/scored interval and share/proof counts inapplicable. No new physical HBM, fitted timing, actual H/s or efficiency. Historical hardware rows unchanged.
