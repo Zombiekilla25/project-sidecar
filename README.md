@@ -175,6 +175,8 @@ The Linux source beta is published. **These milestones track beta feedback and f
 
 **R6 installed RTX 3080 qualification (December 13 UTC):** exact unsigned successor passed the corrected actual managed installed offline quick, independent fresh wrapped-proof verification, corrupted-control refusal, uninstall and resource release; 200 attempts in 0.715 s search, 129.121 s full invocation. Nine package tests passed; reviewer ready for separate release review, not release approval. No new live mining, system-power measurement, signing or publication. [Evidence and limits](docs/benchmarks.md#december-13-utc--r6-installed-rtx-3080-qualification).
 
+**RandomX host crossover and fused CUDA compile (December 13 UTC):** stock-digest-checked two-core CPU baseline 924.0/939.6 H/s; two simulated FK33 loads 914.7/931.8 H/s (1.01%/0.83% displacement), six 10 s arms, full 84.442 s. Conditional combined 1,189.12–1,206.25 H/s is a model, not physical FPGA performance. Paired native scheduler rejected on higher CPU cost per timely slot. Fused SM86 LDE/leaf compile-only passed; no GPU execution or new proof acceleration. [Evidence and limits](docs/benchmarks.md#december-13-utc--randomx-host-crossover-and-fused-cuda-compile).
+
 ## Development record
 
 The homepage summarizes current readiness. Detailed measurements, earlier candidate checklists and dated engineering results are retained in the history:
