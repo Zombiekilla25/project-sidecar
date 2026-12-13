@@ -487,3 +487,16 @@ CPU model/OS, actual watts/temperature, active/full wall, mining warm-up/scored 
 | CPU host / HashAes1Rx4 RTL prefix finalizer | 64/64 output bytes match, negative controls pass; separate exact 2 MiB terminal CPU scratch | 12 clocks after final beat; full wall not restated | Full-length RTL finalizer not run; no FPGA hash |
 
 CPU model/OS, actual watts/temperature, warm-up/scored mining intervals and share/proof outcomes not reported or inapplicable. No new physical AMD, NVIDIA, Windows, distributed proving or FK33 mining qualification.
+
+## December 13 UTC — RandomX stock finalizer and dataset provisioning
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-stock-finalizer-and-dataset-provisioning). No new physical inventory.
+
+| Hardware / backend | Outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / stock RandomX v2 finalizer RTL | Exact 2 MiB CPU terminal scratch, 32,768 input beats, 64-byte output and recombined stock digest | 163,863 simulated clocks | CPU-generated input and prefix; not FPGA full hash |
+| CPU host / generic xcup maps | Two 85 s timeouts; successful VM/arithmetic and adapter maps; one-copy partial budget 65,166 LUT/30,786 FF/66 DSP | Map wall otherwise not reported | Excludes ninth channel, physical storage/shell/intake/finalization; no fit/timing |
+| CPU host / logical Overflow9, SQLite and behavioral AXI3 | Reduced 512 B, 128 B, 64 B, 1,024 B and 33,280 B scopes; exact native tail; scoped ACK/flush and revoke controls. Raw bridge 69 B/68 results; 64-ID exhaustion | Host wall not reported | Full manifest, full transfer, ID reuse and physical memory open |
+| CPU host / stock oracle and resident RTL | Seven seed matches; three-iteration terminal controls; native CPU 2,048-iteration predecessor and exact RTL successor entry | 196 clocks/seed; 7,675/7,632/7,634 terminal clocks; 12,917 entry clocks | CPU predecessor; no successor retirements or complete FPGA program |
+
+Host model/OS, watts, temperature, mining warm-up/scored intervals, proof/share counts not reported or inapplicable. No new physical AMD, NVIDIA, Windows, CPU mining, distributed proving or FK33 qualification.
