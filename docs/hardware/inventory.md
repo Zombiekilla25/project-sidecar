@@ -500,3 +500,17 @@ CPU model/OS, actual watts/temperature, warm-up/scored mining intervals and shar
 | CPU host / stock oracle and resident RTL | Seven seed matches; three-iteration terminal controls; native CPU 2,048-iteration predecessor and exact RTL successor entry | 196 clocks/seed; 7,675/7,632/7,634 terminal clocks; 12,917 entry clocks | CPU predecessor; no successor retirements or complete FPGA program |
 
 Host model/OS, watts, temperature, mining warm-up/scored intervals, proof/share counts not reported or inapplicable. No new physical AMD, NVIDIA, Windows, CPU mining, distributed proving or FK33 qualification.
+
+
+## December 13 UTC — RandomX resident overlap and shared arithmetic
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-resident-overlap-and-shared-arithmetic). No new physical inventory.
+
+| Hardware / backend | Outcomes | Time and telemetry | Limits |
+|---|---|---|---|
+| CPU host / RandomX v2 native-backed resident RTL | Program-1 two complete autonomous iterations, 768 retirements, 164 scratch ACKs, 38 bytecode stores, eight epilogue ACKs | 4,973 OPEN-to-terminal / 17,499 seed-to-terminal simulated clocks | CPU predecessor and behavioral sparse memory; no full hash |
+| CPU host / two-context shared RTL | 768 stock retirements per arm; 14 cold reads, 3 cold writes per arm in authentic cold fixture; cancellation parity | 60-cycle peer: 6,102→3,302; 120-cycle peer: 7,122→4,022 simulated clocks | Not physical H/s |
+| CPU host / generic xcup component maps | Shared add/sub 8,272→4,581 LUT, 1,028→584 FF; shared multiply 2,830→1,863 LUT, 1,232→686 FF, 48→24 DSP; integer product parity 1,706 trace records | Shared add/sub 3,302 retained clocks; multiply 3,362 clocks; integer common product unchanged | Partial boundaries, not fit or clock; integer map pending |
+| CPU host / vendor URAM models and modeled AXI00 | Two 19-URAM banks, six behavioral siblings, 13 accepts/11 retires; high-aperture observer six beats/24 refusals; scoped tail three typed returns/two publications | Dual issue both arms 10 retirement clocks; other wall not reported | No physical high-aperture result; old low-block archive not a new run |
+
+Model/OS, measured watts/temp, mining warm-up/scored window, shares/proofs and active/full wall not reported or inapplicable. No new physical device qualification.
