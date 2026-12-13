@@ -688,3 +688,9 @@ Stock decoded CBRANCH and autonomous resident branch/integer-memory fetch **PASS
 
 No new native PRL enrollment, physical CUDA, R6 release, Windows, AMD or distributed-host results. [Evidence and limits](benchmarks.md#december-13-utc--randomx-resident-contexts-and-owner-local-reads).
 
+## December 13 UTC — RandomX resident admission and stock instruction prefix
+
+Two-owner matched generic response/control size map **PASS** (3,706→3,218 logic LUT, 1,298→1,281 FF, MUXF increases 1,057→1,217, identical memory leaves). Four logical owners, 262,144 beat origins, 17 publications, five early, canceled oldest drains while peers publish **PASS**. Drain-gated replacement, sealed program and diagnostic frame admission **PASS**; nine stock banks, seven invalid frame offers stage none; initial timing checker refusal retained. Native diagnostic encoder matches captured bytes and 16 refusal controls; 256 samples/arm per block, local file-path median 10.2925→5.330 µs, equal-ready encode/copy 99→87 ns. Not physical transport performance.
+
+Detached dataset-ticket drain **PASS**, zero detached publications; native stock first-iteration oracle captures all 384 dynamic PC steps, 99 events, exact 64-byte dataset item and seven refusal controls. Resident RTL separately extends through PC13 with latest 50 full-bank matches, nine persistent accepted stores, 120 positive simulation clocks to explicit PC14 stop, 421 full fixture clocks; held/in-flight cancel and failed load pass. First testbench compile refusal retained. Full resident iteration, DATASET, four-owner mapping, complete resource fit, actual clock and power remain unqualified. No-device CUDA diagnostic receipt expired without execution; fresh attended receipt and separate admission still required. No new physical Windows, AMD, PRL, distributed or release qualification. [Evidence and limits](benchmarks.md#december-13-utc--randomx-resident-admission-and-stock-instruction-prefix).
+
