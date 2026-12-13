@@ -397,3 +397,17 @@ No new measured AMD, Windows, distributed-host or physical FPGA benchmark. Histo
 
 No new AMD, Windows, CPU mining, distributed-host or physical FPGA performance rows. Prior physical ledger and historical graphic unchanged.
 
+## December 13 UTC — RandomX vendor bank and stock VM context
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-vendor-bank-and-stock-vm-context). No new physical inventory or mining benchmark.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX hot-bank structural map and AMD UNISIM | Corrected one bank 19 URAM288; 102,144 mask/enable and 1,995 read/idle checks; vendor 21 pages/42 rows/168 masked updates PASS; outer exit 127 retained, sealed log predicates independently passed | 6.048 s GO to terminal; three locks released | No board, fitted timing, measured watts or pool work; eight-bank 152 URAM projection only |
+| CPU host / one mapped netlist lane plus seven behavioral context lanes | Compile PASS, watchdog STOP, no vendor verdict | 40 s envelope (not actual duration); full I/O PSI 0→6.34, released | No attribution, physical memory or context qualification |
+| CPU host / stock RandomX RTL and native oracle | Five-instruction and two-context stock states match; latter seven stock retirements, six contests and zero stale retirements; packed FP, FDIV operand path and CFROUND controls PASS | 1.403/1.339/1.401 s for dual-context/packed FP/FDIV; CFROUND integration 2.435 s; 28 clocks / II 10 simulated | Behavioral hot memory, synthetic peer; derivative not mapped; no physical rate |
+| CPU host / packed binary64 add/sub | 1,060 packed rows / 2,120 words, four rounding modes PASS, three simulated clocks / II 1 | 0.093 s wrapper; no mining warm-up/scored time | No mapped resource count, physical frequency, power or integrated memory-form conversion |
+| CPU host / V4 CUDA isolation | Attended exact empty residual removal and independent absence check exit 0; fresh no-device diagnostic staged | Duration not restated | No GPU execution; isolation and separate admission remain |
+
+CPU model/OS, measured watts/temperature, shares/proofs and mining warm-up/scored duration not restated or not applicable to these offline scopes. No new AMD, Windows, distributed-host or physical FK33/GPU result; historical graphic unchanged.
+
