@@ -447,3 +447,16 @@ CPU model/OS, watts, temperature, mining warm-up/scored duration, shares and pro
 | CPU host / RandomX v2 resident RTL with behavioral AXI peer | PASS one captured decoded image; 384 positive retirements, four cases, 1,104 exact banks, 78 accepted STORE effects; PC384 holds, error/cancel controls pass | 2,487 positive simulation clocks; 7,688 across four cases; wall time and power not reported | Not complete VM iteration, DATASET, hash, FPGA mapping, physical HBM or mining |
 
 No DATASET join, scratchpad epilogue, repeated iteration, full hash, full-card mapping, fitted timing, physical HBM or FK33 device run established. CPU model/OS, wall time, mining warm-up/scored interval, watts, temperature, proof/share outcomes not reported or inapplicable. No new physical PRL, FP8, Windows, AMD or distributed-host qualification; historical graphic and signed releases unchanged.
+
+## December 13 UTC — RandomX three resident iterations and CUDA diagnostic
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-three-resident-iterations-and-cuda-diagnostic). No new physical inventory.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX v2 resident RTL and behavioral AXI | Exact stock dataset claim/XOR PASS; 1,536 banks, 97 stores across fixture; demand vs causal EARLY 2,558→2,491 clocks at modeled 64-clock first beat | 10,643 total simulated clocks | Not physical HBM or mining rate |
+| CPU host / RandomX resident AES and scratch epilogue | Native AES software/instruction parity 16 rounds, 54 RTL round events; first initialized iteration exit PASS, 1,536 banks, 96 prior STOREs across four arms | 16 mixer clocks; 10,518 final epilogue fixture clocks | No mapping or board power |
+| CPU host / RandomX carried resident execution | Second and third initialized iterations through dataset and acknowledged scratch exit PASS; 384 instructions per positive image; third exit three arms, 1,152 banks and 297 scratch events; error/cancel drain PASS | Second prologue 26 clocks, second-bytecode held fence 2,491 clocks, second-exit fixture 15,660 clocks; third-exit full wall and clocks not reported | No fourth prologue, full loop/hash, timing, physical HBM or FK33 use |
+| CPU host / no-device CUDA isolation diagnostic | Actual attended run exit 1 before GO; no counters, probe output or verdict; independent release confirmed | 8.010 s full invocation | No GPU execution, no isolation qualification; offline correction pending |
+
+Host model/OS, watts, temperature, warm-up/scored mining intervals, proof and share counts not reported or inapplicable. No new physical AMD, NVIDIA, Windows, CPU mining, distributed proof or FPGA benchmark. Historical graphic and signed release preserved.
