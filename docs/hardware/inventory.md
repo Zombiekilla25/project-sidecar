@@ -460,3 +460,17 @@ No DATASET join, scratchpad epilogue, repeated iteration, full hash, full-card m
 | CPU host / no-device CUDA isolation diagnostic | Actual attended run exit 1 before GO; no counters, probe output or verdict; independent release confirmed | 8.010 s full invocation | No GPU execution, no isolation qualification; offline correction pending |
 
 Host model/OS, watts, temperature, warm-up/scored mining intervals, proof and share counts not reported or inapplicable. No new physical AMD, NVIDIA, Windows, CPU mining, distributed proof or FPGA benchmark. Historical graphic and signed release preserved.
+
+## December 13 UTC — RandomX digest-loaded jobs and scratch initialization
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-digest-loaded-jobs-and-scratch-initialization). No new physical inventory.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX v2 resident session RTL | One OPEN, three completed iterations; 3,456 exact banks across three arms; error/cancel preserve two exits | 7,675/7,632/7,634 modeled clocks | No fourth prologue or full hash |
+| CPU host / digest intake and independent stock RTL | 5,772-byte frame, eight SHA KATs; second independent image 384 banks, 91 scratch events, 26 stores; exact four-ACK exit, 1,152 banks across three arms | 11,622 receive + 120 digest + 385 seal clocks; second positive exit 2,666 clocks | No physical transport or resource map |
+| CPU host / sequential and canceled replacement RTL | 768 exact banks, two independent reseeded jobs, 128-case gate; negative frames preserve seal; actual modeled drain and duplicate-response poison controls | 2,547/2,672 OPEN-to-drain clocks; cancel terminal after 12 clocks | Not a program chain or device execution |
+| CPU host / stock AES scratch RTL | Two 1 KiB prefixes; 90 RAM checks, 101 stores/99 ACKs; separate four-line hot/cold boundary pass; cancel controls | First/last/completion 1/16/17 prefix; boundary positive 55 clocks | Not full 2 MiB fill or physical HBM |
+| CPU host / SM86 compile/static and no-device OCI diagnostic | Compact ELF/cubins emitted, disassembly SIGSYS then static verifier refusal; compact variant parked. R2 exit 1 missing pids.max before GO, release confirmed; seven offline coverage checks pass | Full wall not restated | No GPU execution, isolation verdict or device admission |
+
+CPU model/OS, actual watts/temperature, active/full wall, mining warm-up/scored interval and proof/share outcomes not reported or inapplicable. No new physical GPU, AMD, Windows, CPU mining, distributed proving or FK33 benchmark.
