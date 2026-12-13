@@ -411,3 +411,16 @@ No new AMD, Windows, CPU mining, distributed-host or physical FPGA performance r
 
 CPU model/OS, measured watts/temperature, shares/proofs and mining warm-up/scored duration not restated or not applicable to these offline scopes. No new AMD, Windows, distributed-host or physical FK33/GPU result; historical graphic unchanged.
 
+## December 13 UTC — RandomX resident contexts and owner-local reads
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-resident-contexts-and-owner-local-reads). No new physical inventory or mining measurement.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX packed FP xcup size map | 4,136 logic LUT / 514 FF / 128 CARRY4 / 2,212 MUXF; exit 0 but area screen FAIL (3,173 LUT) | Size only; clean release | No fitted frequency or power |
+| CPU host / stock FP and RTL simulation | 520 raw-word add/sub cases + 304 conversions, 784 multiply pairs / 1,568 words, 21 ordered shared FP retires, exact stock writebacks and selective cancellation PASS | Three/four simulated transfer clocks, II 1 for isolated paths; full-wall times not restated | Multiply/shared integration unmapped; no physical FPGA |
+| CPU host / stock control and resident logical memory RTL | Native branch trace 5,526 rows; resident branch six GPR matches; five-word integer/memory 14 matches; two contexts 24 matches, six terminals, two drops; cancel/drain PASS | 10/17, 24/36, 28/36 fresh/held simulation clocks respectively | Behavioral memory, retained witness, partial VM; no physical HBM |
+| CPU host / matched owner-local read RTL | Both arms 24 exact GPR banks and five additional barrier controls PASS; younger retirement 9→3 or 21→3 clocks; nine metadata bits, no payload added | Directed reply spacing 5/17 simulated clocks; full-wall not restated | Not a physical speedup; matched frontend map staged, no size result |
+
+No measured watts, temperature, host model/OS, mining warm-up/scored period, shares or proof outcomes reported/applicable to these offline scopes. No new physical FPGA, GPU, AMD, Windows or distributed-host qualification.
+
