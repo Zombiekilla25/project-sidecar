@@ -359,3 +359,15 @@ Offline two-job replay 11/11 and warm suite 21/21; retained 28,672 eligible tile
 | One RTX 3080 / exact unsigned R6 native FP8 installed offline fixture; OS version and CPU not restated | PASS, exit 0; 200 attempts, one fresh wrapped proof independently verified, corrupted control refused; managed uninstall, empty final GPU roster, absent cgroup, five free locks | 0.715 s search; 129.121 s full invocation; existing 340 W cap preserved | No separate warm-up/scored or proof-only duration, measured watts/temperature, live shares or sustained rate reported; no public-pool or other hardware qualification |
 
 Exact archive SHA-256 `f5345b3a9ea1a4ccafea2534581aac4471bfc58bfe494b79ee81e64db285a1a8`. Prior installed CHECK failure preserved; superseded by the completed scoped run. No new AMD, Windows, FK33 or distributed-host benchmark. Nine package tests and release review readiness are software/maintainer gates, not hardware scores.
+
+## December 13 UTC — RandomX host crossover and fused CUDA compile
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-host-crossover-and-fused-cuda-compile). No new inventory count.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| Two CPU hashing cores / stock-digest-checked RandomX v2, simulated local FK33 scheduler | PASS six arms in 0/1/2/2/1/0 simulated device order: 924.0/911.2/914.7/931.8/914.5/939.6 CPU H/s; one-card displacement 1.39–2.67%, two-card 0.83–1.01%; all 37 guards passed, released | Six 10 s useful arms, 60 s total, setup 11.609 s, full 84.442 s; CPU peak 58 °C, zero service swap/full PSI | CPU model/OS not restated, no separate warmup or measured watts, no pool work or physical FPGA. Timely-discounted combined projections 1,056.96–1,060.30 / 1,189.12–1,206.25 H/s are modeled only. |
+| One CPU core / paced real compiler no-VM local scheduler | 24 stock schedules × five oracle checks PASS; serial 2,018 vs paired 2,044 timely of 2,048 offered per mode; CPU per timely slot 105.591 vs 111.384 µs; serial retained | 64 warm / 512 scored ticks per arm at 1,280 Hz, four arms; actual full wall, power, CPU/OS not restated | No hashing, live shares or FPGA execution; no paired stock rerun |
+| CPU compile worker / V4 fused SM86 LDE/leaf | Compile exit 0, three cubins, both fused symbols and runtime linkage verified, manager/cgroup release | Duration, CPU/OS, watts not restated | Compile-only, zero GPU execution; no physical acceleration |
+
+No new measured FPGA, AMD, Windows, distributed-host or integrated CUDA performance. Existing card inventory and performance graphic unchanged.
