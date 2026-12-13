@@ -424,3 +424,17 @@ CPU model/OS, measured watts/temperature, shares/proofs and mining warm-up/score
 
 No measured watts, temperature, host model/OS, mining warm-up/scored period, shares or proof outcomes reported/applicable to these offline scopes. No new physical FPGA, GPU, AMD, Windows or distributed-host qualification.
 
+## December 13 UTC — RandomX resident admission and stock instruction prefix
+
+[Evidence and limits](../benchmarks.md#december-13-utc--randomx-resident-admission-and-stock-instruction-prefix). No new physical inventory.
+
+| Hardware / backend | Status and outcomes | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU host / RandomX matched two-owner generic size map | Both exit 0, 3,706/3,218 logic LUT, 1,298/1,281 FF, unchanged memory leaves; three locks released | 46.254 s GO to terminal | Not fitted frequency or complete VM map |
+| CPU host / four-owner logical memory and resident admission RTL | 262,144 beat origins; 17 publications, five early; replacement, frames, cancellation and barriers PASS; nine stock banks, seven invalid frame offers | Drain at cycles 14/20, replacement at 23; atomic image admission at 42 in 70-clock fixture; 733 captured bytes | No physical ports, devices or four-owner map |
+| One affined CPU / native diagnostic frame encoder | Three exact positive frames, paired output, 16 negative controls; initial compile refused, corrected exit 0 | 32 warmups per block; 256 samples/arm; local file median 10.2925/5.330 µs, ready-bank 99/87 ns; full runner wall not restated | Not production link or mining throughput |
+| CPU host / detached EARLY RTL and native stock light oracle | Three modeled requests/seven beats, zero detached publications; 384 dynamic native PC steps, 99 events, 64-byte item, seven negative controls | 34 simulated ticket clocks; native full wall not restated | Oracle separate from resident execution; no physical dataset claim |
+| CPU host / resident RandomX prefix RTL | PCs0–13 bounded PASS, 50 full-bank matches and nine persistent stores latest fixture; cancels and load error controls; prior syntax refusal retained | 120 clocks positive open-to-stop, 421 fixture clocks; 28-clock divide returns | Stops at PC14, no full iteration, physical HBM, fit or rate |
+
+CPU model/OS, watts, temperature, mining warm-up/scored duration, shares and proofs not reported/applicable to these scopes. No new physical FPGA, GPU, AMD, Windows or distributed-host benchmark. Historical graphic unchanged.
+
