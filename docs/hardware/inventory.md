@@ -554,3 +554,15 @@ Host model/OS, full-wall time beyond reported stages, measured watts and tempera
 | CPU host / stock native reference and two scoped RTL successor intakes | Two 5,944-byte images; 384 words and one held launch each; canceled partial image refused, peer completes | Full invocation wall not reported | No successor fetch/execution, full-length RTL hash or mining |
 
 Host model/OS, total wall outside stated stages, measured power/temperature not restated/not measured; mining warm-up/scored duration and proof/share counts inapplicable. Prior physical device measurements unchanged.
+
+## December 14 UTC — RandomX paired independent successor execution
+
+[Evidence and limits](../benchmarks.md#december-14-utc--randomx-paired-independent-successor-execution). No change to physical inventory or qualification.
+
+| Hardware/backend scope | Outcome | Duration | Limits |
+|---|---|---|---|
+| CPU host / stock RandomX v2 RTL, two logical successor contexts | Both native entry banks match; three modeled cold bursts and one vendor hot line; original scorer refusal retained and additive score passes | 45 simulated clocks | No bytecode in prologue fixture; no rerun for score correction |
+| CPU host / native stock reference | Missing successor witness: 384 retirements, 72 scratch accesses, 22 stores; second trace re-scored file-only | Full wall not reported | Native reference only; no dataset claim |
+| CPU host / RandomX v2 RTL shared vendor hot context and finite cold peer | 768 exact successor retirements, 146 hot commands, 138 hot and 11 cold rows | 2,832 simulated clocks | Scoped entry states, both PC384 fences; no dataset/exit, not physical FPGA throughput |
+
+Host model/OS and active/full wall not restated; warm-up/scored mining duration, proof/share counts inapplicable, power/temperature unmeasured. No new physical hardware qualification; existing device rows and historical performance graphic unchanged.
