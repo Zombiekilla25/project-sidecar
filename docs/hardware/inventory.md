@@ -566,3 +566,16 @@ Host model/OS, total wall outside stated stages, measured power/temperature not 
 | CPU host / RandomX v2 RTL shared vendor hot context and finite cold peer | 768 exact successor retirements, 146 hot commands, 138 hot and 11 cold rows | 2,832 simulated clocks | Scoped entry states, both PC384 fences; no dataset/exit, not physical FPGA throughput |
 
 Host model/OS and active/full wall not restated; warm-up/scored mining duration, proof/share counts inapplicable, power/temperature unmeasured. No new physical hardware qualification; existing device rows and historical performance graphic unchanged.
+
+## December 14 UTC — RandomX host verifier and compiler
+
+[Evidence and limits](../benchmarks.md#december-14-utc--randomx-host-verifier-and-compiler). No new physical device inventory or mining qualification.
+
+| Hardware/backend scope | Outcome | Duration and limits |
+|---|---|---|
+| CPU host / stock RandomX v2 reference and host verifier | 12/12 stock digests, wrong-digest and incremental/EOF controls pass; stalled producer inner exit 124, no stdout; producer exit 7 blocks publication | Offline fixtures, full wall not restated; no new sustained CPU H/s |
+| CPU host / C++ flat dependency-store compiler | 408 exact program comparisons, 16 ABBA arms; CPU 63.36→52.78 µs/program; paced 2,048/2,048 timely each, 95.520→87.494 µs/timely program | Per-program times, not full wall or physical transfer |
+| CPU host / Python SCP1 parser/cache and diagnostic CLI | 128 exact frames; 787 differential cases; one-shot CLI 32 exact frames and 20 refusal executions | Cold frame 1,634.06→1,288.12 µs CPU; CLI 45.777→47.702 ms CPU regression, original retained |
+| FK33 target / component sum and modeled replication | 144,443/148,179 mapped logic LUT subtotal; projected 164,297/168,033 with ingress and intakes | Not fitted, no card rate or timing |
+
+Host model/OS, physical CPU count for isolated tests and total invocation wall not restated; mining warm-up/scored duration, share/proof counts, measured watts and temperature unavailable or inapplicable. Prior hardware rows remain unchanged.
