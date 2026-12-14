@@ -541,3 +541,16 @@ Host model/OS, board/system watts, temperature, active/full wall except stated s
 | CPU host / stock reference helper | Both paired next-entry witnesses bound; missing lane independently matches 2,050 bits | Wall not restated | Reference only; no paired RTL continuation yet |
 
 Host model/OS, full-wall time beyond reported stages, measured watts and temperature not restated/not measured; mining warm-up/scored interval and share/proof counts inapplicable. No new physical HBM, fitted timing, actual H/s or efficiency. Historical hardware rows unchanged.
+
+
+## December 13–14 UTC — RandomX paired continuous iterations and shared seed intake
+
+[Evidence and limits](../benchmarks.md#december-1314-utc--randomx-paired-continuous-iterations-and-shared-seed-intake). No change to physical inventory or device qualification.
+
+| Hardware/backend scope | Outcome | Duration | Limits |
+|---|---|---|---|
+| CPU host / Icarus stock RandomX v2, two logical contexts and eight vendor-modeled banks | Two continuous iterations each, 1,536 exact retirements and 16 exit ACKs, 310 hot/39 cold final rows | VVP 82.05 s; continued exit 365 simulated clocks | One OPEN, no scratch restore; modeled cold memory, not two physical devices |
+| CPU host / RandomX v2 shared BLAKE2b RTL and generic xcup map | Three exact seed publications, two revoked out of five accepts; 25,324→14,569 LUTs, 8,532→4,349 FFs | 196 clocks/compression; two offers by clock 404; mapping wall not reported | Native CPU terminal witnesses, harness-supplied full-count authority; no physical fit/timing |
+| CPU host / stock native reference and two scoped RTL successor intakes | Two 5,944-byte images; 384 words and one held launch each; canceled partial image refused, peer completes | Full invocation wall not reported | No successor fetch/execution, full-length RTL hash or mining |
+
+Host model/OS, total wall outside stated stages, measured power/temperature not restated/not measured; mining warm-up/scored duration and proof/share counts inapplicable. Prior physical device measurements unchanged.
