@@ -30,7 +30,9 @@ Use the named release asset `sidecar-1.3.6-rc6i-r3g2-v3-source.tar.gz` and its a
 
 ## Current status — December 13, 2026
 
-### Latest development highlights — December 8–14 UTC
+### Latest development highlights — December 8–19 UTC
+
+**December 19 RandomX/ZMR routed digest diagnostic:** Vivado 2026.1 completed production-target leaf place and route at a 5.000 ns constraint. Matched logic LUTs 4,744→4,477 (5.63% less), FFs 6,434→6,429; setup slack +0.576→+0.402 ns, hold/pulse slack unchanged. Both report zero failing endpoints. Intentional epoch-census refusal (exit 1) remains; no per-cell connectivity/timing qualification, full-card fit or measured mining acceleration. [Evidence and limits](docs/benchmarks.md#december-19-utc--randomxzmr-routed-digest-leaf-diagnostic).
 
 **December 14 RandomX/ZMR host milestone:** Offline stock verifier accepts all 12 reference digests and refuses substituted, incomplete and stale work; stalled producer is reaped with zero published output. Matched flat dependency-store C++ compiler reduces median CPU/program 63.36→52.78 µs across 16 ABBA arms (16.70% lower); paced local mailbox 95.520→87.494 µs/timely program with 2,048/2,048 timely each. Separate Python parser improves cold-frame CPU 21.17%, but full one-shot CLI regresses; retain original. No new physical mining performance, successor-exit qualification, full RTL hash or device fit. [Evidence and limits](docs/benchmarks.md#december-14-utc--randomx-host-verifier-and-compiler).
 
