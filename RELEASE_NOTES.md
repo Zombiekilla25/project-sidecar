@@ -1,8 +1,13 @@
 # Release status
 
-**The first Linux source beta is published.** [Download the release](https://github.com/Zombiekilla25/project-sidecar/releases/tag/1.3.6-rc6i-r3g2-linux-alpha-source-candidate) and follow its [installation and verification guide](https://github.com/Zombiekilla25/project-sidecar/releases/download/1.3.6-rc6i-r3g2-linux-alpha-source-candidate/INSTALL_LINUX_V3.md). GitHub records publication at `2026-12-06T12:01:04Z` (07:01 AM Eastern).
+> [!WARNING]
+> The sequence-2 release index expired on December 13, 2026. Wait for a renewed, verified index before installing. Keep signature and expiration checks enabled. See the [verification notice](docs/release-verification.md).
 
-The published archive `6db8ec9d887ac5e9f7bd629e406c9f630350b0475da6c0044c1b010177d5879b` has affirmative maintainer technical and source-only redistribution decisions, a verified detached signature, and a sequence-2 index. The final seven payload files match the public checksum list; its independently recorded SHA-256 also binds the checksum-list asset itself. See the [official verification notice](docs/release-verification.md) for the exact policy, signer and eight asset identities.
+## December 6, 2026 · Linux source beta
+
+See the [published prerelease](https://github.com/Zombiekilla25/project-sidecar/releases/tag/1.3.6-rc6i-r3g2-linux-alpha-source-candidate) and its [original installation and verification guide](https://github.com/Zombiekilla25/project-sidecar/releases/download/1.3.6-rc6i-r3g2-linux-alpha-source-candidate/INSTALL_LINUX_V3.md). GitHub records publication at `2026-12-06T12:01:04Z` (07:01 AM Eastern).
+
+The published archive `6db8ec9d887ac5e9f7bd629e406c9f630350b0475da6c0044c1b010177d5879b` has affirmative maintainer technical and source-only redistribution decisions, a detached signature verified at publication, and a sequence-2 index. The final seven payload files match the public checksum list; its independently recorded SHA-256 also binds the checksum-list asset itself. See the [official verification notice](docs/release-verification.md) for the exact policy, signer and eight asset identities.
 
 R4's two-root builds, CPU ABI, clean-user installation/setup, installed offline quick, independent proof verification, corrupted-proof rejection and managed uninstall remain evidence for that original R4 archive. The distribution candidate changes one audit test and two outer checksum records. The maintainer has accepted the documented applicability of R4 evidence to unchanged components, together with the successor's focused source and audit checks. No new native build or physical run of the sanitized archive is claimed.
 
@@ -10,7 +15,7 @@ The initial distribution is source-only for Ubuntu 24.04 x86-64 under the pinned
 
 The owner published the exact verified set of eight assets. A subsequent GitHub API read confirmed all eight uploads and their expected SHA-256 digests, the reviewed release tag target, and public prerelease status. The signed asset files are unchanged by this repository documentation update. The separately finalized release-note asset has SHA-256 `9104c8ba89176f81c177b12da2d8b1af6d00d22a34d72fd1870424e0c18fbb3a`; this repository status page is not that asset.
 
-See the [publication record](docs/run-logs/2026-12-06-linux-source-beta-release.md), [current README](README.md), [qualification history](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md), and [Linux beta milestone #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+See the [publication record](docs/run-logs/2026-12-06-linux-source-beta-release.md), [current README](README.md), [qualification history](docs/run-logs/2026-12-06-linux-beta-r4-qualification.md), and [public roadmap](ROADMAP.md).
 
 ## Historical documentation milestone
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project roadmap
+    url: https://github.com/Zombiekilla25/project-sidecar/blob/main/ROADMAP.md
+    about: Check the current status of planned features and hardware support.
+  - name: Private security reporting
+    url: https://github.com/Zombiekilla25/project-sidecar/blob/main/SECURITY.md
+    about: Read the private reporting instructions before sharing sensitive details.

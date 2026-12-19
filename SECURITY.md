@@ -2,7 +2,7 @@
 
 ## Project status
 
-Project Sidecar is under active development and has no approved public beta download yet. Network discovery, distributed workers, remote management, and external workload execution are not generally available. Documentation of these plans is not evidence that they are implemented or secure.
+Project Sidecar published a Linux source prerelease on December 6, 2026. Its signed index expired December 13. Wait for an update to the [verification notice](docs/release-verification.md) before installing. Network discovery, distributed workers, remote management, and external workload execution are not generally available. Documentation of these plans is not evidence that they are implemented or secure.
 
 ## Reporting a vulnerability
 

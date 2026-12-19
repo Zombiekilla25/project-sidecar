@@ -2,6 +2,16 @@
 
 Project changes are recorded here when prepared for public release. This file does not itself announce a published release.
 
+## December 19, 2026 · Project updates
+
+- Published a [roadmap](ROADMAP.md) covering the seven development tracks. Public issues now focus on bug reports and feature requests.
+- Checked GitHub’s metadata for all eight release assets against the [verification record](docs/release-verification.md). The recorded checksums match. The signed index expired on December 13 and still requires renewal.
+- Documented [ZMR digest routing results](docs/benchmarks.md#december-19-utc--randomxzmr-routed-digest-leaf-diagnostic) for an individual component.
+
+## December 6, 2026 · Linux source beta
+
+- Published the first [Pearl FP8 Testnet2 source beta](docs/run-logs/2026-12-06-linux-source-beta-release.md) for Ubuntu 24.04 x86-64.
+
 ## Unreleased — 2026-12-05
 
 - Add the [retained RTX 3080 performance baseline and hashrate methodology](docs/benchmarks.md), clearly separating historical observations, validated unit definitions and the pending corrected-beta measurement.

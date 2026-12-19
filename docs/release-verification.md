@@ -1,10 +1,13 @@
 # Project Sidecar release verification
 
+> [!WARNING]
+> **Verification expired.** The following values document the December 6 release. Wait for a renewed signed index before installing. Keep all verification checks enabled.
+
 **Published:** December 6, 2026  
 **Maintainer:** `Zombiekilla25`  
 **Official release location:** https://github.com/Zombiekilla25/project-sidecar/releases
 
-This owner-designated repository notice publishes the V3 trust-policy digest, signing fingerprint and finalized candidate checksums separately from the release downloads. The source-only beta passed full detached-index V3 verification and was published at `2026-12-06T12:01:04Z`. **[Download the published beta](https://github.com/Zombiekilla25/project-sidecar/releases/tag/1.3.6-rc6i-r3g2-linux-alpha-source-candidate).** GitHub reports all eight listed assets uploaded with matching digests.
+This owner-designated repository notice publishes the V3 trust-policy digest, signing fingerprint and finalized candidate checksums separately from the release downloads. The source-only beta passed full detached-index V3 verification and was published at `2026-12-06T12:01:04Z`. **[View the original prerelease](https://github.com/Zombiekilla25/project-sidecar/releases/tag/1.3.6-rc6i-r3g2-linux-alpha-source-candidate).** GitHub reports all eight listed assets uploaded with matching digests.
 
 ## Trust policy and signing identity
 
@@ -27,7 +30,7 @@ Use this reference only through a repository identity you trust. It is published
 - **Index expires:** `2026-12-13T11:23:57Z` (December 13, 2026, at 6:23:57 AM Eastern).
 - **Technical decision:** `QUALIFIED`, retaining the documented evidence limitations.
 - **Redistribution decision:** `CLEARED_FOR_SOURCE_ONLY`, with no unresolved exceptions in the maintainer's record and no native payloads included.
-- **Verification result:** `PASS_DETACHED_INDEX_V3_VERIFICATION`.
+- **Verification at publication:** `PASS_DETACHED_INDEX_V3_VERIFICATION`.
 
 Publication was a separate owner action after signature verification. The signed index retains its original `publication_authorized: false` field; the subsequent publication event did not modify those signed bytes.
 
