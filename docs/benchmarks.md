@@ -1396,3 +1396,19 @@ The 16-arm and paced measurements are per-program CPU/wall metrics, not full inv
 Planning only (revisions `8d07062e13e1eeb5bb9a418ca2edbe7f388884c0` and `117f8e39df5f638ab0733163a0b071adc37a07e4`): measured component sums for two logical contexts after shared seed reduction are 144,443 / 148,179 logic LUTs and 108 / 56 DSPs (original / common integer products), 69,036 FF and 133 RAM32M16 each. Adding one ingress and two proportionally replicated private intakes projects 164,297 / 168,033 logic LUTs and 77,800 FF, with separate LUTRAM and 152 logical vendor-model URAM instances; no whole-card fit, composed top or timing. Existing six ten-second CPU crossover arms are historical, not a new result. At assumed 200 MHz, modeled 115–148 timely H/s/card and previously measured simulated mailbox timeliness give conservative one-card gains 7.47–10.82%, two-card 15.36–21.84%; actual card H/s, wall power, transport, setup and full-hash custody unverified. These are scenario estimates, not a benchmark or a graphic replacement.
 
 Full continuous 16,384 stock iteration commits across eight programs, same-job finalizer and official raw hash, licensed exact-device build, routed HBM/CDC and reset/drain, independent dataset readback, compatible return image and admitted physical canary remain open. No signed release changes; R6 decisions remain pending.
+
+
+## December 19 UTC — RandomX/ZMR routed digest leaf diagnostic
+
+Vivado 2026.1 completed production-FK33-target place and route for the optimized RandomX v2/ZMR digest leaf, build `d3dd18b7`, at the same 5.000 ns (200 MHz constraint) as the qualified baseline identified as engineering record 1606. The retained engineering handoff at 00:56 UTC reports independent release verification (record 4264), all 17 released reports verified and archived, and an independent comparison (record 4268). This is a report-level engineering result, not a successful qualification run. The full source revision, individual report digests, exact host model/OS and active/full implementation wall times were not supplied in the handoff; raw reports remain private. No experiment was repeated for this documentation update.
+
+| Routed leaf metric | Baseline | Optimized diagnostic | Change |
+| --- | ---: | ---: | ---: |
+| Logic LUTs | 4,744 | 4,477 | −267 (−5.63%) |
+| FFs | 6,434 | 6,429 | −5 (−0.08%) |
+| Worst setup slack | +0.576 ns | +0.402 ns | −0.174 ns |
+| Worst hold slack | +0.020 ns | +0.020 ns | unchanged |
+| Worst pulse-width slack | +2.225 ns | +2.225 ns | unchanged |
+| Failing endpoints | 0 | 0 | unchanged |
+
+The intentional epoch-census refusal produced native and manager exit 1; the mapped history-cell inventory stopped before per-cell connectivity and timing could be verified. Positive reported slack at the specified constraint is not a new frequency maximum or a whole-design timing/CDC pass. Source-only connectivity census began (record 4271); no completion is claimed. Full RTL hash, full card fit, physical HBM, exact ES1 compatibility and physical canary remain unqualified. No physical device run/count, mining warm-up/scored interval, proof/share outcomes, measured rate, board/system watts or temperature were reported or applicable. No new mining benchmark, performance graphic change, signed release or tag change.
