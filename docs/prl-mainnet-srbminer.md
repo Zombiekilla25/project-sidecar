@@ -1,5 +1,8 @@
 # Pearl mainnet with SRBMiner
 
+> [!WARNING]
+> The sequence-2 release index expired on December 13, 2026. Wait for a renewed, verified index before installing. Keep signature and expiration checks enabled. See the [verification notice](release-verification.md).
+
 This successor adds `prl-mainnet` to the released Sidecar source CLI. It uses PearlHash through a separately installed official [SRBMiner-MULTI 3.9.3](https://github.com/doktor83/SRBMiner-Multi/releases/tag/3.9.3) executable. The backend charges 2%, and pool fees depend on the operator. The first implementation targets Ubuntu 24.04 x86-64 and one NVIDIA SM 8.6 GPU with CPU mining disabled. The existing native workflow is available as `sidecar fp8-testnet2`. Pearl mainnet’s FP8 activation remains unset in the [chain parameters](https://github.com/pearl-research-labs/pearl/blob/master/node/chaincfg/params.go).
 
 ## Apply to the published source

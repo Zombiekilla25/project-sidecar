@@ -4,6 +4,8 @@ Project Sidecar keeps two different classes of records.
 
 ## Public GitHub record
 
+Use [public issues](https://github.com/Zombiekilla25/project-sidecar/issues/new/choose) for community bug reports and feature requests. Keep internal assignments, diagnostic chatter and routine handoffs in the private engineering tracker. Summarize changes to supported features and next milestones on the [public roadmap](../ROADMAP.md).
+
 GitHub should contain concise, sanitized engineering history:
 
 - milestone summaries;

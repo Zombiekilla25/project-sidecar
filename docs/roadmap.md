@@ -1,10 +1,10 @@
 # Product and engineering roadmap
 
-See [the founding vision](vision.md) for the long-term product direction and product principles. This roadmap separates the Linux beta from post-beta platform work.
+For the latest status, see the [public roadmap](../ROADMAP.md). See [the founding vision](vision.md) for the long-term product direction and product principles. This roadmap separates the Linux beta from post-beta platform work.
 
 ## P0 — First Linux Pearl beta
 
-Status: ACTIVE — clean-user testing exposed Cargo-directory-dependent Rust build outputs. The targeted correction and corrected-package qualification remain open; no public miner download is available. See the [December 5 diagnostic summary](run-logs/2026-12-05-linux-beta-reproducibility.md).
+The [first Linux source beta](run-logs/2026-12-06-linux-source-beta-release.md) shipped on December 6, 2026 after the team addressed the [reproducibility issue](run-logs/2026-12-05-linux-beta-reproducibility.md). The signed index expired December 13. Wait for [renewed verification](release-verification.md) before installing. The requirements below also guide successor releases.
 
 - Ubuntu 24.04 x86-64, with installation, configuration, monitoring, start/stop, recovery, and clean removal documented and qualified.
 - Qualify GPU mining and CPU-assisted proving on the exact release artifact. List only individually qualified NVIDIA RTX 30-series models.
@@ -14,7 +14,7 @@ Status: ACTIVE — clean-user testing exposed Cargo-directory-dependent Rust bui
 
 Public-pool acceptance is tracked separately and is not a substitute for private Testnet2 qualification. Windows, HiveOS, RabidOS, AMD, distributed acceleration, and FPGA support do not block this first beta.
 
-The corrected release candidate remains unavailable until its package-specific qualification and applicable release requirements are satisfied. Earlier artifact-specific evidence retains its original scope. See [beta qualification issue #15](https://github.com/Zombiekilla25/project-sidecar/issues/15).
+A successor needs its own hardware, installation and redistribution evidence. See the [release status](../RELEASE_NOTES.md).
 
 ## Post-beta sequence
 
@@ -40,7 +40,7 @@ Define trust boundaries, assets, adversaries, protocol requirements, workload is
 
 Develop opt-in local-network discovery, explicit secure enrollment, capability inventory, cooperative scheduling, bounded queues, stale-work rejection, fallback, and recovery. Discovery alone grants no permission. Cross-machine execution is enabled only for authenticated enrolled workers and independently verified results.
 
-- Authenticated distributed proving: [issue #13](https://github.com/Zombiekilla25/project-sidecar/issues/13).
+- See the [distributed proving milestones](../ROADMAP.md#hardware-and-platforms) for the current qualification plan.
 - Historical cluster discovery/scheduling proposal: [issue #14](https://github.com/Zombiekilla25/project-sidecar/issues/14), currently closed with unchecked acceptance items. Treat it as a prior requirements record; reconcile its tracking status before scheduling implementation.
 
 ### 6. Add monitoring and controlled management
@@ -51,7 +51,7 @@ Build browser-based cluster monitoring for enrolled devices, capabilities, healt
 
 ### 7. Advance FPGA and specialized compute
 
-Continue reusable FPGA infrastructure, mining acceleration, AI inference feasibility, and PCIe/HBM integration separately from the Linux beta. Qualify software-reference parity, resource use, routed timing, recovery, and end-to-end verified benefit before making performance claims. The detailed accelerator milestone is [issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4).
+Continue reusable FPGA infrastructure, mining acceleration, AI inference feasibility, and PCIe/HBM integration separately from the Linux beta. Qualify software-reference parity, resource use, routed timing, recovery, and end-to-end verified benefit before making performance claims. See the [accelerator roadmap](../ROADMAP.md#hardware-and-platforms) for current milestones.
 
 ### 8. Future multi-algorithm mining and acceleration
 
@@ -85,7 +85,7 @@ These settings are comparison inputs, not recommended defaults, validated profil
 
 ## Historical FK33 implementation phases
 
-The following phase list preserves earlier accelerator milestone records. Its PASS and READY labels describe the listed work at that time, not current physical deployment readiness or engineering-sample entitlement. In particular, Phase 2 readiness covers offline implementation; its one-card hardware canary remains a separate qualification step. Consult [FPGA issue #4](https://github.com/Zombiekilla25/project-sidecar/issues/4) for current blockers. These phases do not change the Linux beta release gate.
+The following phase list preserves earlier accelerator milestone records. Its PASS and READY labels describe the listed work at that time, not current physical deployment readiness or engineering-sample entitlement. In particular, Phase 2 readiness covers offline implementation; its one-card hardware canary remains a separate qualification step. See the [current roadmap](../ROADMAP.md#hardware-and-platforms) for the latest status. These phases do not change the Linux beta release gate.
 
 ### Phase 1 — Stable FK33 runtime
 
