@@ -579,3 +579,14 @@ Host model/OS and active/full wall not restated; warm-up/scored mining duration,
 | FK33 target / component sum and modeled replication | 144,443/148,179 mapped logic LUT subtotal; projected 164,297/168,033 with ingress and intakes | Not fitted, no card rate or timing |
 
 Host model/OS, physical CPU count for isolated tests and total invocation wall not restated; mining warm-up/scored duration, share/proof counts, measured watts and temperature unavailable or inapplicable. Prior hardware rows remain unchanged.
+
+
+## December 19 UTC — RandomX/ZMR routed digest leaf diagnostic
+
+[Evidence and limits](../benchmarks.md#december-19-utc--randomxzmr-routed-digest-leaf-diagnostic). No new physical inventory or device qualification.
+
+| Hardware/backend scope | Outcome | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| CPU-host Vivado 2026.1 / production FK33 target / RandomX v2 ZMR digest leaf | Matched baseline 1606 vs build `d3dd18b7`: 4,744→4,477 LUT, 6,434→6,429 FF; WNS +0.576→+0.402 ns; hold +0.020 ns and pulse +2.225 ns unchanged; zero failing endpoints | 5.000 ns constraint in both arms; 17 reports verified and archived per handoff; active/full wall and host model/OS not reported | Diagnostic route only, native and manager exit 1 on intended epoch-census refusal; connectivity/timing per cell unverified; no physical card measurement |
+
+No mining warm-up/scored window, shares/proofs, watts, temperature or hash rate measured or applicable. Existing 28 physical/host measurement records remain unchanged; no new row fabricated for an unprogrammed device.
