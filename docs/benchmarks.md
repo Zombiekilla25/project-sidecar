@@ -1412,3 +1412,14 @@ Vivado 2026.1 completed production-FK33-target place and route for the optimized
 | Failing endpoints | 0 | 0 | unchanged |
 
 The intentional epoch-census refusal produced native and manager exit 1; the mapped history-cell inventory stopped before per-cell connectivity and timing could be verified. Positive reported slack at the specified constraint is not a new frequency maximum or a whole-design timing/CDC pass. Source-only connectivity census began (record 4271); no completion is claimed. Full RTL hash, full card fit, physical HBM, exact ES1 compatibility and physical canary remain unqualified. No physical device run/count, mining warm-up/scored interval, proof/share outcomes, measured rate, board/system watts or temperature were reported or applicable. No new mining benchmark, performance graphic change, signed release or tag change.
+
+## December 19 UTC — Quantus offline telemetry collector qualification
+
+The retained engineering handoffs at 10:10 and 10:11 UTC (records 4465 and 4466) report an imported offline RushMiner snapshot reporter: all 12 reporter tests and both saved examples passed; the subsequent saved-data adapter passed six tests and reproduced a sealed historical single-FK33 projection. Exact source commit and evidence seal are retained privately; their digests are not restated here. No vendor software is distributed by the reporter.
+
+| Scope | Recorded outcome | Measurement limits |
+| --- | --- | --- |
+| Offline reporter and saved-data adapter | 12 reporter tests, two saved examples and six adapter tests passed | No new device execution, mining window or elapsed test time reported |
+| Historical third-party RushMiner Quantus telemetry, one FK33 | 100.7 MH/s miner-reported, 203 accepts and 3 rejects in saved projection | No independently credited pool work, scored duration, warm-up, exact backend version/bitstream, host OS, board/system watts or temperature supplied for this projection. Hardware error count was not present in the raw numeric projection, even though the earlier handoff described no errors. |
+
+The historical snapshot is not a fresh run, a measured Sidecar hashrate or a comparable improvement over the earlier 101.8 MH/s vendor observation. The retained Fast66 66.667 MHz route and modeled 3.563 MH/s warm early-rejection and 1.711 MH/s lease ceilings were already documented; no new route, physical throughput or matched comparison is claimed. Live telemetry requires an authorized redacted export bound to the actual invocation, worker and card or fleet scope. Compatible image/revision and vendor-license boundaries remain. No hardware was programmed, stopped or restored by the collector qualification. No new physical benchmark ledger row or performance graphic change. These are retained engineering test reports, not experiments rerun for this documentation update.
