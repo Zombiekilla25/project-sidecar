@@ -8,7 +8,7 @@
 
 Project Sidecar pairs NVIDIA GPUs with CPU proof generation for Pearl (PRL) FP8 Testnet2. We’re also testing how existing GPUs and FPGA cards can share work. The Linux beta is free and has no Sidecar developer fee. Testnet2 work earns no mainnet rewards.
 
-[Roadmap](ROADMAP.md) · [Benchmarks](docs/benchmarks.md) · [Release status](RELEASE_NOTES.md) · [Report a bug or request a feature](https://github.com/Zombiekilla25/project-sidecar/issues/new/choose)
+[Roadmap](ROADMAP.md) · [Benchmarks](docs/benchmarks.md) · [Research dashboard](https://sidecar-research.cherry-crumb-9011.chatgpt.site) · [Release status](RELEASE_NOTES.md) · [Report a bug or request a feature](https://github.com/Zombiekilla25/project-sidecar/issues/new/choose)
 
 ## Linux source beta
 
