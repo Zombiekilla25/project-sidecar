@@ -590,3 +590,13 @@ Host model/OS, physical CPU count for isolated tests and total invocation wall n
 | CPU-host Vivado 2026.1 / production FK33 target / RandomX v2 ZMR digest leaf | Matched baseline 1606 vs build `d3dd18b7`: 4,744→4,477 LUT, 6,434→6,429 FF; WNS +0.576→+0.402 ns; hold +0.020 ns and pulse +2.225 ns unchanged; zero failing endpoints | 5.000 ns constraint in both arms; 17 reports verified and archived per handoff; active/full wall and host model/OS not reported | Diagnostic route only, native and manager exit 1 on intended epoch-census refusal; connectivity/timing per cell unverified; no physical card measurement |
 
 No mining warm-up/scored window, shares/proofs, watts, temperature or hash rate measured or applicable. Existing 28 physical/host measurement records remain unchanged; no new row fabricated for an unprogrammed device.
+
+## December 19 UTC — Quantus offline telemetry collector qualification
+
+[Evidence and limits](../benchmarks.md#december-19-utc--quantus-offline-telemetry-collector-qualification). No new physical inventory or measurement.
+
+| Hardware/backend scope | Outcome | Time and telemetry | Limits |
+| --- | --- | --- | --- |
+| Historical single FK33 / third-party RushMiner Quantus snapshot | Offline reporter: 12 tests and two saved examples passed; saved-data adapter: six tests passed. Saved projection: 100.7 MH/s miner-reported, 203 accepts, 3 rejects. | Historical sample; active/full wall, warm-up/scored time, host OS, exact backend version/bitstream, temperature, hardware errors and watts not supplied for projection. | No new card execution, independently credited pool work, live telemetry or Sidecar acceleration. |
+
+The existing 28 measurement records are unchanged. The historical projection does not justify a new measured hardware row or performance graphic.
