@@ -601,6 +601,6 @@ No mining warm-up/scored window, shares/proofs, watts, temperature or hash rate 
 
 The existing 28 measurement records are unchanged. The historical projection does not justify a new measured hardware row or performance graphic.
 
-## December 20 UTC — FK33 XDMA output-product diagnostic
+## December 21 UTC — FK33 XDMA output-product diagnostic
 
-Production VU33P target, host-only Vivado 2026.1 output-product generation: exit 0, 60.706 s service runtime; no physical card exercised, no GPU comparison, power or mining outcome. The generated-output and release review remains pending; parent synthesis held. No new hardware measurement row. [Evidence and limits](../benchmarks.md#december-20-utc--fk33-xdma-output-product-diagnostic).
+Production VU33P target, host-only Vivado 2026.1 output-product generation: exit 0, 60.706 s service runtime; no physical card exercised, no GPU comparison, power or mining outcome. The generated-output and release review remains pending; parent synthesis held. No new hardware measurement row. [Evidence and limits](../benchmarks.md#december-21-utc--fk33-xdma-output-product-diagnostic).
