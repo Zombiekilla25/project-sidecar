@@ -31,7 +31,7 @@ On one RTX 3080, a private Testnet2 run recorded 37 independently matched accept
 
 See the [hardware inventory](docs/hardware/inventory.md), [technical reports](docs/milestones/), [earlier development notes](https://github.com/Zombiekilla25/project-sidecar/blob/704bec339ee2adff220a96ae2de51aebdbc1daa8/README.md) and [changelog](CHANGELOG.md) for the evidence behind these results.
 
-The FK33 development track completed an [offline XDMA output-product diagnostic](docs/benchmarks.md#december-20-utc--fk33-xdma-output-product-diagnostic); parent synthesis and physical accelerator qualification remain open. This is not a mining speedup.
+The FK33 development track completed an [offline XDMA output-product diagnostic](docs/benchmarks.md#december-21-utc--fk33-xdma-output-product-diagnostic); parent synthesis and physical accelerator qualification remain open. This is not a mining speedup.
 
 ## Get involved
 
