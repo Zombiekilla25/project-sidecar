@@ -774,3 +774,7 @@ The attended no-device CUDA isolation diagnostic actually ran but exited 1 after
 ## December 19 UTC — Quantus offline telemetry collector qualification
 
 **OFFLINE PASS:** Imported RushMiner snapshot reporter passed 12 tests and both saved examples; follow-up saved-data adapter passed six tests and reproduced historical single-FK33 vendor telemetry (100.7 MH/s, 203 accepts, 3 rejects). No new physical run, independently credited pool result or qualified live collector. The raw numeric projection does not establish hardware error count, power or temperature. Actual invocation-bound telemetry export, fitted-revision compatible image and vendor-license boundaries remain prerequisites. [Evidence and limits](benchmarks.md#december-19-utc--quantus-offline-telemetry-collector-qualification).
+
+## December 20 UTC — FK33 XDMA output-product diagnostic
+
+**Console-observed offline stage complete; artifact review pending.** Vivado 2026.1 reported XDMA output-target generation, native/service exit 0, 60.706 s managed wall time. Parent synthesis was held; no bitstream, timing or physical qualification. Independent review of generated outputs, per-IP license reports, source/constraints and release remains required. [Evidence and limits](benchmarks.md#december-20-utc--fk33-xdma-output-product-diagnostic).
