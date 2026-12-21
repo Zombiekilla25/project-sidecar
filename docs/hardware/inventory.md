@@ -600,3 +600,7 @@ No mining warm-up/scored window, shares/proofs, watts, temperature or hash rate 
 | Historical single FK33 / third-party RushMiner Quantus snapshot | Offline reporter: 12 tests and two saved examples passed; saved-data adapter: six tests passed. Saved projection: 100.7 MH/s miner-reported, 203 accepts, 3 rejects. | Historical sample; active/full wall, warm-up/scored time, host OS, exact backend version/bitstream, temperature, hardware errors and watts not supplied for projection. | No new card execution, independently credited pool work, live telemetry or Sidecar acceleration. |
 
 The existing 28 measurement records are unchanged. The historical projection does not justify a new measured hardware row or performance graphic.
+
+## December 20 UTC — FK33 XDMA output-product diagnostic
+
+Production VU33P target, host-only Vivado 2026.1 output-product generation: exit 0, 60.706 s service runtime; no physical card exercised, no GPU comparison, power or mining outcome. The generated-output and release review remains pending; parent synthesis held. No new hardware measurement row. [Evidence and limits](../benchmarks.md#december-20-utc--fk33-xdma-output-product-diagnostic).
