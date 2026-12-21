@@ -1424,7 +1424,7 @@ The retained engineering handoffs at 10:10 and 10:11 UTC (records 4465 and 4466)
 
 The historical snapshot is not a fresh run, a measured Sidecar hashrate or a comparable improvement over the earlier 101.8 MH/s vendor observation. The retained Fast66 66.667 MHz route and modeled 3.563 MH/s warm early-rejection and 1.711 MH/s lease ceilings were already documented; no new route, physical throughput or matched comparison is claimed. Live telemetry requires an authorized redacted export bound to the actual invocation, worker and card or fleet scope. Compatible image/revision and vendor-license boundaries remain. No hardware was programmed, stopped or restored by the collector qualification. No new physical benchmark ledger row or performance graphic change. These are retained engineering test reports, not experiments rerun for this documentation update.
 
-## December 20 UTC — FK33 XDMA output-product diagnostic
+## December 21 UTC — FK33 XDMA output-product diagnostic
 
 A retained owner-supplied console transcript records a successful **offline output-product-only diagnostic**, not a complete FPGA build. Vivado 2026.1 (SW build 6511674, IP build 6504888) targeted the production VU33P part `xcvu33p-fsvh2104-2-e` for the Pearl FP8 board integration. The tool session ran December 21 UTC 00:43:26–00:44:14 (December 20 Eastern); managed service elapsed time was 60.706 s, CPU time 56.744 s, manager-reported memory peak 2.3 G and cgroup swap peak 0 B. Native and service exits were 0. The tool reported generation of the XDMA synthesis and implementation output targets; the generation step took 16 s. This is not execution of parent synthesis or implementation.
 
