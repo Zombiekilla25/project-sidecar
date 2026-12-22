@@ -17,7 +17,7 @@ Updated December 19, 2026. This page tracks seven ongoing projects. Each milesto
 
 | Project | What works today | Next milestone |
 | --- | --- | --- |
-| FPGA acceleration | One FK33 processed a live Pearl job without a qualifying winner. A separate ZMR digest component met its 5 ns routing constraint. | Verify a complete ZMR hash against the reference, check whole-design fit and timing, then measure a one-card trial. |
+| FPGA acceleration | One FK33 processed a live Pearl job without a qualifying winner. Pearl FP8 [diagnostic synthesis](docs/benchmarks.md#december-22-utc--fk33-pearl-fp8-diagnostic-synthesis) completed; pre-route timing margins are negative. A separate ZMR digest component met its 5 ns routing constraint. | Review Pearl implementation inputs, route and verify a bitstream before a matched one-GPU/one-FK33 trial. Separately verify a complete ZMR hash against the reference, whole-design fit and timing before a one-card trial. |
 | Windows | Preparatory checks cover the native toolchain and worker setup. | Test installation, proof correctness, temperature monitoring and recovery on each supported GPU model. |
 | Distributed proving | Offline tests exercise worker queues, stale results and cancellation. | Test authenticated workers on separate hosts, including recovery and a matched single-host comparison. |
 
