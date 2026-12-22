@@ -778,3 +778,7 @@ The attended no-device CUDA isolation diagnostic actually ran but exited 1 after
 ## December 21 UTC — FK33 XDMA output-product diagnostic
 
 **Console-observed offline stage complete; artifact review pending.** Vivado 2026.1 reported XDMA output-target generation, native/service exit 0, 60.706 s managed wall time. Parent synthesis was held; no bitstream, timing or physical qualification. Independent review of generated outputs, per-IP license reports, source/constraints and release remains required. [Evidence and limits](benchmarks.md#december-21-utc--fk33-xdma-output-product-diagnostic).
+
+## December 22 UTC — FK33 Pearl FP8 diagnostic synthesis
+
+**DIAGNOSTIC SYNTHESIS PASS — NOT PHYSICAL QUALIFICATION:** Build `70d9563d` exited 0 after 369.020 s guarded time; independent terminal, release and checkpoint review closed. Pre-route WNS −0.644 ns and WHS −0.634 ns; diagnostic application disabled. Reviewed implementation mapping and separate signed admission remain required. No routed timing, bitstream, physical run or measured 5% GPU+FPGA gain. Offline baseline-preparation controls passed; live single-GPU baseline remains held on enrolled observers and a fresh one-use receipt. [Evidence and limits](benchmarks.md#december-22-utc--fk33-pearl-fp8-diagnostic-synthesis).
